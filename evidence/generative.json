@@ -1,0 +1,175 @@
+{
+  "gnn_sha256": "70f48d9b49c95b6f6768c9c5a98827f7f7a83628eb3824b9c2e6e2ac12404bf2",
+  "implementation_sha256": "3249754e2972e1e586d2a34d5998a8b054a3588034ef91270781bfa7cb3ba8c2",
+  "ledger": {
+    "evaluator.jsonl": "f6bba14fbb1fa98487bb3bfc93c4720d2ccbb252063d52069a4273b41605d6a7",
+    "trials.jsonl": "27180801b7a24bcdf765cf54cf85881b00b30a0434a1ed203c69d55f2c24c39b"
+  },
+  "methods_sha256": "3ca5eb6e0f59171b6af1d0db55f63d819c1689c46868f277aa4855a4271eaa03",
+  "microcase": {
+    "gain_ready_after_door": -570.0,
+    "gain_ready_at_door": -50.0,
+    "recovery_extra_seconds": 3600
+  },
+  "phases": {
+    "development": {
+      "contrast": {
+        "adverse": 3,
+        "favorable": 6,
+        "max": 554,
+        "mean": -67.25,
+        "min": -1589,
+        "se": 39.943915294,
+        "ties": 55
+      },
+      "n": 64,
+      "recovery": {
+        "forecast_hold": {
+          "max": 79934,
+          "mean": 37198.171875,
+          "min": 17730,
+          "se": 1649.1566914
+        },
+        "headway": {
+          "max": 80534,
+          "mean": 38262.71875,
+          "min": 18313,
+          "se": 1720.286652
+        },
+        "nominal_hold": {
+          "max": 79934,
+          "mean": 37284.171875,
+          "min": 17730,
+          "se": 1654.3920583
+        },
+        "nominal_successor": {
+          "max": 79934,
+          "mean": 37198.171875,
+          "min": 17730,
+          "se": 1649.1566914
+        }
+      },
+      "scores": {
+        "forecast_hold": {
+          "max": 47234,
+          "mean": 27771.609375,
+          "min": 15930,
+          "se": 874.26819869
+        },
+        "headway": {
+          "max": 47834,
+          "mean": 28826.78125,
+          "min": 16513,
+          "se": 933.63798001
+        },
+        "nominal_hold": {
+          "max": 47234,
+          "mean": 27838.859375,
+          "min": 15930,
+          "se": 876.42519133
+        },
+        "nominal_successor": {
+          "max": 47234,
+          "mean": 27771.609375,
+          "min": 15930,
+          "se": 874.26819869
+        }
+      }
+    },
+    "heldout": {
+      "contrast": {
+        "adverse": 4,
+        "favorable": 12,
+        "max": 3867,
+        "mean": -35.71875,
+        "min": -2259,
+        "se": 42.888573552,
+        "ties": 112
+      },
+      "n": 128,
+      "recovery": {
+        "forecast_hold": {
+          "max": 94218,
+          "mean": 40780.070312,
+          "min": 14955,
+          "se": 1256.5573862
+        },
+        "headway": {
+          "max": 95272,
+          "mean": 42276.671875,
+          "min": 15548,
+          "se": 1359.0193624
+        },
+        "nominal_hold": {
+          "max": 94282,
+          "mean": 40820.476562,
+          "min": 14955,
+          "se": 1262.885545
+        },
+        "nominal_successor": {
+          "max": 94218,
+          "mean": 40779.984375,
+          "min": 14955,
+          "se": 1256.6604241
+        }
+      },
+      "scores": {
+        "forecast_hold": {
+          "max": 51069,
+          "mean": 30116.007812,
+          "min": 14055,
+          "se": 668.98936095
+        },
+        "headway": {
+          "max": 53181,
+          "mean": 31650.109375,
+          "min": 14948,
+          "se": 731.30676913
+        },
+        "nominal_hold": {
+          "max": 51069,
+          "mean": 30151.726562,
+          "min": 14055,
+          "se": 672.03474513
+        },
+        "nominal_successor": {
+          "max": 51069,
+          "mean": 30115.921875,
+          "min": 14055,
+          "se": 669.14489965
+        }
+      }
+    }
+  },
+  "schema": "gnn-generative/2",
+  "spec": {
+    "baseline": "nominal_hold",
+    "development": "regular_service",
+    "direction": "min",
+    "finding": "Matched dispatch replays compare nominal-headway advice with seat- and successor-aware holds.",
+    "heldout": "shorter_successor",
+    "limitation": "Synthetic interchange with fixed successor schedules, independent arrival jitter and no downstream response.",
+    "parameters": {
+      "capacity": 20,
+      "development_jitter": 55,
+      "heldout_jitter": 80,
+      "hold_long": 60,
+      "hold_short": 30,
+      "nominal_headway": 600,
+      "recovery_capacity": 5,
+      "recovery_headway": 600,
+      "recovery_offset": 300,
+      "short_headway": 525
+    },
+    "proposal": "forecast_hold",
+    "question": "Does forecasting the successor departure change the passenger-time value of a hold?",
+    "roles": {
+      "arrival": "HiddenState",
+      "clock": "Time",
+      "forecast": "Observation",
+      "hold": "Action",
+      "readiness": "HiddenState"
+    },
+    "unit": "accrued passenger-seconds per world"
+  }
+}

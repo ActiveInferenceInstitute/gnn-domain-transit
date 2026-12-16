@@ -1,0 +1,384 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "successor_gaps",
+        ">",
+        "dispatch_message_and_queue"
+      ],
+      [
+        "dispatch_message_and_queue",
+        ">",
+        "hold_schedule"
+      ],
+      [
+        "hold_schedule",
+        ">",
+        "outcome"
+      ],
+      [
+        "successor_gaps",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "dispatch_message_and_queue=observe(successor_gaps)\nhold_schedule=decide(dispatch_message_and_queue)\noutcome=score(successor_gaps,hold_schedule)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "capacity": 12,
+      "cycle": 600,
+      "cycles": 8,
+      "hold": 35,
+      "late_rate": 0.55,
+      "long_gap": 470,
+      "message_accuracy": 0.85,
+      "nominal": 300,
+      "short_gap": 120,
+      "successor_capacity": 8,
+      "through_max": 10,
+      "transfer_max": 13
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "When does a noisy successor forecast improve holds across a recurring capacity-constrained queue? Update the two-point successor law from a noisy dispatch message and retain capacity overflow. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Transfer holding with successor uncertainty",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 1,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "dispatch_message_and_queue": "Observation",
+      "hold_schedule": "Action",
+      "outcome": "Outcome",
+      "successor_gaps": "HiddenState"
+    },
+    "passive_model": false,
+    "state_factors": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "successor_gaps",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "successor_gaps",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "dispatch_message_and_queue",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "hold_schedule",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "When does a noisy successor forecast improve holds across a recurring capacity-constrained queue? Update the two-point successor law from a noisy dispatch message and retain capacity overflow. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "successor_gaps"
+        ],
+        "targets": [
+          "dispatch_message_and_queue"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "dispatch_message_and_queue"
+        ],
+        "targets": [
+          "hold_schedule"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "hold_schedule"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "successor_gaps"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Transfer holding with successor uncertainty",
+    "ontology": {
+      "dispatch_message_and_queue": "Observation",
+      "hold_schedule": "Action",
+      "outcome": "Outcome",
+      "successor_gaps": "HiddenState"
+    },
+    "parameters": [
+      {
+        "name": "cycles",
+        "section": "InitialParameterization",
+        "value": 8
+      },
+      {
+        "name": "cycle",
+        "section": "InitialParameterization",
+        "value": 600
+      },
+      {
+        "name": "capacity",
+        "section": "InitialParameterization",
+        "value": 12
+      },
+      {
+        "name": "successor_capacity",
+        "section": "InitialParameterization",
+        "value": 8
+      },
+      {
+        "name": "hold",
+        "section": "InitialParameterization",
+        "value": 35
+      },
+      {
+        "name": "short_gap",
+        "section": "InitialParameterization",
+        "value": 120
+      },
+      {
+        "name": "long_gap",
+        "section": "InitialParameterization",
+        "value": 470
+      },
+      {
+        "name": "nominal",
+        "section": "InitialParameterization",
+        "value": 300
+      },
+      {
+        "name": "late_rate",
+        "section": "InitialParameterization",
+        "value": 0.55
+      },
+      {
+        "name": "message_accuracy",
+        "section": "InitialParameterization",
+        "value": 0.85
+      },
+      {
+        "name": "transfer_max",
+        "section": "InitialParameterization",
+        "value": 13
+      },
+      {
+        "name": "through_max",
+        "section": "InitialParameterization",
+        "value": 10
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "dispatch_message_and_queue=observe(successor_gaps)\nhold_schedule=decide(dispatch_message_and_queue)\noutcome=score(successor_gaps,hold_schedule)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "successor_gaps",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "dispatch_message_and_queue",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "hold_schedule",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1408,
+    "name": "model.gnn.md",
+    "sha256": "sha256:756b0b30bbba3be63341df0fb05ab54b12fde13b9291b1bee955e0683a3ca492"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

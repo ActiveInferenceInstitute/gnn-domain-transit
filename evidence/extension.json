@@ -1,0 +1,4454 @@
+{
+  "accrued_bootstrap_95": [
+    -1234.34375,
+    -457.5
+  ],
+  "analysis": "Transfer-aware minus headway in fixed worlds with frozen terminal recovery queues.",
+  "cohort_mean_deltas": {
+    "local": 31.265625,
+    "through": -225.46875,
+    "transfer": -648.90625
+  },
+  "mean_accrued_delta": -843.109375,
+  "mean_unresolved_delta": 0.15625,
+  "plot": {
+    "caption": "Transfer-aware minus headway, including terminal recovery. Labels show first departure offset. Each route has five seats every 600 seconds.",
+    "labels": [
+      "+0 s",
+      "+300 s",
+      "+600 s",
+      "+1200 s"
+    ],
+    "title": "Passenger delay with five-seat recovery departures",
+    "unit": "mean difference in passenger-seconds",
+    "values": [
+      -833.734375,
+      -786.859375,
+      -739.984375,
+      -646.234375
+    ]
+  },
+  "recovery": {
+    "20/0": {
+      "bootstrap_95": [
+        -1234.34375,
+        -457.5
+      ],
+      "mean_delta": -843.109375,
+      "transfer_aware_wins": 42
+    },
+    "20/1200": {
+      "bootstrap_95": [
+        -1427.046875,
+        84.671875
+      ],
+      "mean_delta": -655.609375,
+      "transfer_aware_wins": 34
+    },
+    "20/300": {
+      "bootstrap_95": [
+        -1269.9375,
+        -338.828125
+      ],
+      "mean_delta": -796.234375,
+      "transfer_aware_wins": 40
+    },
+    "20/600": {
+      "bootstrap_95": [
+        -1319.84375,
+        -190.25
+      ],
+      "mean_delta": -749.359375,
+      "transfer_aware_wins": 37
+    },
+    "5/0": {
+      "bootstrap_95": [
+        -1450.671875,
+        -295.1875
+      ],
+      "mean_delta": -833.734375,
+      "transfer_aware_wins": 41
+    },
+    "5/1200": {
+      "bootstrap_95": [
+        -1573.875,
+        229.8125
+      ],
+      "mean_delta": -646.234375,
+      "transfer_aware_wins": 34
+    },
+    "5/300": {
+      "bootstrap_95": [
+        -1459.09375,
+        -177.96875
+      ],
+      "mean_delta": -786.859375,
+      "transfer_aware_wins": 37
+    },
+    "5/600": {
+      "bootstrap_95": [
+        -1490.390625,
+        -43.1875
+      ],
+      "mean_delta": -739.984375,
+      "transfer_aware_wins": 35
+    }
+  },
+  "rows": [
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12980,
+            "through": 690,
+            "transfer": 4683
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 6000,
+            "20/300": 1500,
+            "20/600": 3000,
+            "5/0": 0,
+            "5/1200": 6000,
+            "5/300": 1500,
+            "5/600": 3000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 0
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12980,
+            "through": 690,
+            "transfer": 4683
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 6000,
+            "20/300": 1500,
+            "20/600": 3000,
+            "5/0": 0,
+            "5/1200": 6000,
+            "5/300": 1500,
+            "5/600": 3000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 0
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 100,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1971,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 13039,
+            "through": 1170,
+            "transfer": 15727
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 6000,
+            "5/1200": 27600,
+            "5/300": 11400,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 14
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12622,
+            "through": 840,
+            "transfer": 14503
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 6600,
+            "5/1200": 29400,
+            "5/300": 12300,
+            "5/600": 18000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 14
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -417,
+        "through": -330,
+        "transfer": -1224
+      },
+      "recovered_delta": {
+        "20/0": -1971,
+        "20/1200": -771,
+        "20/300": -1671,
+        "20/600": -1371,
+        "5/0": -1371,
+        "5/1200": -171,
+        "5/300": -1071,
+        "5/600": -771
+      },
+      "seed": 101,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -240,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16308,
+            "through": 1230,
+            "transfer": 7421
+          },
+          "missed_connections": 5,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 3000,
+            "5/1200": 21000,
+            "5/300": 7500,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 6
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16038,
+            "through": 1140,
+            "transfer": 7541
+          },
+          "missed_connections": 5,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 3000,
+            "5/1200": 21000,
+            "5/300": 7500,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 6
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -270,
+        "through": -90,
+        "transfer": 120
+      },
+      "recovered_delta": {
+        "20/0": -240,
+        "20/1200": -240,
+        "20/300": -240,
+        "20/600": -240,
+        "5/0": -240,
+        "5/1200": -240,
+        "5/300": -240,
+        "5/600": -240
+      },
+      "seed": 102,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1590,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 23587,
+            "through": 1740,
+            "transfer": 19218
+          },
+          "missed_connections": 22,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 25200,
+            "20/300": 6300,
+            "20/600": 12600,
+            "5/0": 16200,
+            "5/1200": 41400,
+            "5/300": 22500,
+            "5/600": 28800
+          },
+          "unresolved": {
+            "local": 12,
+            "through": 0,
+            "transfer": 9
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 22987,
+            "through": 1050,
+            "transfer": 18918
+          },
+          "missed_connections": 22,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 25200,
+            "20/300": 6300,
+            "20/600": 12600,
+            "5/0": 16200,
+            "5/1200": 41400,
+            "5/300": 22500,
+            "5/600": 28800
+          },
+          "unresolved": {
+            "local": 12,
+            "through": 0,
+            "transfer": 9
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -600,
+        "through": -690,
+        "transfer": -300
+      },
+      "recovered_delta": {
+        "20/0": -1590,
+        "20/1200": -1590,
+        "20/300": -1590,
+        "20/600": -1590,
+        "5/0": -1590,
+        "5/1200": -1590,
+        "5/300": -1590,
+        "5/600": -1590
+      },
+      "seed": 103,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -600,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16889,
+            "through": 1800,
+            "transfer": 6878
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 2400,
+            "5/1200": 15600,
+            "5/300": 5700,
+            "5/600": 9000
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16679,
+            "through": 1440,
+            "transfer": 6848
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 2400,
+            "5/1200": 15600,
+            "5/300": 5700,
+            "5/600": 9000
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -210,
+        "through": -360,
+        "transfer": -30
+      },
+      "recovered_delta": {
+        "20/0": -600,
+        "20/1200": -600,
+        "20/300": -600,
+        "20/600": -600,
+        "5/0": -600,
+        "5/1200": -600,
+        "5/300": -600,
+        "5/600": -600
+      },
+      "seed": 104,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1500,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12775,
+            "through": 870,
+            "transfer": 5415
+          },
+          "missed_connections": 5,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 0,
+            "5/1200": 9600,
+            "5/300": 2400,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12055,
+            "through": 270,
+            "transfer": 5235
+          },
+          "missed_connections": 5,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 0,
+            "5/1200": 9600,
+            "5/300": 2400,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -720,
+        "through": -600,
+        "transfer": -180
+      },
+      "recovered_delta": {
+        "20/0": -1500,
+        "20/1200": -1500,
+        "20/300": -1500,
+        "20/600": -1500,
+        "5/0": -1500,
+        "5/1200": -1500,
+        "5/300": -1500,
+        "5/600": -1500
+      },
+      "seed": 105,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -138,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15595,
+            "through": 1170,
+            "transfer": 7424
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 0,
+            "5/1200": 10800,
+            "5/300": 2700,
+            "5/600": 5400
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 1
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16417,
+            "through": 750,
+            "transfer": 6884
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 0,
+            "5/1200": 12000,
+            "5/300": 3000,
+            "5/600": 6000
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 1
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 822,
+        "through": -420,
+        "transfer": -540
+      },
+      "recovered_delta": {
+        "20/0": -138,
+        "20/1200": 1062,
+        "20/300": 162,
+        "20/600": 462,
+        "5/0": -138,
+        "5/1200": 1062,
+        "5/300": 162,
+        "5/600": 462
+      },
+      "seed": 106,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -143,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12967,
+            "through": 1710,
+            "transfer": 722
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 0,
+            "5/1200": 8400,
+            "5/300": 2100,
+            "5/600": 4200
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 0
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12764,
+            "through": 1680,
+            "transfer": 812
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 0,
+            "5/1200": 9600,
+            "5/300": 2400,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 0
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -203,
+        "through": -30,
+        "transfer": 90
+      },
+      "recovered_delta": {
+        "20/0": -143,
+        "20/1200": 1057,
+        "20/300": 157,
+        "20/600": 457,
+        "5/0": -143,
+        "5/1200": 1057,
+        "5/300": 157,
+        "5/600": 457
+      },
+      "seed": 107,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 2318,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 10155,
+            "through": 810,
+            "transfer": 7284
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 600,
+            "5/1200": 9000,
+            "5/300": 2700,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 13317,
+            "through": 1110,
+            "transfer": 6140
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 600,
+            "5/1200": 11400,
+            "5/300": 3300,
+            "5/600": 6000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 3162,
+        "through": 300,
+        "transfer": -1144
+      },
+      "recovered_delta": {
+        "20/0": 2318,
+        "20/1200": 4718,
+        "20/300": 2918,
+        "20/600": 3518,
+        "5/0": 2318,
+        "5/1200": 4718,
+        "5/300": 2918,
+        "5/600": 3518
+      },
+      "seed": 108,
+      "unresolved_delta": 2
+    },
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 17747,
+            "through": 1800,
+            "transfer": 17324
+          },
+          "missed_connections": 18,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 7800,
+            "5/1200": 30600,
+            "5/300": 13500,
+            "5/600": 19200
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 11
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17747,
+            "through": 1800,
+            "transfer": 17324
+          },
+          "missed_connections": 18,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 7800,
+            "5/1200": 30600,
+            "5/300": 13500,
+            "5/600": 19200
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 11
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 109,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1110,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14156,
+            "through": 720,
+            "transfer": 16844
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 3600,
+            "5/1200": 22800,
+            "5/300": 8400,
+            "5/600": 13200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 10
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 13676,
+            "through": 180,
+            "transfer": 16754
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 3600,
+            "5/1200": 22800,
+            "5/300": 8400,
+            "5/600": 13200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 10
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -480,
+        "through": -540,
+        "transfer": -90
+      },
+      "recovered_delta": {
+        "20/0": -1110,
+        "20/1200": -1110,
+        "20/300": -1110,
+        "20/600": -1110,
+        "5/0": -1110,
+        "5/1200": -1110,
+        "5/300": -1110,
+        "5/600": -1110
+      },
+      "seed": 110,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -909,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12529,
+            "through": 900,
+            "transfer": 7595
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 0,
+            "5/1200": 9600,
+            "5/300": 2400,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 3
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 13723,
+            "through": 690,
+            "transfer": 5702
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 0,
+            "5/1200": 10800,
+            "5/300": 2700,
+            "5/600": 5400
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 1194,
+        "through": -210,
+        "transfer": -1893
+      },
+      "recovered_delta": {
+        "20/0": -909,
+        "20/1200": 291,
+        "20/300": -609,
+        "20/600": -309,
+        "5/0": -909,
+        "5/1200": 291,
+        "5/300": -609,
+        "5/600": -309
+      },
+      "seed": 111,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -2400,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15215,
+            "through": 2220,
+            "transfer": 8442
+          },
+          "missed_connections": 2,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 1200,
+            "5/1200": 13200,
+            "5/300": 4200,
+            "5/600": 7200
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 2
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 14435,
+            "through": 1140,
+            "transfer": 7902
+          },
+          "missed_connections": 2,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 1200,
+            "5/1200": 13200,
+            "5/300": 4200,
+            "5/600": 7200
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 2
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -780,
+        "through": -1080,
+        "transfer": -540
+      },
+      "recovered_delta": {
+        "20/0": -2400,
+        "20/1200": -2400,
+        "20/300": -2400,
+        "20/600": -2400,
+        "5/0": -2400,
+        "5/1200": -2400,
+        "5/300": -2400,
+        "5/600": -2400
+      },
+      "seed": 112,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1740,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 13878,
+            "through": 600,
+            "transfer": 9603
+          },
+          "missed_connections": 6,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 3000,
+            "5/1200": 19800,
+            "5/300": 7200,
+            "5/600": 11400
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 8
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 13908,
+            "through": 600,
+            "transfer": 7833
+          },
+          "missed_connections": 6,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 3000,
+            "5/1200": 17400,
+            "5/300": 6600,
+            "5/600": 10200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 6
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 30,
+        "through": 0,
+        "transfer": -1770
+      },
+      "recovered_delta": {
+        "20/0": -1740,
+        "20/1200": -4140,
+        "20/300": -2340,
+        "20/600": -2940,
+        "5/0": -1740,
+        "5/1200": -4140,
+        "5/300": -2340,
+        "5/600": -2940
+      },
+      "seed": 113,
+      "unresolved_delta": -2
+    },
+    {
+      "accrued_delta": -2160,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 20050,
+            "through": 1200,
+            "transfer": 18889
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 24000,
+            "20/300": 6000,
+            "20/600": 12000,
+            "5/0": 9000,
+            "5/1200": 33000,
+            "5/300": 15000,
+            "5/600": 21000
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 11
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 19561,
+            "through": 1260,
+            "transfer": 17158
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 25200,
+            "20/300": 6300,
+            "20/600": 12600,
+            "5/0": 9600,
+            "5/1200": 34800,
+            "5/300": 15900,
+            "5/600": 22200
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 11
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -489,
+        "through": 60,
+        "transfer": -1731
+      },
+      "recovered_delta": {
+        "20/0": -2160,
+        "20/1200": -960,
+        "20/300": -1860,
+        "20/600": -1560,
+        "5/0": -1560,
+        "5/1200": -360,
+        "5/300": -1260,
+        "5/600": -960
+      },
+      "seed": 114,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -2806,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14766,
+            "through": 720,
+            "transfer": 11765
+          },
+          "missed_connections": 8,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 4200,
+            "5/1200": 21000,
+            "5/300": 8400,
+            "5/600": 12600
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 8
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 14036,
+            "through": 1200,
+            "transfer": 9209
+          },
+          "missed_connections": 8,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 4200,
+            "5/1200": 18600,
+            "5/300": 7800,
+            "5/600": 11400
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 6
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -730,
+        "through": 480,
+        "transfer": -2556
+      },
+      "recovered_delta": {
+        "20/0": -2806,
+        "20/1200": -5206,
+        "20/300": -3406,
+        "20/600": -4006,
+        "5/0": -2806,
+        "5/1200": -5206,
+        "5/300": -3406,
+        "5/600": -4006
+      },
+      "seed": 115,
+      "unresolved_delta": -2
+    },
+    {
+      "accrued_delta": -600,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16384,
+            "through": 1530,
+            "transfer": 10315
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 6600,
+            "5/1200": 27000,
+            "5/300": 11700,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 10
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16174,
+            "through": 1140,
+            "transfer": 10315
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 6600,
+            "5/1200": 27000,
+            "5/300": 11700,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 10
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -210,
+        "through": -390,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": -600,
+        "20/1200": -600,
+        "20/300": -600,
+        "20/600": -600,
+        "5/0": -600,
+        "5/1200": -600,
+        "5/300": -600,
+        "5/600": -600
+      },
+      "seed": 116,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 1336,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14558,
+            "through": 930,
+            "transfer": 11728
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 5400,
+            "5/1200": 21000,
+            "5/300": 9300,
+            "5/600": 13200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 7
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 15181,
+            "through": 780,
+            "transfer": 12591
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 5400,
+            "5/1200": 23400,
+            "5/300": 9900,
+            "5/600": 14400
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 8
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 623,
+        "through": -150,
+        "transfer": 863
+      },
+      "recovered_delta": {
+        "20/0": 1336,
+        "20/1200": 3736,
+        "20/300": 1936,
+        "20/600": 2536,
+        "5/0": 1336,
+        "5/1200": 3736,
+        "5/300": 1936,
+        "5/600": 2536
+      },
+      "seed": 117,
+      "unresolved_delta": 2
+    },
+    {
+      "accrued_delta": -4180,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15420,
+            "through": 1530,
+            "transfer": 7172
+          },
+          "missed_connections": 1,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 2400,
+            "5/1200": 19200,
+            "5/300": 6600,
+            "5/600": 10800
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 6
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 15570,
+            "through": 1500,
+            "transfer": 2872
+          },
+          "missed_connections": 1,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 600,
+            "5/1200": 11400,
+            "5/300": 3300,
+            "5/600": 6000
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 1
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 150,
+        "through": -30,
+        "transfer": -4300
+      },
+      "recovered_delta": {
+        "20/0": -4180,
+        "20/1200": -10180,
+        "20/300": -5680,
+        "20/600": -7180,
+        "5/0": -5980,
+        "5/1200": -11980,
+        "5/300": -7480,
+        "5/600": -8980
+      },
+      "seed": 118,
+      "unresolved_delta": -5
+    },
+    {
+      "accrued_delta": -3447,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12777,
+            "through": 600,
+            "transfer": 13410
+          },
+          "missed_connections": 9,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 2400,
+            "5/1200": 18000,
+            "5/300": 6300,
+            "5/600": 10200
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 9
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12699,
+            "through": 1230,
+            "transfer": 9411
+          },
+          "missed_connections": 9,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 2400,
+            "5/1200": 14400,
+            "5/300": 5400,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 6
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -78,
+        "through": 630,
+        "transfer": -3999
+      },
+      "recovered_delta": {
+        "20/0": -3447,
+        "20/1200": -7047,
+        "20/300": -4347,
+        "20/600": -5247,
+        "5/0": -3447,
+        "5/1200": -7047,
+        "5/300": -4347,
+        "5/600": -5247
+      },
+      "seed": 119,
+      "unresolved_delta": -3
+    },
+    {
+      "accrued_delta": -1705,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 19278,
+            "through": 1200,
+            "transfer": 16518
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 24000,
+            "20/300": 6000,
+            "20/600": 12000,
+            "5/0": 9000,
+            "5/1200": 33000,
+            "5/300": 15000,
+            "5/600": 21000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 10
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 18654,
+            "through": 1200,
+            "transfer": 15437
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 9000,
+            "5/1200": 31800,
+            "5/300": 14700,
+            "5/600": 20400
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 9
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -624,
+        "through": 0,
+        "transfer": -1081
+      },
+      "recovered_delta": {
+        "20/0": -1705,
+        "20/1200": -2905,
+        "20/300": -2005,
+        "20/600": -2305,
+        "5/0": -1705,
+        "5/1200": -2905,
+        "5/300": -2005,
+        "5/600": -2305
+      },
+      "seed": 120,
+      "unresolved_delta": -1
+    },
+    {
+      "accrued_delta": -600,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16319,
+            "through": 1410,
+            "transfer": 17290
+          },
+          "missed_connections": 14,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 5400,
+            "5/1200": 24600,
+            "5/300": 10200,
+            "5/600": 15000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 11
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16049,
+            "through": 1230,
+            "transfer": 17140
+          },
+          "missed_connections": 14,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 5400,
+            "5/1200": 24600,
+            "5/300": 10200,
+            "5/600": 15000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 11
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -270,
+        "through": -180,
+        "transfer": -150
+      },
+      "recovered_delta": {
+        "20/0": -600,
+        "20/1200": -600,
+        "20/300": -600,
+        "20/600": -600,
+        "5/0": -600,
+        "5/1200": -600,
+        "5/300": -600,
+        "5/600": -600
+      },
+      "seed": 121,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -557,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 18447,
+            "through": 1230,
+            "transfer": 10155
+          },
+          "missed_connections": 6,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 2400,
+            "5/1200": 19200,
+            "5/300": 6600,
+            "5/600": 10800
+          },
+          "unresolved": {
+            "local": 11,
+            "through": 0,
+            "transfer": 3
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 18670,
+            "through": 720,
+            "transfer": 9885
+          },
+          "missed_connections": 6,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 2400,
+            "5/1200": 19200,
+            "5/300": 6600,
+            "5/600": 10800
+          },
+          "unresolved": {
+            "local": 11,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 223,
+        "through": -510,
+        "transfer": -270
+      },
+      "recovered_delta": {
+        "20/0": -557,
+        "20/1200": -557,
+        "20/300": -557,
+        "20/600": -557,
+        "5/0": -557,
+        "5/1200": -557,
+        "5/300": -557,
+        "5/600": -557
+      },
+      "seed": 122,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1964,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16697,
+            "through": 1230,
+            "transfer": 15402
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 10800,
+            "5/1200": 31200,
+            "5/300": 15900,
+            "5/600": 21000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 7
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17177,
+            "through": 1260,
+            "transfer": 12928
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 10800,
+            "5/1200": 31200,
+            "5/300": 15900,
+            "5/600": 21000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 7
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 480,
+        "through": 30,
+        "transfer": -2474
+      },
+      "recovered_delta": {
+        "20/0": -1964,
+        "20/1200": -1964,
+        "20/300": -1964,
+        "20/600": -1964,
+        "5/0": -1964,
+        "5/1200": -1964,
+        "5/300": -1964,
+        "5/600": -1964
+      },
+      "seed": 123,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16358,
+            "through": 1560,
+            "transfer": 19980
+          },
+          "missed_connections": 22,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 12600,
+            "5/1200": 35400,
+            "5/300": 18300,
+            "5/600": 24000
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 12
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16358,
+            "through": 1560,
+            "transfer": 19980
+          },
+          "missed_connections": 22,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 12600,
+            "5/1200": 35400,
+            "5/300": 18300,
+            "5/600": 24000
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 12
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 124,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -565,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16703,
+            "through": 1380,
+            "transfer": 15500
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 6600,
+            "5/1200": 24600,
+            "5/300": 11100,
+            "5/600": 15600
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 9
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17278,
+            "through": 600,
+            "transfer": 15140
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 6600,
+            "5/1200": 25800,
+            "5/300": 11400,
+            "5/600": 16200
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 9
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 575,
+        "through": -780,
+        "transfer": -360
+      },
+      "recovered_delta": {
+        "20/0": -565,
+        "20/1200": 635,
+        "20/300": -265,
+        "20/600": 35,
+        "5/0": -565,
+        "5/1200": 635,
+        "5/300": -265,
+        "5/600": 35
+      },
+      "seed": 125,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 790,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 29464,
+            "through": 1680,
+            "transfer": 22434
+          },
+          "missed_connections": 19,
+          "recovery_extra_seconds": {
+            "20/0": 4200,
+            "20/1200": 42600,
+            "20/300": 13800,
+            "20/600": 23400,
+            "5/0": 36000,
+            "5/1200": 74400,
+            "5/300": 45600,
+            "5/600": 55200
+          },
+          "unresolved": {
+            "local": 16,
+            "through": 0,
+            "transfer": 16
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 31034,
+            "through": 1050,
+            "transfer": 22284
+          },
+          "missed_connections": 19,
+          "recovery_extra_seconds": {
+            "20/0": 4200,
+            "20/1200": 45000,
+            "20/300": 14400,
+            "20/600": 24600,
+            "5/0": 37200,
+            "5/1200": 78000,
+            "5/300": 47400,
+            "5/600": 57600
+          },
+          "unresolved": {
+            "local": 18,
+            "through": 0,
+            "transfer": 16
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 1570,
+        "through": -630,
+        "transfer": -150
+      },
+      "recovered_delta": {
+        "20/0": 790,
+        "20/1200": 3190,
+        "20/300": 1390,
+        "20/600": 1990,
+        "5/0": 1990,
+        "5/1200": 4390,
+        "5/300": 2590,
+        "5/600": 3190
+      },
+      "seed": 126,
+      "unresolved_delta": 2
+    },
+    {
+      "accrued_delta": -778,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16277,
+            "through": 2250,
+            "transfer": 11134
+          },
+          "missed_connections": 1,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 4800,
+            "5/1200": 26400,
+            "5/300": 10200,
+            "5/600": 15600
+          },
+          "unresolved": {
+            "local": 12,
+            "through": 0,
+            "transfer": 6
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17209,
+            "through": 1110,
+            "transfer": 10564
+          },
+          "missed_connections": 1,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 5400,
+            "5/1200": 28200,
+            "5/300": 11100,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 13,
+            "through": 0,
+            "transfer": 6
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 932,
+        "through": -1140,
+        "transfer": -570
+      },
+      "recovered_delta": {
+        "20/0": -778,
+        "20/1200": 422,
+        "20/300": -478,
+        "20/600": -178,
+        "5/0": -178,
+        "5/1200": 1022,
+        "5/300": 122,
+        "5/600": 422
+      },
+      "seed": 127,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 17539,
+            "through": 1590,
+            "transfer": 19428
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 26400,
+            "20/300": 6600,
+            "20/600": 13200,
+            "5/0": 11400,
+            "5/1200": 37800,
+            "5/300": 18000,
+            "5/600": 24600
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 13
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17539,
+            "through": 1590,
+            "transfer": 19428
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 26400,
+            "20/300": 6600,
+            "20/600": 13200,
+            "5/0": 11400,
+            "5/1200": 37800,
+            "5/300": 18000,
+            "5/600": 24600
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 13
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 128,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1545,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14355,
+            "through": 1020,
+            "transfer": 7046
+          },
+          "missed_connections": 10,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 1800,
+            "5/1200": 13800,
+            "5/300": 4800,
+            "5/600": 7800
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 2
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 14880,
+            "through": 1230,
+            "transfer": 4766
+          },
+          "missed_connections": 6,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 1800,
+            "5/1200": 15000,
+            "5/300": 5100,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 2
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 525,
+        "through": 210,
+        "transfer": -2280
+      },
+      "recovered_delta": {
+        "20/0": -1545,
+        "20/1200": -345,
+        "20/300": -1245,
+        "20/600": -945,
+        "5/0": -1545,
+        "5/1200": -345,
+        "5/300": -1245,
+        "5/600": -945
+      },
+      "seed": 129,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 1200,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 10794,
+            "through": 1080,
+            "transfer": 3436
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 6000,
+            "20/300": 1500,
+            "20/600": 3000,
+            "5/0": 0,
+            "5/1200": 6000,
+            "5/300": 1500,
+            "5/600": 3000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 0
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 10331,
+            "through": 1140,
+            "transfer": 5039
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 0,
+            "5/1200": 9600,
+            "5/300": 2400,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -463,
+        "through": 60,
+        "transfer": 1603
+      },
+      "recovered_delta": {
+        "20/0": 1200,
+        "20/1200": 4800,
+        "20/300": 2100,
+        "20/600": 3000,
+        "5/0": 1200,
+        "5/1200": 4800,
+        "5/300": 2100,
+        "5/600": 3000
+      },
+      "seed": 130,
+      "unresolved_delta": 3
+    },
+    {
+      "accrued_delta": -240,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12880,
+            "through": 1230,
+            "transfer": 9284
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 1200,
+            "5/1200": 10800,
+            "5/300": 3600,
+            "5/600": 6000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 3
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12940,
+            "through": 1080,
+            "transfer": 9134
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 1200,
+            "5/1200": 10800,
+            "5/300": 3600,
+            "5/600": 6000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 60,
+        "through": -150,
+        "transfer": -150
+      },
+      "recovered_delta": {
+        "20/0": -240,
+        "20/1200": -240,
+        "20/300": -240,
+        "20/600": -240,
+        "5/0": -240,
+        "5/1200": -240,
+        "5/300": -240,
+        "5/600": -240
+      },
+      "seed": 131,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1663,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 11516,
+            "through": 450,
+            "transfer": 9519
+          },
+          "missed_connections": 8,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 3000,
+            "5/1200": 18600,
+            "5/300": 6900,
+            "5/600": 10800
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 10
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 10695,
+            "through": 1020,
+            "transfer": 8107
+          },
+          "missed_connections": 8,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 3000,
+            "5/1200": 15000,
+            "5/300": 6000,
+            "5/600": 9000
+          },
+          "unresolved": {
+            "local": 2,
+            "through": 0,
+            "transfer": 8
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -821,
+        "through": 570,
+        "transfer": -1412
+      },
+      "recovered_delta": {
+        "20/0": -1663,
+        "20/1200": -5263,
+        "20/300": -2563,
+        "20/600": -3463,
+        "5/0": -1663,
+        "5/1200": -5263,
+        "5/300": -2563,
+        "5/600": -3463
+      },
+      "seed": 132,
+      "unresolved_delta": -3
+    },
+    {
+      "accrued_delta": -656,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14639,
+            "through": 1410,
+            "transfer": 6240
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 1800,
+            "5/1200": 12600,
+            "5/300": 4500,
+            "5/600": 7200
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 2
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16363,
+            "through": 1350,
+            "transfer": 3920
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 1800,
+            "5/1200": 15000,
+            "5/300": 5100,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 2
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 1724,
+        "through": -60,
+        "transfer": -2320
+      },
+      "recovered_delta": {
+        "20/0": -656,
+        "20/1200": 1744,
+        "20/300": -56,
+        "20/600": 544,
+        "5/0": -656,
+        "5/1200": 1744,
+        "5/300": -56,
+        "5/600": 544
+      },
+      "seed": 133,
+      "unresolved_delta": 2
+    },
+    {
+      "accrued_delta": 380,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16928,
+            "through": 810,
+            "transfer": 5894
+          },
+          "missed_connections": 2,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 600,
+            "5/1200": 13800,
+            "5/300": 3900,
+            "5/600": 7200
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 1
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17112,
+            "through": 360,
+            "transfer": 6540
+          },
+          "missed_connections": 3,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 1200,
+            "5/1200": 15600,
+            "5/300": 4800,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 2
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 184,
+        "through": -450,
+        "transfer": 646
+      },
+      "recovered_delta": {
+        "20/0": 380,
+        "20/1200": 1580,
+        "20/300": 680,
+        "20/600": 980,
+        "5/0": 980,
+        "5/1200": 2180,
+        "5/300": 1280,
+        "5/600": 1580
+      },
+      "seed": 134,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 1,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14353,
+            "through": 2160,
+            "transfer": 10396
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 4200,
+            "5/1200": 24600,
+            "5/300": 9300,
+            "5/600": 14400
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 9
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 14578,
+            "through": 1410,
+            "transfer": 10922
+          },
+          "missed_connections": 5,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 5400,
+            "5/1200": 27000,
+            "5/300": 10800,
+            "5/600": 16200
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 10
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 225,
+        "through": -750,
+        "transfer": 526
+      },
+      "recovered_delta": {
+        "20/0": 1,
+        "20/1200": 1201,
+        "20/300": 301,
+        "20/600": 601,
+        "5/0": 1201,
+        "5/1200": 2401,
+        "5/300": 1501,
+        "5/600": 1801
+      },
+      "seed": 135,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -1200,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 20647,
+            "through": 1740,
+            "transfer": 13432
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 5400,
+            "5/1200": 25800,
+            "5/300": 10500,
+            "5/600": 15600
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 7
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 20077,
+            "through": 1110,
+            "transfer": 13432
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 5400,
+            "5/1200": 25800,
+            "5/300": 10500,
+            "5/600": 15600
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 7
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -570,
+        "through": -630,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": -1200,
+        "20/1200": -1200,
+        "20/300": -1200,
+        "20/600": -1200,
+        "5/0": -1200,
+        "5/1200": -1200,
+        "5/300": -1200,
+        "5/600": -1200
+      },
+      "seed": 136,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 109,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14908,
+            "through": 840,
+            "transfer": 926
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 7200,
+            "20/300": 1800,
+            "20/600": 3600,
+            "5/0": 600,
+            "5/1200": 7800,
+            "5/300": 2400,
+            "5/600": 4200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 0
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 13701,
+            "through": 1200,
+            "transfer": 1882
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 600,
+            "5/1200": 9000,
+            "5/300": 2700,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 1
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -1207,
+        "through": 360,
+        "transfer": 956
+      },
+      "recovered_delta": {
+        "20/0": 109,
+        "20/1200": 1309,
+        "20/300": 409,
+        "20/600": 709,
+        "5/0": 109,
+        "5/1200": 1309,
+        "5/300": 409,
+        "5/600": 709
+      },
+      "seed": 137,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 236,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 11502,
+            "through": 900,
+            "transfer": 7254
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 600,
+            "5/1200": 13800,
+            "5/300": 3900,
+            "5/600": 7200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 5
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12848,
+            "through": 210,
+            "transfer": 6834
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 1200,
+            "5/1200": 15600,
+            "5/300": 4800,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 5
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 1346,
+        "through": -690,
+        "transfer": -420
+      },
+      "recovered_delta": {
+        "20/0": 236,
+        "20/1200": 1436,
+        "20/300": 536,
+        "20/600": 836,
+        "5/0": 836,
+        "5/1200": 2036,
+        "5/300": 1136,
+        "5/600": 1436
+      },
+      "seed": 138,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -3792,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 9528,
+            "through": 1560,
+            "transfer": 11543
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 2400,
+            "5/1200": 18000,
+            "5/300": 6300,
+            "5/600": 10200
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 10
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 9138,
+            "through": 900,
+            "transfer": 8801
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 2400,
+            "5/1200": 14400,
+            "5/300": 5400,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 7
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -390,
+        "through": -660,
+        "transfer": -2742
+      },
+      "recovered_delta": {
+        "20/0": -3792,
+        "20/1200": -7392,
+        "20/300": -4692,
+        "20/600": -5592,
+        "5/0": -3792,
+        "5/1200": -7392,
+        "5/300": -4692,
+        "5/600": -5592
+      },
+      "seed": 139,
+      "unresolved_delta": -3
+    },
+    {
+      "accrued_delta": 2100,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16149,
+            "through": 1590,
+            "transfer": 13512
+          },
+          "missed_connections": 12,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 4200,
+            "5/1200": 21000,
+            "5/300": 8400,
+            "5/600": 12600
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 8
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16539,
+            "through": 1770,
+            "transfer": 15042
+          },
+          "missed_connections": 12,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 4200,
+            "5/1200": 22200,
+            "5/300": 8700,
+            "5/600": 13200
+          },
+          "unresolved": {
+            "local": 6,
+            "through": 0,
+            "transfer": 9
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 390,
+        "through": 180,
+        "transfer": 1530
+      },
+      "recovered_delta": {
+        "20/0": 2100,
+        "20/1200": 3300,
+        "20/300": 2400,
+        "20/600": 2700,
+        "5/0": 2100,
+        "5/1200": 3300,
+        "5/300": 2400,
+        "5/600": 2700
+      },
+      "seed": 140,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -3894,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15945,
+            "through": 720,
+            "transfer": 15847
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 24000,
+            "20/300": 6000,
+            "20/600": 12000,
+            "5/0": 9000,
+            "5/1200": 33000,
+            "5/300": 15000,
+            "5/600": 21000
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 12
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 14736,
+            "through": 930,
+            "transfer": 12952
+          },
+          "missed_connections": 15,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 24000,
+            "20/300": 6000,
+            "20/600": 12000,
+            "5/0": 9000,
+            "5/1200": 33000,
+            "5/300": 15000,
+            "5/600": 21000
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 12
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -1209,
+        "through": 210,
+        "transfer": -2895
+      },
+      "recovered_delta": {
+        "20/0": -3894,
+        "20/1200": -3894,
+        "20/300": -3894,
+        "20/600": -3894,
+        "5/0": -3894,
+        "5/1200": -3894,
+        "5/300": -3894,
+        "5/600": -3894
+      },
+      "seed": 141,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -720,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 10841,
+            "through": 900,
+            "transfer": 8307
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 600,
+            "5/1200": 9000,
+            "5/300": 2700,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 11220,
+            "through": 660,
+            "transfer": 7448
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 600,
+            "5/1200": 9000,
+            "5/300": 2700,
+            "5/600": 4800
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 379,
+        "through": -240,
+        "transfer": -859
+      },
+      "recovered_delta": {
+        "20/0": -720,
+        "20/1200": -720,
+        "20/300": -720,
+        "20/600": -720,
+        "5/0": -720,
+        "5/1200": -720,
+        "5/300": -720,
+        "5/600": -720
+      },
+      "seed": 142,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -6020,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 21543,
+            "through": 1260,
+            "transfer": 16177
+          },
+          "missed_connections": 20,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 14400,
+            "5/1200": 36000,
+            "5/300": 19800,
+            "5/600": 25200
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 8
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 19228,
+            "through": 1020,
+            "transfer": 12712
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 7800,
+            "5/1200": 28200,
+            "5/300": 12900,
+            "5/600": 18000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 7
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -2315,
+        "through": -240,
+        "transfer": -3465
+      },
+      "recovered_delta": {
+        "20/0": -6020,
+        "20/1200": -7220,
+        "20/300": -6320,
+        "20/600": -6620,
+        "5/0": -12620,
+        "5/1200": -13820,
+        "5/300": -12920,
+        "5/600": -13220
+      },
+      "seed": 143,
+      "unresolved_delta": -1
+    },
+    {
+      "accrued_delta": -4982,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15723,
+            "through": 1350,
+            "transfer": 12738
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 1800,
+            "5/1200": 17400,
+            "5/300": 5700,
+            "5/600": 9600
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 5
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 15084,
+            "through": 1470,
+            "transfer": 8275
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 1800,
+            "5/1200": 17400,
+            "5/300": 5700,
+            "5/600": 9600
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 5
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -639,
+        "through": 120,
+        "transfer": -4463
+      },
+      "recovered_delta": {
+        "20/0": -4982,
+        "20/1200": -4982,
+        "20/300": -4982,
+        "20/600": -4982,
+        "5/0": -4982,
+        "5/1200": -4982,
+        "5/300": -4982,
+        "5/600": -4982
+      },
+      "seed": 144,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 1097,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15325,
+            "through": 1560,
+            "transfer": 6723
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 600,
+            "5/1200": 12600,
+            "5/300": 3600,
+            "5/600": 6600
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 3
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16182,
+            "through": 1590,
+            "transfer": 6933
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 1200,
+            "5/1200": 14400,
+            "5/300": 4500,
+            "5/600": 7800
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 857,
+        "through": 30,
+        "transfer": 210
+      },
+      "recovered_delta": {
+        "20/0": 1097,
+        "20/1200": 2297,
+        "20/300": 1397,
+        "20/600": 1697,
+        "5/0": 1697,
+        "5/1200": 2897,
+        "5/300": 1997,
+        "5/600": 2297
+      },
+      "seed": 145,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -1200,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 20523,
+            "through": 1530,
+            "transfer": 29343
+          },
+          "missed_connections": 28,
+          "recovery_extra_seconds": {
+            "20/0": 2400,
+            "20/1200": 33600,
+            "20/300": 10200,
+            "20/600": 18000,
+            "5/0": 27600,
+            "5/1200": 58800,
+            "5/300": 35400,
+            "5/600": 43200
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 16
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 20283,
+            "through": 990,
+            "transfer": 28923
+          },
+          "missed_connections": 28,
+          "recovery_extra_seconds": {
+            "20/0": 2400,
+            "20/1200": 33600,
+            "20/300": 10200,
+            "20/600": 18000,
+            "5/0": 27600,
+            "5/1200": 58800,
+            "5/300": 35400,
+            "5/600": 43200
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 16
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -240,
+        "through": -540,
+        "transfer": -420
+      },
+      "recovered_delta": {
+        "20/0": -1200,
+        "20/1200": -1200,
+        "20/300": -1200,
+        "20/600": -1200,
+        "5/0": -1200,
+        "5/1200": -1200,
+        "5/300": -1200,
+        "5/600": -1200
+      },
+      "seed": 146,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1482,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12125,
+            "through": 1140,
+            "transfer": 8242
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 1200,
+            "5/1200": 9600,
+            "5/300": 3300,
+            "5/600": 5400
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 2
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 11180,
+            "through": 870,
+            "transfer": 7975
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 1200,
+            "5/1200": 10800,
+            "5/300": 3600,
+            "5/600": 6000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -945,
+        "through": -270,
+        "transfer": -267
+      },
+      "recovered_delta": {
+        "20/0": -1482,
+        "20/1200": -282,
+        "20/300": -1182,
+        "20/600": -882,
+        "5/0": -1482,
+        "5/1200": -282,
+        "5/300": -1182,
+        "5/600": -882
+      },
+      "seed": 147,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -2085,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 18537,
+            "through": 600,
+            "transfer": 16010
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 25200,
+            "20/300": 6300,
+            "20/600": 12600,
+            "5/0": 14400,
+            "5/1200": 39600,
+            "5/300": 20700,
+            "5/600": 27000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 11
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 18102,
+            "through": 630,
+            "transfer": 14330
+          },
+          "missed_connections": 16,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 14400,
+            "5/1200": 36000,
+            "5/300": 19800,
+            "5/600": 25200
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 9
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -435,
+        "through": 30,
+        "transfer": -1680
+      },
+      "recovered_delta": {
+        "20/0": -2085,
+        "20/1200": -5685,
+        "20/300": -2985,
+        "20/600": -3885,
+        "5/0": -2085,
+        "5/1200": -5685,
+        "5/300": -2985,
+        "5/600": -3885
+      },
+      "seed": 148,
+      "unresolved_delta": -3
+    },
+    {
+      "accrued_delta": -307,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14939,
+            "through": 2400,
+            "transfer": 11192
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 13200,
+            "20/300": 3300,
+            "20/600": 6600,
+            "5/0": 1800,
+            "5/1200": 15000,
+            "5/300": 5100,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 15682,
+            "through": 1740,
+            "transfer": 10802
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 2400,
+            "5/1200": 16800,
+            "5/300": 6000,
+            "5/600": 9600
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 743,
+        "through": -660,
+        "transfer": -390
+      },
+      "recovered_delta": {
+        "20/0": -307,
+        "20/1200": 893,
+        "20/300": -7,
+        "20/600": 293,
+        "5/0": 293,
+        "5/1200": 1493,
+        "5/300": 593,
+        "5/600": 893
+      },
+      "seed": 149,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 2307,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16314,
+            "through": 1470,
+            "transfer": 8544
+          },
+          "missed_connections": 10,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 3000,
+            "5/1200": 18600,
+            "5/300": 6900,
+            "5/600": 10800
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16635,
+            "through": 1080,
+            "transfer": 10920
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 6600,
+            "5/1200": 25800,
+            "5/300": 11400,
+            "5/600": 16200
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 7
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 321,
+        "through": -390,
+        "transfer": 2376
+      },
+      "recovered_delta": {
+        "20/0": 2307,
+        "20/1200": 5907,
+        "20/300": 3207,
+        "20/600": 4107,
+        "5/0": 5907,
+        "5/1200": 9507,
+        "5/300": 6807,
+        "5/600": 7707
+      },
+      "seed": 150,
+      "unresolved_delta": 3
+    },
+    {
+      "accrued_delta": 180,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 11995,
+            "through": 1350,
+            "transfer": 2006
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 6000,
+            "20/300": 1500,
+            "20/600": 3000,
+            "5/0": 0,
+            "5/1200": 6000,
+            "5/300": 1500,
+            "5/600": 3000
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 0
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12895,
+            "through": 930,
+            "transfer": 1706
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 8400,
+            "20/300": 2100,
+            "20/600": 4200,
+            "5/0": 0,
+            "5/1200": 8400,
+            "5/300": 2100,
+            "5/600": 4200
+          },
+          "unresolved": {
+            "local": 7,
+            "through": 0,
+            "transfer": 0
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 900,
+        "through": -420,
+        "transfer": -300
+      },
+      "recovered_delta": {
+        "20/0": 180,
+        "20/1200": 2580,
+        "20/300": 780,
+        "20/600": 1380,
+        "5/0": 180,
+        "5/1200": 2580,
+        "5/300": 780,
+        "5/600": 1380
+      },
+      "seed": 151,
+      "unresolved_delta": 2
+    },
+    {
+      "accrued_delta": 1895,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 18704,
+            "through": 1560,
+            "transfer": 9502
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 4200,
+            "5/1200": 19800,
+            "5/300": 8100,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 3
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 18224,
+            "through": 1170,
+            "transfer": 12267
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 15600,
+            "20/300": 3900,
+            "20/600": 7800,
+            "5/0": 4200,
+            "5/1200": 19800,
+            "5/300": 8100,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 3
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -480,
+        "through": -390,
+        "transfer": 2765
+      },
+      "recovered_delta": {
+        "20/0": 1895,
+        "20/1200": 1895,
+        "20/300": 1895,
+        "20/600": 1895,
+        "5/0": 1895,
+        "5/1200": 1895,
+        "5/300": 1895,
+        "5/600": 1895
+      },
+      "seed": 152,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -540,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 17220,
+            "through": 390,
+            "transfer": 13772
+          },
+          "missed_connections": 12,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 6600,
+            "5/1200": 27000,
+            "5/300": 11700,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 8
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 17010,
+            "through": 180,
+            "transfer": 13652
+          },
+          "missed_connections": 12,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 20400,
+            "20/300": 5100,
+            "20/600": 10200,
+            "5/0": 6600,
+            "5/1200": 27000,
+            "5/300": 11700,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 9,
+            "through": 0,
+            "transfer": 8
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -210,
+        "through": -210,
+        "transfer": -120
+      },
+      "recovered_delta": {
+        "20/0": -540,
+        "20/1200": -540,
+        "20/300": -540,
+        "20/600": -540,
+        "5/0": -540,
+        "5/1200": -540,
+        "5/300": -540,
+        "5/600": -540
+      },
+      "seed": 153,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -230,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 14026,
+            "through": 1080,
+            "transfer": 9564
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 2400,
+            "5/1200": 16800,
+            "5/300": 6000,
+            "5/600": 9600
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 14396,
+            "through": 750,
+            "transfer": 9294
+          },
+          "missed_connections": 0,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 14400,
+            "20/300": 3600,
+            "20/600": 7200,
+            "5/0": 2400,
+            "5/1200": 16800,
+            "5/300": 6000,
+            "5/600": 9600
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 370,
+        "through": -330,
+        "transfer": -270
+      },
+      "recovered_delta": {
+        "20/0": -230,
+        "20/1200": -230,
+        "20/300": -230,
+        "20/600": -230,
+        "5/0": -230,
+        "5/1200": -230,
+        "5/300": -230,
+        "5/600": -230
+      },
+      "seed": 154,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -860,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 11693,
+            "through": 1260,
+            "transfer": 14137
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 2400,
+            "5/1200": 19200,
+            "5/300": 6600,
+            "5/600": 10800
+          },
+          "unresolved": {
+            "local": 2,
+            "through": 0,
+            "transfer": 12
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 11643,
+            "through": 570,
+            "transfer": 14017
+          },
+          "missed_connections": 7,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 3000,
+            "5/1200": 21000,
+            "5/300": 7500,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 3,
+            "through": 0,
+            "transfer": 12
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -50,
+        "through": -690,
+        "transfer": -120
+      },
+      "recovered_delta": {
+        "20/0": -860,
+        "20/1200": 340,
+        "20/300": -560,
+        "20/600": -260,
+        "5/0": -260,
+        "5/1200": 940,
+        "5/300": 40,
+        "5/600": 340
+      },
+      "seed": 155,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -2290,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 19502,
+            "through": 1980,
+            "transfer": 13421
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 9000,
+            "5/1200": 30600,
+            "5/300": 14400,
+            "5/600": 19800
+          },
+          "unresolved": {
+            "local": 13,
+            "through": 0,
+            "transfer": 5
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 18967,
+            "through": 1800,
+            "transfer": 11846
+          },
+          "missed_connections": 13,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 21600,
+            "20/300": 5400,
+            "20/600": 10800,
+            "5/0": 9000,
+            "5/1200": 30600,
+            "5/300": 14400,
+            "5/600": 19800
+          },
+          "unresolved": {
+            "local": 13,
+            "through": 0,
+            "transfer": 5
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -535,
+        "through": -180,
+        "transfer": -1575
+      },
+      "recovered_delta": {
+        "20/0": -2290,
+        "20/1200": -2290,
+        "20/300": -2290,
+        "20/600": -2290,
+        "5/0": -2290,
+        "5/1200": -2290,
+        "5/300": -2290,
+        "5/600": -2290
+      },
+      "seed": 156,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 204,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 15436,
+            "through": 1410,
+            "transfer": 14061
+          },
+          "missed_connections": 14,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 4200,
+            "5/1200": 23400,
+            "5/300": 9000,
+            "5/600": 13800
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 8
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16240,
+            "through": 1170,
+            "transfer": 13701
+          },
+          "missed_connections": 14,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 19200,
+            "20/300": 4800,
+            "20/600": 9600,
+            "5/0": 4200,
+            "5/1200": 23400,
+            "5/300": 9000,
+            "5/600": 13800
+          },
+          "unresolved": {
+            "local": 8,
+            "through": 0,
+            "transfer": 8
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 804,
+        "through": -240,
+        "transfer": -360
+      },
+      "recovered_delta": {
+        "20/0": 204,
+        "20/1200": 204,
+        "20/300": 204,
+        "20/600": 204,
+        "5/0": 204,
+        "5/1200": 204,
+        "5/300": 204,
+        "5/600": 204
+      },
+      "seed": 157,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1817,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12201,
+            "through": 1380,
+            "transfer": 17443
+          },
+          "missed_connections": 21,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 7800,
+            "5/1200": 25800,
+            "5/300": 12300,
+            "5/600": 16800
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 11
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12327,
+            "through": 1320,
+            "transfer": 15560
+          },
+          "missed_connections": 18,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 16800,
+            "20/300": 4200,
+            "20/600": 8400,
+            "5/0": 5400,
+            "5/1200": 22200,
+            "5/300": 9600,
+            "5/600": 13800
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 10
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 126,
+        "through": -60,
+        "transfer": -1883
+      },
+      "recovered_delta": {
+        "20/0": -1817,
+        "20/1200": -3017,
+        "20/300": -2117,
+        "20/600": -2417,
+        "5/0": -4217,
+        "5/1200": -5417,
+        "5/300": -4517,
+        "5/600": -4817
+      },
+      "seed": 158,
+      "unresolved_delta": -1
+    },
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 18612,
+            "through": 900,
+            "transfer": 13584
+          },
+          "missed_connections": 9,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 3000,
+            "5/1200": 21000,
+            "5/300": 7500,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 11,
+            "through": 0,
+            "transfer": 4
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 18612,
+            "through": 900,
+            "transfer": 13584
+          },
+          "missed_connections": 9,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 18000,
+            "20/300": 4500,
+            "20/600": 9000,
+            "5/0": 3000,
+            "5/1200": 21000,
+            "5/300": 7500,
+            "5/600": 12000
+          },
+          "unresolved": {
+            "local": 11,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 159,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1740,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 16947,
+            "through": 1500,
+            "transfer": 11181
+          },
+          "missed_connections": 8,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 9000,
+            "5/1200": 31800,
+            "5/300": 14700,
+            "5/600": 20400
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 9
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 16467,
+            "through": 390,
+            "transfer": 11031
+          },
+          "missed_connections": 8,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 22800,
+            "20/300": 5700,
+            "20/600": 11400,
+            "5/0": 9000,
+            "5/1200": 31800,
+            "5/300": 14700,
+            "5/600": 20400
+          },
+          "unresolved": {
+            "local": 10,
+            "through": 0,
+            "transfer": 9
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": -480,
+        "through": -1110,
+        "transfer": -150
+      },
+      "recovered_delta": {
+        "20/0": -1740,
+        "20/1200": -1740,
+        "20/300": -1740,
+        "20/600": -1740,
+        "5/0": -1740,
+        "5/1200": -1740,
+        "5/300": -1740,
+        "5/600": -1740
+      },
+      "seed": 160,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 854,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 10969,
+            "through": 1560,
+            "transfer": 4626
+          },
+          "missed_connections": 3,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 9600,
+            "20/300": 2400,
+            "20/600": 4800,
+            "5/0": 600,
+            "5/1200": 10200,
+            "5/300": 3000,
+            "5/600": 5400
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 3
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 11325,
+            "through": 1380,
+            "transfer": 5304
+          },
+          "missed_connections": 4,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 1200,
+            "5/1200": 12000,
+            "5/300": 3900,
+            "5/600": 6600
+          },
+          "unresolved": {
+            "local": 5,
+            "through": 0,
+            "transfer": 4
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 356,
+        "through": -180,
+        "transfer": 678
+      },
+      "recovered_delta": {
+        "20/0": 854,
+        "20/1200": 2054,
+        "20/300": 1154,
+        "20/600": 1454,
+        "5/0": 1454,
+        "5/1200": 2654,
+        "5/300": 1754,
+        "5/600": 2054
+      },
+      "seed": 161,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12919,
+            "through": 1140,
+            "transfer": 11810
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 2400,
+            "5/1200": 14400,
+            "5/300": 5400,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 6
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12919,
+            "through": 1140,
+            "transfer": 11810
+          },
+          "missed_connections": 11,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 12000,
+            "20/300": 3000,
+            "20/600": 6000,
+            "5/0": 2400,
+            "5/1200": 14400,
+            "5/300": 5400,
+            "5/600": 8400
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 6
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 162,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": 0,
+      "arms": {
+        "headway": {
+          "accrued": {
+            "local": 12792,
+            "through": 690,
+            "transfer": 11363
+          },
+          "missed_connections": 12,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 0,
+            "5/1200": 10800,
+            "5/300": 2700,
+            "5/600": 5400
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 5
+          }
+        },
+        "transfer-aware": {
+          "accrued": {
+            "local": 12792,
+            "through": 690,
+            "transfer": 11363
+          },
+          "missed_connections": 12,
+          "recovery_extra_seconds": {
+            "20/0": 0,
+            "20/1200": 10800,
+            "20/300": 2700,
+            "20/600": 5400,
+            "5/0": 0,
+            "5/1200": 10800,
+            "5/300": 2700,
+            "5/600": 5400
+          },
+          "unresolved": {
+            "local": 4,
+            "through": 0,
+            "transfer": 5
+          }
+        }
+      },
+      "cohort_delta": {
+        "local": 0,
+        "through": 0,
+        "transfer": 0
+      },
+      "recovered_delta": {
+        "20/0": 0,
+        "20/1200": 0,
+        "20/300": 0,
+        "20/600": 0,
+        "5/0": 0,
+        "5/1200": 0,
+        "5/300": 0,
+        "5/600": 0
+      },
+      "seed": 163,
+      "unresolved_delta": 0
+    }
+  ],
+  "schema": "gnn-transit/terminal-recovery-extension-v1",
+  "seconds_at_cutoff": 3600,
+  "seconds_between_recovery_departures": 600
+}

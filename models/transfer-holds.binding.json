@@ -1,0 +1,86 @@
+{
+  "axes": {
+    "holds": 3,
+    "routes": 2,
+    "stops": 1,
+    "vehicles_per_route": 3
+  },
+  "clock": {
+    "horizon": 3600,
+    "rule": "transfers.run",
+    "unit": "second"
+  },
+  "config_schema": "gnn-transit/interchange-v1",
+  "configuration": "fixtures/small.json",
+  "decisions": {
+    "policies": [
+      "timetable",
+      "headway",
+      "transfer-aware"
+    ],
+    "rule": "dispatch.decide"
+  },
+  "factors": {
+    "arrival": [
+      "events.generate",
+      "events.Config.arrival_jitter_seconds",
+      "events.Vehicle.arrival"
+    ],
+    "clock": [
+      "transfers.run",
+      "events.Config.horizon_seconds"
+    ],
+    "departure": [
+      "transfers.run",
+      "events.Vehicle.arrival"
+    ],
+    "destination": [
+      "events.Passenger.kind",
+      "events.Route.transfer_probability",
+      "events.generate"
+    ],
+    "estimate": [
+      "events.Message",
+      "events.Config.message_lag_seconds",
+      "events.Config.eta_error_seconds",
+      "dispatch.View.from_public"
+    ],
+    "hold": [
+      "dispatch.decide",
+      "events.Config.holds_seconds"
+    ],
+    "load": [
+      "transfers.run",
+      "events.Config.capacity"
+    ],
+    "queue": [
+      "transfers.run",
+      "transfers.board",
+      "events.Route.local_wave"
+    ],
+    "score": [
+      "transfers.score",
+      "events.Config.unresolved_penalty_seconds"
+    ],
+    "wait": [
+      "transfers.score",
+      "events.Passenger.ready"
+    ]
+  },
+  "holds_seconds": [
+    0,
+    30,
+    60
+  ],
+  "priors": {
+    "arrival_jitter": "events.Config.arrival_jitter_seconds",
+    "eta_error": "events.Config.eta_error_seconds",
+    "local_wave": "events.Route.local_wave",
+    "onward_ride": "events.Route.ride_seconds",
+    "ride_jitter": "events.Config.ride_jitter_seconds",
+    "transfer": "events.Route.transfer_probability",
+    "world_generator": "events.generate"
+  },
+  "schema": "gnn-transit/model-binding-v1",
+  "source_sha256": "e6c6a8b3b8e53481fae5977632f501ed80b7ae4406b4d8bcb5ba3866f2e2e5c0"
+}

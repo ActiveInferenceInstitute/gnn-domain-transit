@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "assumptions": "(q arrivals seats : ℕ)",
+    "model": "756b0b30bbba3be63341df0fb05ab54b12fde13b9291b1bee955e0683a3ca492",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationTransit.rider_conservation"
+    ]
+  },
+  "second": {
+    "assumptions": "(q arrivals interval : ℝ)",
+    "model": "35a6a8ddbd405909294380f92bd78f3b507f0f8754cf99a091317e947d82c7d5",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationTransit.waiting_area"
+    ]
+  }
+}

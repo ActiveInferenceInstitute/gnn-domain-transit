@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "nominal_gap",
+    "forecast_gap"
+  ],
+  "design": "489c8685c461c964fd624201e61188d4713dc68f9b85b1c6c630217c0bfa5083",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "accrued passenger-seconds per interchange episode",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "2f2061e45aa54343c338bd2fc460e7608456fb755201224ae826976367d7c53d",
+  "preregistration": "362ce43699cdd5b88dc08de6acd855dde5fbd3a4c87d27a0628cd8111c94ed4a",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Additional passenger-seconds needed to clear the terminal queue.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "09.primary",
+  "validator": "999aceeda7b4eb866b2147566a3478958ad8c9c3836901c8d9eb55e729811c66"
+}

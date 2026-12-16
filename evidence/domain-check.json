@@ -1,0 +1,135 @@
+{
+  "finding": "At realized cadences 550, 600 and 650 seconds, selected holds added delay in 20, 0 and 0 cells, respectively. At fixed cadence 600, a 30-second hold with 19 incumbents and one caught transfer yields zero net saving.",
+  "limitation": "This exact, finite stress grid has one connection, perfect readiness and count, no local queue or downstream effects, and known realized successor times only in the comparator.",
+  "measures": {
+    "capacity": 20,
+    "group_sizes": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "nominal_headway_seconds": 600,
+    "ready_offsets_seconds": [
+      29,
+      30,
+      31,
+      59,
+      60,
+      61
+    ],
+    "summaries": {
+      "550": {
+        "cells": 504,
+        "max_regret_passenger_seconds": 100,
+        "selected_cost_increase": 20,
+        "selected_no_saving": 0,
+        "selected_nonzero": 264,
+        "suboptimal_cost": 20
+      },
+      "600": {
+        "cells": 504,
+        "max_regret_passenger_seconds": 0,
+        "selected_cost_increase": 0,
+        "selected_no_saving": 15,
+        "selected_nonzero": 264,
+        "suboptimal_cost": 0
+      },
+      "650": {
+        "cells": 504,
+        "max_regret_passenger_seconds": 0,
+        "selected_cost_increase": 0,
+        "selected_no_saving": 0,
+        "selected_nonzero": 264,
+        "suboptimal_cost": 0
+      }
+    },
+    "through_loads": [
+      0,
+      20
+    ],
+    "witnesses": [
+      {
+        "best_hold_seconds": 0,
+        "estimated_saving_passenger_seconds": 30.0,
+        "exact_by_hold": {
+          "0": 0,
+          "30": -50,
+          "60": -650
+        },
+        "exact_saving_passenger_seconds": -50,
+        "incumbents": 19,
+        "next_departure_seconds": 550,
+        "ready_offset_seconds": 30,
+        "regret_passenger_seconds": 50,
+        "selected_hold_seconds": 30,
+        "transfer_group": 1
+      },
+      {
+        "best_hold_seconds": 0,
+        "estimated_saving_passenger_seconds": 30.0,
+        "exact_by_hold": {
+          "0": 0,
+          "30": 0,
+          "60": -600
+        },
+        "exact_saving_passenger_seconds": 0,
+        "incumbents": 19,
+        "next_departure_seconds": 600,
+        "ready_offset_seconds": 30,
+        "regret_passenger_seconds": 0,
+        "selected_hold_seconds": 30,
+        "transfer_group": 1
+      },
+      {
+        "best_hold_seconds": 30,
+        "estimated_saving_passenger_seconds": 30.0,
+        "exact_by_hold": {
+          "0": 0,
+          "30": 50,
+          "60": -550
+        },
+        "exact_saving_passenger_seconds": 50,
+        "incumbents": 19,
+        "next_departure_seconds": 650,
+        "ready_offset_seconds": 30,
+        "regret_passenger_seconds": 0,
+        "selected_hold_seconds": 30,
+        "transfer_group": 1
+      },
+      {
+        "best_hold_seconds": 0,
+        "estimated_saving_passenger_seconds": 0.0,
+        "exact_by_hold": {
+          "0": 0,
+          "30": -570,
+          "60": -600
+        },
+        "exact_saving_passenger_seconds": 0,
+        "incumbents": 19,
+        "next_departure_seconds": 600,
+        "ready_offset_seconds": 31,
+        "regret_passenger_seconds": 0,
+        "selected_hold_seconds": 0,
+        "transfer_group": 1
+      },
+      {
+        "best_hold_seconds": 0,
+        "estimated_saving_passenger_seconds": 0.0,
+        "exact_by_hold": {
+          "0": 0,
+          "30": -570,
+          "60": -1140
+        },
+        "exact_saving_passenger_seconds": 0,
+        "incumbents": 19,
+        "next_departure_seconds": 600,
+        "ready_offset_seconds": 61,
+        "regret_passenger_seconds": 0,
+        "selected_hold_seconds": 0,
+        "transfer_group": 1
+      }
+    ]
+  },
+  "question": "When does a hold chosen with a perfect readiness forecast increase realized passenger time?"
+}

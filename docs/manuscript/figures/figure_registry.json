@@ -1,0 +1,77 @@
+{
+  "schema_version": "template-infrastructure-figure-registry-v1",
+  "figures": [
+    {
+      "filename": "panel-1.png",
+      "caption": "This mean counts queueing until boarding or closing and hold time borne by riders already aboard.",
+      "label": "fig:panel1",
+      "metadata": {
+        "alt_text": "passenger-minutes. Timetable 511.03, Headway 490.77, Transfer-aware 478.42."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-2.png",
+      "caption": "This is the average number of riders per world who missed a scheduled connection they could have made under the published timetable.",
+      "label": "fig:panel2",
+      "metadata": {
+        "alt_text": "riders. Timetable 11.2, Headway 10, Transfer-aware 10.5."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-3.png",
+      "caption": "Each value averages the within-world 95th percentile and includes censored waits through closing.",
+      "label": "fig:panel3",
+      "metadata": {
+        "alt_text": "seconds. Timetable 837.2, Headway 833.8, Transfer-aware 832.3."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-4.png",
+      "caption": "This mean counts riders left at the interchange when all service has ended.",
+      "label": "fig:panel4",
+      "metadata": {
+        "alt_text": "riders. Timetable 15.7, Headway 13.6, Transfer-aware 14.5."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-5.png",
+      "caption": "Negative differences favor transfer-aware dispatch and positive differences favor headway dispatch.",
+      "label": "fig:panel5",
+      "metadata": {
+        "alt_text": "mean delta passenger-seconds. 0 s penalty −740.8, 600 s penalty −200.8, 900 s penalty 69.2, 1200 s penalty 339.2."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-6.png",
+      "caption": "Transfer-aware minus headway, including terminal recovery. Labels show first departure offset. Each route has five seats every 600 seconds.",
+      "label": "fig:panel6",
+      "metadata": {
+        "alt_text": "mean difference in passenger-seconds. +0 s −833.73, +300 s −786.86, +600 s −739.98, +1200 s −646.23."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-7.png",
+      "caption": "Mean accrued passenger-seconds per world across the held-out worlds. Lower values are preferred. The first two rows form the paired comparison.",
+      "label": "fig:panel7",
+      "metadata": {
+        "alt_text": "accrued passenger-seconds per world. nominal hold 30152, forecast hold 30116, headway 31650, nominal successor 30116."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "paired.png",
+      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use separate scales.",
+      "label": "fig:paired",
+      "metadata": {
+        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+      },
+      "generated_by": "scripts/illustrate.py"
+    }
+  ]
+}

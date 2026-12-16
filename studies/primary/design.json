@@ -1,0 +1,42 @@
+{
+  "action": "hold_schedule",
+  "baseline": "nominal_gap",
+  "direction": "min",
+  "latent": "successor_gaps",
+  "limitation": "A shared transfer readiness is known, and successor vehicles follow exogenous service times.",
+  "mechanism": "Update the two-point successor law from a noisy dispatch message and retain capacity overflow.",
+  "name": "Transfer holding with successor uncertainty",
+  "observation": "dispatch_message_and_queue",
+  "parameters": {
+    "capacity": 12,
+    "cycle": 600,
+    "cycles": 8,
+    "hold": 35,
+    "late_rate": 0.55,
+    "long_gap": 470,
+    "message_accuracy": 0.85,
+    "nominal": 300,
+    "short_gap": 120,
+    "successor_capacity": 8,
+    "through_max": 10,
+    "transfer_max": 13
+  },
+  "proposal": "forecast_gap",
+  "question": "When does a noisy successor forecast improve holds across a recurring capacity-constrained queue?",
+  "recovery": "Additional passenger-seconds needed to clear the terminal queue.",
+  "settings": {
+    "development": {
+      "message_accuracy": 0.6,
+      "transfer_max": 10
+    },
+    "mechanism": {},
+    "stress": {
+      "capacity": 10,
+      "late_rate": 0.7,
+      "successor_capacity": 4,
+      "transfer_max": 18
+    }
+  },
+  "stress": "More riders and less successor capacity propagate missed boardings across cycles.",
+  "unit": "accrued passenger-seconds per interchange episode"
+}

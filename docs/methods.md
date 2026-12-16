@@ -1,0 +1,54 @@
+# Interchange methods
+
+## Scope and replay
+
+Python 3.12+ and the standard library are sufficient. Run `python3 experiment.py --config fixtures/small.json --seed 17 --output output/run-17.json` from the checkout. The evaluator sidecar is `output/run-17.evaluator.json`. Pass the config and both files to `python3 tests/independent_scorer.py` to confirm the trace linkage and independently reconstruct outcomes. Seed 17 is a separate regression replay. The development panel uses seeds 0 through 9. The deterministic hold rules need no sampling stream.
+
+The schema `gnn-transit/interchange-v1` fixes a 3,600-second horizon, a single interchange, two routes, three buses per route, 600-second scheduled spacing, 20 seats and holds of 0, 30 or 60 seconds. The fixture chooses the scheduled offset, arrival and ride jitter, transfer probabilities, platform demand, walking time, message delay and censor penalty. For a signed seed \(s\), set \(j=2s\) if nonnegative and \(j=-2s-1\) otherwise, using stream seeds \(2j\) for passenger and forecast-count draws and \(2j+1\) for ride, arrival and ETA-error draws. The same inputs are drawn before control and shared by all policies. Delaying a receiving bus changes boarding and later queues. Its feeder-alighting time and simulated downstream travel draw remain those of the generated world.
+
+## Clock and observation boundary
+
+At a common second the phase order is **arrive, alight, join, decide, board, depart**. Sort vehicles within each phase by vehicle ID, and queue-join aggregates by fixture route order. A departing bus allocates seats at departure after all platform releases for that second. The queue is FIFO by ready second and then rider ID, with available seats equal to capacity less through load. A rider ready at the departure second can catch the bus and a rider ready one second later misses that departure. A previous departure counts only if its phase has already occurred. All decisions at a given second precede every departure at that second.
+
+A decision sees the receiving vehicle ID and route, current time and scheduled arrival, through load, current queue length, last completed departure on the same route, whether another same-route vehicle is scheduled in the fixture, and the most recently generated message from a counterpart feeder that has not arrived. Messages are available at their release seconds. Same-generation candidates are resolved by the lexical maximum feeder ID. The model drops a feeder's estimate upon actual arrival, because its ready riders become visible as they enter the platform queue. During the walking interval between these events a walker contributes no public queue count. Decision views reject unknown fields and a message released after the decision second, while private rider destination and future realized arrival arrays remain outside the dispatch interface.
+
+A counterfactual change to a later realized arrival leaves earlier public events invariant when released messages and ready events before that time are held fixed. Backend cost objects and final terminal counters are outputs and cannot appear in a decision input. Quantitative outputs are invariant to clock and filesystem path metadata. Deleting the public execution metadata allows event replay comparisons across revisions with identical model behavior. The evaluator's public digest must be recomputed if any public bytes change.
+
+## Control and time accounting
+
+Timetable targets the published arrival slot and headway targets the previous departure plus 600 seconds, falling back to timetable on the first bus. The hold is the smallest permissible action at least as long as the required time to target, clipping to the menu bounds. Transfer-aware dispatch starts with the timetable hold and considers extending it only when estimated saved waiting from catching a connection exceeds the incumbent riders' delay. Available room subtracts through riders and currently ready riders. It assigns equal mass to each integer second from ETA minus error through ETA plus error, inclusive. A rider ready exactly at departure can board. Catch probability is zero below that interval and one above. Differences in catch probability are multiplied by estimated riders with seats and one headway of avoidable wait, or time remaining to closing for a last bus. Additional hold time is charged to through riders and ready riders with seats. Missing or stale estimates use the timetable action. The age test uses generation time and accepts estimates exactly at the maximum age. Ties keep the shortest action with positive estimated improvement, or the timetable action if gains are nonpositive. No message request action is needed in this fixture with scheduled message release.
+
+The free-flow delay reference starts at platform readiness for riders joining a queue and actual arrival for through and alight-only riders. For each rider take departure second less ready second. An alight-only rider completes immediately with zero wait. A through rider incurs the onboard hold. A boarding rider completes at realized departure plus the assigned bus's onward ride time. If the rider is still queued at closing, use the time from readiness to the 3,600-second horizon and record no completion time. This accrues existing delay without estimating the eventual wait. The public total is the area under queue length plus through load times hold, so it is recoverable without identities. The evaluator independently sums rider outcomes and adds a separate 600 passenger-second penalty for each unresolved journey. All delay terms use passenger-seconds and divide by 60 for passenger-minutes.
+
+The planned connection is the earliest scheduled slot on the other route at or after the feeder's scheduled slot plus walk time. A transfer is missed if the rider had a planned connection and later boarded a later bus or stayed unresolved. Riders without a planned connection contribute to delay and unresolved counts. A boarding on a bus earlier than the planned slot is a valid connection. The nearest-rank P95 is over the full passenger ledger, including censored riders and zero-delay alighters. The independent scorer verifies the event phases, queue and through counts, the pre-action view, seats, terminal waiting, both costs and the per-rider ledger.
+
+## Evidence and limits
+
+The matched pilot and a separate seed-17 replay are committed in `evidence/pilot.json`. Regenerate them with `python3 scripts/paper_data.py`. Both the code and the independent scorer use the same versioned exogenous worlds. Different policies can change real assignments and completion despite paired demands. The reported worlds measure implementation behavior for one fixture. There are no observed riders, calibrated ETA errors, downstream delays, standing riders or network spillback. Maximum additional hold per decision is 60 seconds. There is no hard passenger tail-wait constraint in this release. Changing the deadline, penalty, timetable offsets, traffic dependence or forecast errors can change policy ordering.
+
+## Independent GNN reader check
+
+For the source check, set `GNN` to the standalone Generalized Notation Notation checkout at `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. Run `python3 -I bind.py "$GNN"` for the original v1 control and `python3 -I scripts/verify_model.py "$GNN"` for the new domain declaration. Each command authenticates the parser files against the repository pin before loading them. The domain record in `models/domain-reader.json` captures source digest, declared axes, parameter names and connection count. Parsing establishes the declared graph structure. Tests and independent calculations separately exercise the executable semantics.
+
+## Testing the assumed observation model
+
+The binary reference updates risk odds with a transition and a second emission. Its posterior is a control for filtering arithmetic. The dispatch rule instead integrates a count of feasible ready times for each hold. These probabilities depend on time and action, so a single probability of lateness cannot replace them.
+
+The [message experiment](../scripts/model_study.py) shifts every reported readiness time while preserving true arrivals, passengers, release times, count noise and the policy's assumed error width. All policies that ignore messages remain invariant. The comparison repeats the dispatch simulation and scores fresh ledgers. Changed holds compare the same vehicle in the same world against its nominal transfer-aware decision. A total blackout is a negative control for the transfer term. Its delay and unresolved counts must match timetable on every seed. Each row stores integer passenger-seconds. Means convert to passenger-minutes only after pooling equal-weight worlds.
+
+## Optional sensing and the domain experiment
+
+A late estimate updates the probability of a connection at risk. The dispatcher also needs the seat count and transfer load. A read has no direct interpretation in passenger-seconds. The reference emission channel is offered once on either side of its state transition. Each observation has an illustrative base fee of 0.05 nats. A skipped read leaves the belief unchanged at that instant.
+
+[The model](../models/acquisition.gnn.md) extends the [frozen control](../models/reference.gnn.md). Its reader receipt records the graph variables and edges. [The executable solver](../scripts/acquisition.py) evaluates all 6 deterministic policies, including schedules that ignore the first outcome. It checks the optimum against a separate recursion. The input prior and observation parameters come from the source-bound reference record. Each loss combines terminal log loss and read fees in nats. A positive saving measures the value of waiting for information before committing to a second purchase.
+
+| Multiplier | Early fee | Late fee | Fixed loss | Conditional loss | Saving |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0.0000 | 0.0000 | 0.317457 | 0.317457 | 0.000000 |
+| 0.5 | 0.0250 | 0.0250 | 0.367457 | 0.367457 | 0.000000 |
+| 1 | 0.0500 | 0.0500 | 0.411069 | 0.411069 | 0.000000 |
+| 2 | 0.1000 | 0.1000 | 0.461069 | 0.461069 | 0.000000 |
+| 4 | 0.2000 | 0.2000 | 0.561069 | 0.561069 | 0.000000 |
+| 8 | 0.4000 | 0.4000 | 0.624971 | 0.624971 | 0.000000 |
+
+At the base fees the best fixed schedule scored 0.411069 nats and the conditional rule scored 0.411069 nats. No grid point gave a measurable reduction from conditioning the last purchase on the first outcome. The [branch probabilities and latent-path scores](../evidence/acquisition.json) are reproducible with `python3 scripts/acquisition.py`. Check the regression against the v1 likelihoods in [the reduction test](../tests/test_acquisition.py). The model comparison uses exact enumeration, so the fee grid has no sampling error. Its conclusions depend on the stated channels and prices.

@@ -1,0 +1,38 @@
+{
+  "action": "stop_holds",
+  "baseline": "timetable_hold",
+  "direction": "min",
+  "latent": "running_time_shocks",
+  "limitation": "One corridor with fluid arrivals, a reference departure and no overtaking omits network responses.",
+  "mechanism": "Holding uses the previous departure and thereby responds to unequal headways during a disturbance.",
+  "name": "Headway holding against demand-induced bunching",
+  "observation": "platform_arrival_and_preceding_departure",
+  "parameters": {
+    "buses": 4,
+    "demand": 0.06,
+    "dwell_base": 5,
+    "dwell_per_rider": 1.8,
+    "headway": 180,
+    "hold_cap": 100,
+    "segment": 340,
+    "shock": 42,
+    "stops": 6,
+    "through": 5
+  },
+  "proposal": "headway_hold",
+  "question": "Does headway regulation offset the arrival-load dwell feedback after a running-time shock?",
+  "recovery": "Mean absolute deviation of internal departure gaps from the nominal headway.",
+  "settings": {
+    "development": {
+      "shock": 12
+    },
+    "mechanism": {},
+    "stress": {
+      "demand": 0.105,
+      "dwell_per_rider": 3,
+      "shock": 65
+    }
+  },
+  "stress": "Higher point demand, running-time shocks and dwell per rider amplify bunching.",
+  "unit": "platform and holding passenger-seconds per corridor"
+}

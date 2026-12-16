@@ -1,0 +1,685 @@
+{
+  "bridge": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+  "files": {
+    "models/acquisition.gnn.md": {
+      "graph": {
+        "annotations": {
+          "read": "Action",
+          "sensor": "LikelihoodMapping",
+          "signal": "Observation",
+          "state": "HiddenState",
+          "transition": "TransitionMatrix"
+        },
+        "axes": {
+          "belief": [
+            2
+          ],
+          "fee": [
+            2
+          ],
+          "read": [
+            2
+          ],
+          "risk": [
+            1
+          ],
+          "sensor": [
+            2,
+            2,
+            2
+          ],
+          "signal": [
+            2
+          ],
+          "state": [
+            2
+          ],
+          "transition": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "state"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "read"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "sensor"
+            ],
+            "DIRECTED",
+            [
+              "signal"
+            ]
+          ],
+          [
+            [
+              "signal"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "transition"
+            ]
+          ],
+          [
+            [
+              "transition"
+            ],
+            "DIRECTED",
+            [
+              "state"
+            ]
+          ],
+          [
+            [
+              "fee"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "read"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "09-transit optional sensing",
+        "parameters": {
+          "early_cost": 0.05,
+          "late_cost": 0.05,
+          "outcomes": 2,
+          "prior_yes": 0.25
+        }
+      },
+      "identifiers": {
+        "read": "term-action",
+        "sensor": "term-likelihood",
+        "signal": "term-observation",
+        "state": "term-hidden-state",
+        "transition": "term-transition"
+      },
+      "local_roles": [
+        "belief",
+        "fee",
+        "risk"
+      ],
+      "original_labels": {},
+      "sha256": "aeb06799ef10b670d9dc240925d8996a32ed24a9f1f2663a2c5728f4517aa091"
+    },
+    "models/reference.gnn.md": {
+      "graph": {
+        "annotations": {
+          "A": "LikelihoodMapping",
+          "B": "TransitionMatrix",
+          "C": "Preference",
+          "D": "Prior",
+          "o": "Observation",
+          "s": "HiddenState",
+          "t": "Time",
+          "u": "Action"
+        },
+        "axes": {
+          "A": [
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            1
+          ],
+          "C": [
+            2
+          ],
+          "D": [
+            2
+          ],
+          "o": [
+            2
+          ],
+          "s": [
+            2
+          ],
+          "t": [
+            1
+          ],
+          "u": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            "UNDIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "B"
+            ]
+          ],
+          [
+            [
+              "u"
+            ],
+            "DIRECTED",
+            [
+              "B"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "The missed connection / two-step observation control",
+        "parameters": {
+          "emission_no": 0.12,
+          "emission_yes": 0.85,
+          "enter_yes": 0.15,
+          "prior_yes": 0.25,
+          "stay_yes": 0.82
+        }
+      },
+      "identifiers": {
+        "A": "term-likelihood",
+        "B": "term-transition",
+        "C": "term-preference",
+        "D": "term-prior",
+        "o": "term-observation",
+        "s": "term-hidden-state",
+        "t": "term-time",
+        "u": "term-action"
+      },
+      "local_roles": [],
+      "original_labels": {
+        "A": "LikelihoodMatrix",
+        "B": "TransitionMatrix",
+        "C": "LogPreferenceVector",
+        "D": "PriorOverHiddenStates",
+        "o": "Observation",
+        "s": "HiddenState",
+        "t": "Time",
+        "u": "Action"
+      },
+      "sha256": "45f6c42ed4ee2063d7adcf4f383639c619f331a8481aad7660e385669fb11754"
+    },
+    "models/transfer-holds.gnn.md": {
+      "graph": {
+        "annotations": {
+          "arrival": "HiddenState",
+          "clock": "Time",
+          "estimate": "Observation",
+          "hold": "Action"
+        },
+        "axes": {
+          "arrival": [
+            2,
+            3
+          ],
+          "clock": [
+            1
+          ],
+          "departure": [
+            2,
+            3
+          ],
+          "destination": [
+            1
+          ],
+          "estimate": [
+            1
+          ],
+          "hold": [
+            1
+          ],
+          "load": [
+            2,
+            3
+          ],
+          "queue": [
+            2
+          ],
+          "score": [
+            1
+          ],
+          "wait": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "arrival"
+            ],
+            "DIRECTED",
+            [
+              "clock"
+            ]
+          ],
+          [
+            [
+              "arrival"
+            ],
+            "DIRECTED",
+            [
+              "estimate"
+            ]
+          ],
+          [
+            [
+              "destination"
+            ],
+            "DIRECTED",
+            [
+              "queue"
+            ]
+          ],
+          [
+            [
+              "load"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "queue"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "estimate"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "clock"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "hold"
+            ],
+            "DIRECTED",
+            [
+              "departure"
+            ]
+          ],
+          [
+            [
+              "arrival"
+            ],
+            "DIRECTED",
+            [
+              "departure"
+            ]
+          ],
+          [
+            [
+              "departure"
+            ],
+            "DIRECTED",
+            [
+              "wait"
+            ]
+          ],
+          [
+            [
+              "queue"
+            ],
+            "DIRECTED",
+            [
+              "wait"
+            ]
+          ],
+          [
+            [
+              "wait"
+            ],
+            "DIRECTED",
+            [
+              "score"
+            ]
+          ]
+        ],
+        "horizon": 3600,
+        "name": "Bus holding with delayed transfer estimates",
+        "parameters": {
+          "capacity": 20,
+          "headway": 600,
+          "hold_long": 60,
+          "hold_short": 30,
+          "hold_zero": 0,
+          "routes": 2,
+          "stops": 1,
+          "vehicles_per_route": 3
+        }
+      },
+      "identifiers": {
+        "arrival": "term-hidden-state",
+        "clock": "term-time",
+        "estimate": "term-observation",
+        "hold": "term-action"
+      },
+      "local_roles": [
+        "departure",
+        "destination",
+        "load",
+        "queue",
+        "score",
+        "wait"
+      ],
+      "original_labels": {},
+      "sha256": "e6c6a8b3b8e53481fae5977632f501ed80b7ae4406b4d8bcb5ba3866f2e2e5c0"
+    },
+    "models/v2.gnn.md": {
+      "graph": {
+        "annotations": {
+          "arrival": "HiddenState",
+          "clock": "Time",
+          "forecast": "Observation",
+          "hold": "Action",
+          "readiness": "HiddenState"
+        },
+        "axes": {
+          "arrival": [
+            2,
+            3
+          ],
+          "clock": [
+            1
+          ],
+          "forecast": [
+            3
+          ],
+          "hold": [
+            3
+          ],
+          "queue": [
+            2
+          ],
+          "readiness": [
+            1
+          ],
+          "score": [
+            1
+          ],
+          "successor": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "arrival"
+            ],
+            "DIRECTED",
+            [
+              "readiness"
+            ]
+          ],
+          [
+            [
+              "arrival"
+            ],
+            "DIRECTED",
+            [
+              "forecast"
+            ]
+          ],
+          [
+            [
+              "readiness"
+            ],
+            "DIRECTED",
+            [
+              "forecast"
+            ]
+          ],
+          [
+            [
+              "clock"
+            ],
+            "DIRECTED",
+            [
+              "forecast"
+            ]
+          ],
+          [
+            [
+              "clock"
+            ],
+            "DIRECTED",
+            [
+              "successor"
+            ]
+          ],
+          [
+            [
+              "forecast"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "successor"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "queue"
+            ],
+            "DIRECTED",
+            [
+              "hold"
+            ]
+          ],
+          [
+            [
+              "hold"
+            ],
+            "DIRECTED",
+            [
+              "queue"
+            ]
+          ],
+          [
+            [
+              "queue"
+            ],
+            "DIRECTED",
+            [
+              "score"
+            ]
+          ],
+          [
+            [
+              "hold"
+            ],
+            "DIRECTED",
+            [
+              "score"
+            ]
+          ]
+        ],
+        "horizon": 3600,
+        "name": "Forecast based transfer holds and successor timing",
+        "parameters": {
+          "capacity": 20,
+          "development_jitter": 55,
+          "heldout_jitter": 80,
+          "hold_long": 60,
+          "hold_short": 30,
+          "nominal_headway": 600,
+          "recovery_capacity": 5,
+          "recovery_headway": 600,
+          "recovery_offset": 300,
+          "short_headway": 525
+        }
+      },
+      "identifiers": {
+        "arrival": "term-hidden-state",
+        "clock": "term-time",
+        "forecast": "term-observation",
+        "hold": "term-action",
+        "readiness": "term-hidden-state"
+      },
+      "local_roles": [
+        "queue",
+        "score",
+        "successor"
+      ],
+      "original_labels": {},
+      "sha256": "70f48d9b49c95b6f6768c9c5a98827f7f7a83628eb3824b9c2e6e2ac12404bf2"
+    }
+  },
+  "finite_law": {
+    "comparison": "strict improvement greater than 1e-14 nats",
+    "first": {
+      "information_nats": 0.2320966738385,
+      "posterior": [
+        [
+          0.7024793388429752,
+          0.2975206611570248
+        ],
+        [
+          0.05376344086021506,
+          0.946236559139785
+        ]
+      ],
+      "predictive": [
+        0.3025,
+        0.6975
+      ]
+    },
+    "last": {
+      "information_nats": 0.2320966738385,
+      "posterior": [
+        [
+          0.7024793388429752,
+          0.2975206611570248
+        ],
+        [
+          0.05376344086021506,
+          0.946236559139785
+        ]
+      ],
+      "predictive": [
+        0.3025,
+        0.6975
+      ]
+    },
+    "last_posterior": 0.21807305883036177,
+    "reachable_checks": 18,
+    "scales": 6,
+    "transition_next_previous_action": [
+      [
+        [
+          0.82
+        ],
+        [
+          0.15
+        ]
+      ],
+      [
+        [
+          0.18000000000000005
+        ],
+        [
+          0.85
+        ]
+      ]
+    ],
+    "zero_mass_policy": "no contribution"
+  },
+  "upstream": {
+    "Active_Inference_Ontology": "2e87cb3659eab765386222c33b5b7d880ca36583",
+    "Generalized_Notation_Notation": "4c249ce89d8375ee3f67afbdad30bfee704cec63",
+    "fep_formal": "a1088835807114d014fa5dc8752d8747805d4485"
+  }
+}

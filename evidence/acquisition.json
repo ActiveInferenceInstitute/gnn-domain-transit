@@ -1,0 +1,818 @@
+{
+  "base_costs": [
+    0.05,
+    0.05
+  ],
+  "case": "09-transit",
+  "extension_sha256": "aeb06799ef10b670d9dc240925d8996a32ed24a9f1f2663a2c5728f4517aa091",
+  "first_channel": [
+    [
+      0.85,
+      0.15000000000000002
+    ],
+    [
+      0.12,
+      0.88
+    ]
+  ],
+  "initial_belief": 0.25,
+  "last_channel": [
+    [
+      0.85,
+      0.15000000000000002
+    ],
+    [
+      0.12,
+      0.88
+    ]
+  ],
+  "peak_saving": 0.0,
+  "peak_scale": 0,
+  "plan_count": 6,
+  "source_sha256": "45f6c42ed4ee2063d7adcf4f383639c619f331a8481aad7660e385669fb11754",
+  "sweep": [
+    {
+      "best": {
+        "branches": [
+          {
+            "buy_last": true,
+            "index": 0,
+            "mass": 0.3025,
+            "predicted": 0.6206611570247933,
+            "read": 0.3828608738136396,
+            "skip": 0.6637395304150385
+          },
+          {
+            "buy_last": true,
+            "index": 1,
+            "mass": 0.6975,
+            "predicted": 0.1860215053763441,
+            "read": 0.2890911853250131,
+            "skip": 0.4804024047491678
+          }
+        ],
+        "buy_first": true,
+        "risk": 0.3174565160928226
+      },
+      "costs": [
+        0.0,
+        0.0
+      ],
+      "fixed_risk": 0.3174565160928226,
+      "options": [
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": -1,
+              "mass": 1,
+              "predicted": 0.3175,
+              "read": 0.3610685743063253,
+              "skip": 0.6249706469436442
+            }
+          ],
+          "buy_first": false,
+          "risk": 0.3610685743063253
+        },
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": 0,
+              "mass": 0.3025,
+              "predicted": 0.6206611570247933,
+              "read": 0.3828608738136396,
+              "skip": 0.6637395304150385
+            },
+            {
+              "buy_last": true,
+              "index": 1,
+              "mass": 0.6975,
+              "predicted": 0.1860215053763441,
+              "read": 0.2890911853250131,
+              "skip": 0.4804024047491678
+            }
+          ],
+          "buy_first": true,
+          "risk": 0.3174565160928226
+        }
+      ],
+      "plans": [
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false
+          ],
+          "loss": 0.6249706469436442,
+          "risk": 0.6249706469436442
+        },
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            true
+          ],
+          "loss": 0.3610685743063253,
+          "risk": 0.3610685743063253
+        },
+        {
+          "early": true,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false,
+            false
+          ],
+          "loss": 0.5358618852630936,
+          "risk": 0.5358618852630936
+        },
+        {
+          "early": true,
+          "fee": 0.0,
+          "fixed": false,
+          "late": [
+            false,
+            true
+          ],
+          "loss": 0.40242230971474574,
+          "risk": 0.40242230971474574
+        },
+        {
+          "early": true,
+          "fee": 0.0,
+          "fixed": false,
+          "late": [
+            true,
+            false
+          ],
+          "loss": 0.4508960916411705,
+          "risk": 0.4508960916411705
+        },
+        {
+          "early": true,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            true,
+            true
+          ],
+          "loss": 0.3174565160928226,
+          "risk": 0.3174565160928226
+        }
+      ],
+      "saving": 0.0,
+      "scale": 0
+    },
+    {
+      "best": {
+        "branches": [
+          {
+            "buy_last": true,
+            "index": 0,
+            "mass": 0.3025,
+            "predicted": 0.6206611570247933,
+            "read": 0.4078608738136396,
+            "skip": 0.6637395304150385
+          },
+          {
+            "buy_last": true,
+            "index": 1,
+            "mass": 0.6975,
+            "predicted": 0.1860215053763441,
+            "read": 0.3140911853250131,
+            "skip": 0.4804024047491678
+          }
+        ],
+        "buy_first": true,
+        "risk": 0.36745651609282265
+      },
+      "costs": [
+        0.025,
+        0.025
+      ],
+      "fixed_risk": 0.3674565160928226,
+      "options": [
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": -1,
+              "mass": 1,
+              "predicted": 0.3175,
+              "read": 0.3860685743063253,
+              "skip": 0.6249706469436442
+            }
+          ],
+          "buy_first": false,
+          "risk": 0.3860685743063253
+        },
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": 0,
+              "mass": 0.3025,
+              "predicted": 0.6206611570247933,
+              "read": 0.4078608738136396,
+              "skip": 0.6637395304150385
+            },
+            {
+              "buy_last": true,
+              "index": 1,
+              "mass": 0.6975,
+              "predicted": 0.1860215053763441,
+              "read": 0.3140911853250131,
+              "skip": 0.4804024047491678
+            }
+          ],
+          "buy_first": true,
+          "risk": 0.36745651609282265
+        }
+      ],
+      "plans": [
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false
+          ],
+          "loss": 0.6249706469436442,
+          "risk": 0.6249706469436442
+        },
+        {
+          "early": false,
+          "fee": 0.025,
+          "fixed": true,
+          "late": [
+            true
+          ],
+          "loss": 0.3610685743063253,
+          "risk": 0.3860685743063253
+        },
+        {
+          "early": true,
+          "fee": 0.025,
+          "fixed": true,
+          "late": [
+            false,
+            false
+          ],
+          "loss": 0.5358618852630936,
+          "risk": 0.5608618852630937
+        },
+        {
+          "early": true,
+          "fee": 0.0424375,
+          "fixed": false,
+          "late": [
+            false,
+            true
+          ],
+          "loss": 0.40242230971474574,
+          "risk": 0.44485980971474576
+        },
+        {
+          "early": true,
+          "fee": 0.0325625,
+          "fixed": false,
+          "late": [
+            true,
+            false
+          ],
+          "loss": 0.4508960916411705,
+          "risk": 0.4834585916411705
+        },
+        {
+          "early": true,
+          "fee": 0.05,
+          "fixed": true,
+          "late": [
+            true,
+            true
+          ],
+          "loss": 0.3174565160928226,
+          "risk": 0.3674565160928226
+        }
+      ],
+      "saving": 0.0,
+      "scale": 0.5
+    },
+    {
+      "best": {
+        "branches": [
+          {
+            "buy_last": true,
+            "index": -1,
+            "mass": 1,
+            "predicted": 0.3175,
+            "read": 0.41106857430632526,
+            "skip": 0.6249706469436442
+          }
+        ],
+        "buy_first": false,
+        "risk": 0.41106857430632526
+      },
+      "costs": [
+        0.05,
+        0.05
+      ],
+      "fixed_risk": 0.41106857430632526,
+      "options": [
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": -1,
+              "mass": 1,
+              "predicted": 0.3175,
+              "read": 0.41106857430632526,
+              "skip": 0.6249706469436442
+            }
+          ],
+          "buy_first": false,
+          "risk": 0.41106857430632526
+        },
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": 0,
+              "mass": 0.3025,
+              "predicted": 0.6206611570247933,
+              "read": 0.4328608738136396,
+              "skip": 0.6637395304150385
+            },
+            {
+              "buy_last": true,
+              "index": 1,
+              "mass": 0.6975,
+              "predicted": 0.1860215053763441,
+              "read": 0.3390911853250131,
+              "skip": 0.4804024047491678
+            }
+          ],
+          "buy_first": true,
+          "risk": 0.4174565160928226
+        }
+      ],
+      "plans": [
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false
+          ],
+          "loss": 0.6249706469436442,
+          "risk": 0.6249706469436442
+        },
+        {
+          "early": false,
+          "fee": 0.05,
+          "fixed": true,
+          "late": [
+            true
+          ],
+          "loss": 0.3610685743063253,
+          "risk": 0.41106857430632526
+        },
+        {
+          "early": true,
+          "fee": 0.05,
+          "fixed": true,
+          "late": [
+            false,
+            false
+          ],
+          "loss": 0.5358618852630936,
+          "risk": 0.5858618852630937
+        },
+        {
+          "early": true,
+          "fee": 0.084875,
+          "fixed": false,
+          "late": [
+            false,
+            true
+          ],
+          "loss": 0.40242230971474574,
+          "risk": 0.4872973097147457
+        },
+        {
+          "early": true,
+          "fee": 0.065125,
+          "fixed": false,
+          "late": [
+            true,
+            false
+          ],
+          "loss": 0.4508960916411705,
+          "risk": 0.5160210916411705
+        },
+        {
+          "early": true,
+          "fee": 0.1,
+          "fixed": true,
+          "late": [
+            true,
+            true
+          ],
+          "loss": 0.3174565160928226,
+          "risk": 0.41745651609282264
+        }
+      ],
+      "saving": 0.0,
+      "scale": 1
+    },
+    {
+      "best": {
+        "branches": [
+          {
+            "buy_last": true,
+            "index": -1,
+            "mass": 1,
+            "predicted": 0.3175,
+            "read": 0.4610685743063253,
+            "skip": 0.6249706469436442
+          }
+        ],
+        "buy_first": false,
+        "risk": 0.4610685743063253
+      },
+      "costs": [
+        0.1,
+        0.1
+      ],
+      "fixed_risk": 0.4610685743063253,
+      "options": [
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": -1,
+              "mass": 1,
+              "predicted": 0.3175,
+              "read": 0.4610685743063253,
+              "skip": 0.6249706469436442
+            }
+          ],
+          "buy_first": false,
+          "risk": 0.4610685743063253
+        },
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": 0,
+              "mass": 0.3025,
+              "predicted": 0.6206611570247933,
+              "read": 0.4828608738136396,
+              "skip": 0.6637395304150385
+            },
+            {
+              "buy_last": true,
+              "index": 1,
+              "mass": 0.6975,
+              "predicted": 0.1860215053763441,
+              "read": 0.3890911853250131,
+              "skip": 0.4804024047491678
+            }
+          ],
+          "buy_first": true,
+          "risk": 0.5174565160928226
+        }
+      ],
+      "plans": [
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false
+          ],
+          "loss": 0.6249706469436442,
+          "risk": 0.6249706469436442
+        },
+        {
+          "early": false,
+          "fee": 0.1,
+          "fixed": true,
+          "late": [
+            true
+          ],
+          "loss": 0.3610685743063253,
+          "risk": 0.4610685743063253
+        },
+        {
+          "early": true,
+          "fee": 0.1,
+          "fixed": true,
+          "late": [
+            false,
+            false
+          ],
+          "loss": 0.5358618852630936,
+          "risk": 0.6358618852630936
+        },
+        {
+          "early": true,
+          "fee": 0.16975,
+          "fixed": false,
+          "late": [
+            false,
+            true
+          ],
+          "loss": 0.40242230971474574,
+          "risk": 0.5721723097147458
+        },
+        {
+          "early": true,
+          "fee": 0.13025,
+          "fixed": false,
+          "late": [
+            true,
+            false
+          ],
+          "loss": 0.4508960916411705,
+          "risk": 0.5811460916411705
+        },
+        {
+          "early": true,
+          "fee": 0.2,
+          "fixed": true,
+          "late": [
+            true,
+            true
+          ],
+          "loss": 0.3174565160928226,
+          "risk": 0.5174565160928226
+        }
+      ],
+      "saving": 0.0,
+      "scale": 2
+    },
+    {
+      "best": {
+        "branches": [
+          {
+            "buy_last": true,
+            "index": -1,
+            "mass": 1,
+            "predicted": 0.3175,
+            "read": 0.5610685743063253,
+            "skip": 0.6249706469436442
+          }
+        ],
+        "buy_first": false,
+        "risk": 0.5610685743063253
+      },
+      "costs": [
+        0.2,
+        0.2
+      ],
+      "fixed_risk": 0.5610685743063253,
+      "options": [
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": -1,
+              "mass": 1,
+              "predicted": 0.3175,
+              "read": 0.5610685743063253,
+              "skip": 0.6249706469436442
+            }
+          ],
+          "buy_first": false,
+          "risk": 0.5610685743063253
+        },
+        {
+          "branches": [
+            {
+              "buy_last": true,
+              "index": 0,
+              "mass": 0.3025,
+              "predicted": 0.6206611570247933,
+              "read": 0.5828608738136396,
+              "skip": 0.6637395304150385
+            },
+            {
+              "buy_last": false,
+              "index": 1,
+              "mass": 0.6975,
+              "predicted": 0.1860215053763441,
+              "read": 0.4890911853250131,
+              "skip": 0.4804024047491678
+            }
+          ],
+          "buy_first": true,
+          "risk": 0.7113960916411706
+        }
+      ],
+      "plans": [
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false
+          ],
+          "loss": 0.6249706469436442,
+          "risk": 0.6249706469436442
+        },
+        {
+          "early": false,
+          "fee": 0.2,
+          "fixed": true,
+          "late": [
+            true
+          ],
+          "loss": 0.3610685743063253,
+          "risk": 0.5610685743063253
+        },
+        {
+          "early": true,
+          "fee": 0.2,
+          "fixed": true,
+          "late": [
+            false,
+            false
+          ],
+          "loss": 0.5358618852630936,
+          "risk": 0.7358618852630936
+        },
+        {
+          "early": true,
+          "fee": 0.3395,
+          "fixed": false,
+          "late": [
+            false,
+            true
+          ],
+          "loss": 0.40242230971474574,
+          "risk": 0.7419223097147458
+        },
+        {
+          "early": true,
+          "fee": 0.2605,
+          "fixed": false,
+          "late": [
+            true,
+            false
+          ],
+          "loss": 0.4508960916411705,
+          "risk": 0.7113960916411706
+        },
+        {
+          "early": true,
+          "fee": 0.4,
+          "fixed": true,
+          "late": [
+            true,
+            true
+          ],
+          "loss": 0.3174565160928226,
+          "risk": 0.7174565160928226
+        }
+      ],
+      "saving": 0.0,
+      "scale": 4
+    },
+    {
+      "best": {
+        "branches": [
+          {
+            "buy_last": false,
+            "index": -1,
+            "mass": 1,
+            "predicted": 0.3175,
+            "read": 0.7610685743063252,
+            "skip": 0.6249706469436442
+          }
+        ],
+        "buy_first": false,
+        "risk": 0.6249706469436442
+      },
+      "costs": [
+        0.4,
+        0.4
+      ],
+      "fixed_risk": 0.6249706469436442,
+      "options": [
+        {
+          "branches": [
+            {
+              "buy_last": false,
+              "index": -1,
+              "mass": 1,
+              "predicted": 0.3175,
+              "read": 0.7610685743063252,
+              "skip": 0.6249706469436442
+            }
+          ],
+          "buy_first": false,
+          "risk": 0.6249706469436442
+        },
+        {
+          "branches": [
+            {
+              "buy_last": false,
+              "index": 0,
+              "mass": 0.3025,
+              "predicted": 0.6206611570247933,
+              "read": 0.7828608738136396,
+              "skip": 0.6637395304150385
+            },
+            {
+              "buy_last": false,
+              "index": 1,
+              "mass": 0.6975,
+              "predicted": 0.1860215053763441,
+              "read": 0.6890911853250131,
+              "skip": 0.4804024047491678
+            }
+          ],
+          "buy_first": true,
+          "risk": 0.9358618852630937
+        }
+      ],
+      "plans": [
+        {
+          "early": false,
+          "fee": 0.0,
+          "fixed": true,
+          "late": [
+            false
+          ],
+          "loss": 0.6249706469436442,
+          "risk": 0.6249706469436442
+        },
+        {
+          "early": false,
+          "fee": 0.4,
+          "fixed": true,
+          "late": [
+            true
+          ],
+          "loss": 0.3610685743063253,
+          "risk": 0.7610685743063252
+        },
+        {
+          "early": true,
+          "fee": 0.4,
+          "fixed": true,
+          "late": [
+            false,
+            false
+          ],
+          "loss": 0.5358618852630936,
+          "risk": 0.9358618852630937
+        },
+        {
+          "early": true,
+          "fee": 0.679,
+          "fixed": false,
+          "late": [
+            false,
+            true
+          ],
+          "loss": 0.40242230971474574,
+          "risk": 1.0814223097147457
+        },
+        {
+          "early": true,
+          "fee": 0.521,
+          "fixed": false,
+          "late": [
+            true,
+            false
+          ],
+          "loss": 0.4508960916411705,
+          "risk": 0.9718960916411705
+        },
+        {
+          "early": true,
+          "fee": 0.8,
+          "fixed": true,
+          "late": [
+            true,
+            true
+          ],
+          "loss": 0.3174565160928226,
+          "risk": 1.1174565160928227
+        }
+      ],
+      "saving": 0.0,
+      "scale": 8
+    }
+  ],
+  "transition": [
+    0.82,
+    0.15
+  ],
+  "unit": "expected terminal log loss plus observation fees in nats"
+}

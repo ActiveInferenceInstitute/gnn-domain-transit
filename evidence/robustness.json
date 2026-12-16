@@ -1,0 +1,588 @@
+{
+  "finding": "The mean ranking reverses at 823.1 seconds per unresolved rider. Omitting one world moves that cutoff from 249.5 to 3391.3 seconds.",
+  "leave_one_out_tie_seconds_range": [
+    "3244/13",
+    "10174/3"
+  ],
+  "leave_one_world_out": [
+    {
+      "accrued_delta_sum": -10174,
+      "finite_nonnegative_tie_seconds": "10174/3",
+      "omitted_seed": 0,
+      "sweep": [
+        {
+          "headway_wins": 1,
+          "mean_score_delta_passenger_seconds": -1130.444444,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 1,
+          "mean_score_delta_passenger_seconds": -930.444444,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 1,
+          "mean_score_delta_passenger_seconds": -830.444444,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 3,
+          "mean_score_delta_passenger_seconds": -730.444444,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 5
+        }
+      ],
+      "unresolved_delta_sum": 3,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -9684,
+      "finite_nonnegative_tie_seconds": "9684/5",
+      "omitted_seed": 1,
+      "sweep": [
+        {
+          "headway_wins": 1,
+          "mean_score_delta_passenger_seconds": -1076.0,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 1,
+          "mean_score_delta_passenger_seconds": -742.666667,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 1,
+          "mean_score_delta_passenger_seconds": -576.0,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 3,
+          "mean_score_delta_passenger_seconds": -409.333333,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 5
+        }
+      ],
+      "unresolved_delta_sum": 5,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -7408,
+      "finite_nonnegative_tie_seconds": "7408/9",
+      "omitted_seed": 2,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -823.111111,
+          "penalty_seconds": 0,
+          "ties": 0,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -223.111111,
+          "penalty_seconds": 600,
+          "ties": 0,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 76.888889,
+          "penalty_seconds": 900,
+          "ties": 0,
+          "transfer_aware_wins": 7
+        },
+        {
+          "headway_wins": 4,
+          "mean_score_delta_passenger_seconds": 376.888889,
+          "penalty_seconds": 1200,
+          "ties": 0,
+          "transfer_aware_wins": 5
+        }
+      ],
+      "unresolved_delta_sum": 9,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -6808,
+      "finite_nonnegative_tie_seconds": "6808/9",
+      "omitted_seed": 3,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -756.444444,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -156.444444,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 143.555556,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 4,
+          "mean_score_delta_passenger_seconds": 443.555556,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 4
+        }
+      ],
+      "unresolved_delta_sum": 9,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -5065,
+      "finite_nonnegative_tie_seconds": "5065/7",
+      "omitted_seed": 4,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -562.777778,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -96.111111,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 137.222222,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 3,
+          "mean_score_delta_passenger_seconds": 370.555556,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 5
+        }
+      ],
+      "unresolved_delta_sum": 7,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -6808,
+      "finite_nonnegative_tie_seconds": "6808/9",
+      "omitted_seed": 5,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -756.444444,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -156.444444,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 143.555556,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 4,
+          "mean_score_delta_passenger_seconds": 443.555556,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 4
+        }
+      ],
+      "unresolved_delta_sum": 9,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -6257,
+      "finite_nonnegative_tie_seconds": "6257/8",
+      "omitted_seed": 6,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -695.222222,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -161.888889,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 104.777778,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 3,
+          "mean_score_delta_passenger_seconds": 371.444444,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 5
+        }
+      ],
+      "unresolved_delta_sum": 8,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -5330,
+      "finite_nonnegative_tie_seconds": "5330/9",
+      "omitted_seed": 7,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -592.222222,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 7.777778,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 307.777778,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 4,
+          "mean_score_delta_passenger_seconds": 607.777778,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 4
+        }
+      ],
+      "unresolved_delta_sum": 9,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -5894,
+      "finite_nonnegative_tie_seconds": "5894/9",
+      "omitted_seed": 8,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -654.888889,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -54.888889,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 245.111111,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 4,
+          "mean_score_delta_passenger_seconds": 545.111111,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 4
+        }
+      ],
+      "unresolved_delta_sum": 9,
+      "world_count": 9
+    },
+    {
+      "accrued_delta_sum": -3244,
+      "finite_nonnegative_tie_seconds": "3244/13",
+      "omitted_seed": 9,
+      "sweep": [
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": -360.444444,
+          "penalty_seconds": 0,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 506.222222,
+          "penalty_seconds": 600,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 2,
+          "mean_score_delta_passenger_seconds": 939.555556,
+          "penalty_seconds": 900,
+          "ties": 1,
+          "transfer_aware_wins": 6
+        },
+        {
+          "headway_wins": 4,
+          "mean_score_delta_passenger_seconds": 1372.888889,
+          "penalty_seconds": 1200,
+          "ties": 1,
+          "transfer_aware_wins": 4
+        }
+      ],
+      "unresolved_delta_sum": 13,
+      "world_count": 9
+    }
+  ],
+  "limitation": "The sweep re-scores ten fixed synthetic worlds and evaluates no changes in dispatch decisions.",
+  "overall": {
+    "accrued_delta_sum": -7408,
+    "finite_nonnegative_tie_seconds": "7408/9",
+    "sweep": [
+      {
+        "headway_wins": 2,
+        "mean_score_delta_passenger_seconds": -740.8,
+        "penalty_seconds": 0,
+        "ties": 1,
+        "transfer_aware_wins": 7
+      },
+      {
+        "headway_wins": 2,
+        "mean_score_delta_passenger_seconds": -200.8,
+        "penalty_seconds": 600,
+        "ties": 1,
+        "transfer_aware_wins": 7
+      },
+      {
+        "headway_wins": 2,
+        "mean_score_delta_passenger_seconds": 69.2,
+        "penalty_seconds": 900,
+        "ties": 1,
+        "transfer_aware_wins": 7
+      },
+      {
+        "headway_wins": 4,
+        "mean_score_delta_passenger_seconds": 339.2,
+        "penalty_seconds": 1200,
+        "ties": 1,
+        "transfer_aware_wins": 5
+      }
+    ],
+    "unresolved_delta_sum": 9,
+    "world_count": 10
+  },
+  "pair_direction": "transfer-aware minus headway",
+  "panel": {
+    "caption": "Negative differences favor transfer-aware dispatch and positive differences favor headway dispatch.",
+    "labels": [
+      "0 s penalty",
+      "600 s penalty",
+      "900 s penalty",
+      "1200 s penalty"
+    ],
+    "title": "Unresolved penalty and mean delay",
+    "unit": "mean delta passenger-seconds",
+    "values": [
+      -740.8,
+      -200.8,
+      69.2,
+      339.2
+    ]
+  },
+  "question": "How sensitive is the transfer-aware versus headway ranking to the unfinished-journey penalty?",
+  "source": "evidence/pilot.json",
+  "worlds": [
+    {
+      "accrued_delta": 2766,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 29908,
+          "unresolved": 12
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 32674,
+          "unresolved": 18
+        }
+      },
+      "seed": 0,
+      "unresolved_delta": 6
+    },
+    {
+      "accrued_delta": 2276,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 17381,
+          "unresolved": 9
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 19657,
+          "unresolved": 13
+        }
+      },
+      "seed": 1,
+      "unresolved_delta": 4
+    },
+    {
+      "accrued_delta": 0,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 33799,
+          "unresolved": 19
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 33799,
+          "unresolved": 19
+        }
+      },
+      "seed": 2,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -600,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 34017,
+          "unresolved": 19
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 33417,
+          "unresolved": 19
+        }
+      },
+      "seed": 3,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -2343,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 26186,
+          "unresolved": 8
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 23843,
+          "unresolved": 10
+        }
+      },
+      "seed": 4,
+      "unresolved_delta": 2
+    },
+    {
+      "accrued_delta": -600,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 40043,
+          "unresolved": 20
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 39443,
+          "unresolved": 20
+        }
+      },
+      "seed": 5,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1151,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 27626,
+          "unresolved": 11
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 26475,
+          "unresolved": 12
+        }
+      },
+      "seed": 6,
+      "unresolved_delta": 1
+    },
+    {
+      "accrued_delta": -2078,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 26895,
+          "unresolved": 12
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 24817,
+          "unresolved": 12
+        }
+      },
+      "seed": 7,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -1514,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 29763,
+          "unresolved": 14
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 28249,
+          "unresolved": 14
+        }
+      },
+      "seed": 8,
+      "unresolved_delta": 0
+    },
+    {
+      "accrued_delta": -4164,
+      "policy_inputs": {
+        "headway": {
+          "accrued_passenger_seconds": 28844,
+          "unresolved": 12
+        },
+        "transfer-aware": {
+          "accrued_passenger_seconds": 24680,
+          "unresolved": 8
+        }
+      },
+      "seed": 9,
+      "unresolved_delta": -4
+    }
+  ]
+}

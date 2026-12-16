@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "timetable_hold",
+    "headway_hold"
+  ],
+  "design": "290c30bd3ea28fa0f9952ee0b2191407fc03af1441aa94b98fb64e87b7afe152",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "platform and holding passenger-seconds per corridor",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "22f9ef4d0dc5d0e7549e0228887e61e8e745d25f2565b75ebb26c6cec8dee169",
+  "preregistration": "acedef3431a854d6f68a43802e22eafcba154176133becff71efeddb2d355899",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Mean absolute deviation of internal departure gaps from the nominal headway.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "09.second",
+  "validator": "219082889c461cb3a88abbdfbc55643a7bebfa8a0812369eb31ed2498d2b1658"
+}

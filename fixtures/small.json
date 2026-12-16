@@ -1,0 +1,21 @@
+{
+  "schema": "gnn-transit/interchange-v1",
+  "stop": "junction",
+  "horizon_seconds": 3600,
+  "headway_seconds": 600,
+  "vehicles_per_route": 3,
+  "capacity": 20,
+  "holds_seconds": [0, 30, 60],
+  "arrival_jitter_seconds": 55,
+  "ride_jitter_seconds": 30,
+  "walk_seconds": 12,
+  "message_lag_seconds": 45,
+  "message_max_age_seconds": 170,
+  "message_lead_seconds": 100,
+  "eta_error_seconds": 18,
+  "unresolved_penalty_seconds": 600,
+  "routes": [
+    {"id": "A", "first_arrival_seconds": 1500, "ride_seconds": 420, "transfer_probability": 0.45, "local_wave": 7},
+    {"id": "B", "first_arrival_seconds": 1540, "ride_seconds": 360, "transfer_probability": 0.17, "local_wave": 8}
+  ]
+}

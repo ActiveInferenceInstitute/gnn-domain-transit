@@ -1,0 +1,372 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "running_time_shocks",
+        ">",
+        "platform_arrival_and_preceding_departure"
+      ],
+      [
+        "platform_arrival_and_preceding_departure",
+        ">",
+        "stop_holds"
+      ],
+      [
+        "stop_holds",
+        ">",
+        "outcome"
+      ],
+      [
+        "running_time_shocks",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "platform_arrival_and_preceding_departure=observe(running_time_shocks)\nstop_holds=decide(platform_arrival_and_preceding_departure)\noutcome=score(running_time_shocks,stop_holds)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "buses": 4,
+      "demand": 0.06,
+      "dwell_base": 5,
+      "dwell_per_rider": 1.8,
+      "headway": 180,
+      "hold_cap": 100,
+      "segment": 340,
+      "shock": 42,
+      "stops": 6,
+      "through": 5
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "Does headway regulation offset the arrival-load dwell feedback after a running-time shock? Holding uses the previous departure and thereby responds to unequal headways during a disturbance. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Headway holding against demand-induced bunching",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 1,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "outcome": "Outcome",
+      "platform_arrival_and_preceding_departure": "Observation",
+      "running_time_shocks": "HiddenState",
+      "stop_holds": "Action"
+    },
+    "passive_model": false,
+    "state_factors": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 2,
+        "name": "stop_holds",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "running_time_shocks",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "platform_arrival_and_preceding_departure",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "stop_holds",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "Does headway regulation offset the arrival-load dwell feedback after a running-time shock? Holding uses the previous departure and thereby responds to unequal headways during a disturbance. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "running_time_shocks"
+        ],
+        "targets": [
+          "platform_arrival_and_preceding_departure"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "platform_arrival_and_preceding_departure"
+        ],
+        "targets": [
+          "stop_holds"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "stop_holds"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "running_time_shocks"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Headway holding against demand-induced bunching",
+    "ontology": {
+      "outcome": "Outcome",
+      "platform_arrival_and_preceding_departure": "Observation",
+      "running_time_shocks": "HiddenState",
+      "stop_holds": "Action"
+    },
+    "parameters": [
+      {
+        "name": "stops",
+        "section": "InitialParameterization",
+        "value": 6
+      },
+      {
+        "name": "buses",
+        "section": "InitialParameterization",
+        "value": 4
+      },
+      {
+        "name": "headway",
+        "section": "InitialParameterization",
+        "value": 180
+      },
+      {
+        "name": "segment",
+        "section": "InitialParameterization",
+        "value": 340
+      },
+      {
+        "name": "demand",
+        "section": "InitialParameterization",
+        "value": 0.06
+      },
+      {
+        "name": "dwell_base",
+        "section": "InitialParameterization",
+        "value": 5
+      },
+      {
+        "name": "dwell_per_rider",
+        "section": "InitialParameterization",
+        "value": 1.8
+      },
+      {
+        "name": "shock",
+        "section": "InitialParameterization",
+        "value": 42
+      },
+      {
+        "name": "hold_cap",
+        "section": "InitialParameterization",
+        "value": 100
+      },
+      {
+        "name": "through",
+        "section": "InitialParameterization",
+        "value": 5
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "platform_arrival_and_preceding_departure=observe(running_time_shocks)\nstop_holds=decide(platform_arrival_and_preceding_departure)\noutcome=score(running_time_shocks,stop_holds)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "running_time_shocks",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "platform_arrival_and_preceding_departure",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "stop_holds",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1459,
+    "name": "model.gnn.md",
+    "sha256": "sha256:35a6a8ddbd405909294380f92bd78f3b507f0f8754cf99a091317e947d82c7d5"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

@@ -1,0 +1,933 @@
+{
+  "config_sha256": "db3124ac02493e402bc0bf36ce86f2158b953504d834c6896c90616d5ae0beac",
+  "findings": "Across ten matched synthetic worlds, transfer-aware dispatch recorded 478.4 passenger-minutes of delay per world, compared with 511.0 for timetable dispatch.",
+  "limits": "The ten development worlds use a single synthetic interchange with idealized forecast errors and no downstream effects.",
+  "means_per_world": {
+    "headway": {
+      "completed_count": 121.6,
+      "holds": 3.2,
+      "missed_transfers": 10.0,
+      "onboard_hold_passenger_seconds": 993.0,
+      "passenger_count": 135.2,
+      "penalized_passenger_seconds": 37606.2,
+      "total_passenger_seconds": 29446.2,
+      "unresolved_count": 13.6,
+      "unresolved_penalty_seconds": 8160.0,
+      "wait95_seconds": 833.8
+    },
+    "timetable": {
+      "completed_count": 119.5,
+      "holds": 2.0,
+      "missed_transfers": 11.2,
+      "onboard_hold_passenger_seconds": 591.0,
+      "passenger_count": 135.2,
+      "penalized_passenger_seconds": 40081.9,
+      "total_passenger_seconds": 30661.9,
+      "unresolved_count": 15.7,
+      "unresolved_penalty_seconds": 9420.0,
+      "wait95_seconds": 837.2
+    },
+    "transfer-aware": {
+      "completed_count": 120.7,
+      "holds": 2.8,
+      "missed_transfers": 10.5,
+      "onboard_hold_passenger_seconds": 762.0,
+      "passenger_count": 135.2,
+      "penalized_passenger_seconds": 37405.4,
+      "total_passenger_seconds": 28705.4,
+      "unresolved_count": 14.5,
+      "unresolved_penalty_seconds": 8700.0,
+      "wait95_seconds": 832.3
+    }
+  },
+  "paired_transfer_aware_minus_baseline": {
+    "headway": [
+      {
+        "delta_passenger_seconds": 2766,
+        "riders_with_less_wait": 34,
+        "riders_with_more_wait": 23,
+        "seed": 0
+      },
+      {
+        "delta_passenger_seconds": 2276,
+        "riders_with_less_wait": 35,
+        "riders_with_more_wait": 29,
+        "seed": 1
+      },
+      {
+        "delta_passenger_seconds": 0,
+        "riders_with_less_wait": 0,
+        "riders_with_more_wait": 0,
+        "seed": 2
+      },
+      {
+        "delta_passenger_seconds": -600,
+        "riders_with_less_wait": 20,
+        "riders_with_more_wait": 0,
+        "seed": 3
+      },
+      {
+        "delta_passenger_seconds": -2343,
+        "riders_with_less_wait": 37,
+        "riders_with_more_wait": 13,
+        "seed": 4
+      },
+      {
+        "delta_passenger_seconds": -600,
+        "riders_with_less_wait": 20,
+        "riders_with_more_wait": 0,
+        "seed": 5
+      },
+      {
+        "delta_passenger_seconds": -1151,
+        "riders_with_less_wait": 23,
+        "riders_with_more_wait": 15,
+        "seed": 6
+      },
+      {
+        "delta_passenger_seconds": -2078,
+        "riders_with_less_wait": 42,
+        "riders_with_more_wait": 9,
+        "seed": 7
+      },
+      {
+        "delta_passenger_seconds": -1514,
+        "riders_with_less_wait": 22,
+        "riders_with_more_wait": 8,
+        "seed": 8
+      },
+      {
+        "delta_passenger_seconds": -4164,
+        "riders_with_less_wait": 44,
+        "riders_with_more_wait": 15,
+        "seed": 9
+      }
+    ],
+    "timetable": [
+      {
+        "delta_passenger_seconds": -1182,
+        "riders_with_less_wait": 3,
+        "riders_with_more_wait": 17,
+        "seed": 0
+      },
+      {
+        "delta_passenger_seconds": -808,
+        "riders_with_less_wait": 3,
+        "riders_with_more_wait": 23,
+        "seed": 1
+      },
+      {
+        "delta_passenger_seconds": 0,
+        "riders_with_less_wait": 0,
+        "riders_with_more_wait": 0,
+        "seed": 2
+      },
+      {
+        "delta_passenger_seconds": 0,
+        "riders_with_less_wait": 0,
+        "riders_with_more_wait": 0,
+        "seed": 3
+      },
+      {
+        "delta_passenger_seconds": -2931,
+        "riders_with_less_wait": 7,
+        "riders_with_more_wait": 11,
+        "seed": 4
+      },
+      {
+        "delta_passenger_seconds": -8482,
+        "riders_with_less_wait": 13,
+        "riders_with_more_wait": 31,
+        "seed": 5
+      },
+      {
+        "delta_passenger_seconds": -2006,
+        "riders_with_less_wait": 4,
+        "riders_with_more_wait": 13,
+        "seed": 6
+      },
+      {
+        "delta_passenger_seconds": -878,
+        "riders_with_less_wait": 2,
+        "riders_with_more_wait": 9,
+        "seed": 7
+      },
+      {
+        "delta_passenger_seconds": -914,
+        "riders_with_less_wait": 2,
+        "riders_with_more_wait": 8,
+        "seed": 8
+      },
+      {
+        "delta_passenger_seconds": -2364,
+        "riders_with_less_wait": 4,
+        "riders_with_more_wait": 15,
+        "seed": 9
+      }
+    ]
+  },
+  "panels": [
+    {
+      "caption": "This mean counts queueing until boarding or closing and hold time borne by riders already aboard.",
+      "labels": [
+        "Timetable",
+        "Headway",
+        "Transfer-aware"
+      ],
+      "title": "Passenger delay",
+      "unit": "passenger-minutes",
+      "values": [
+        511.03,
+        490.77,
+        478.42
+      ]
+    },
+    {
+      "caption": "This is the average number of riders per world who missed a scheduled connection they could have made under the published timetable.",
+      "labels": [
+        "Timetable",
+        "Headway",
+        "Transfer-aware"
+      ],
+      "title": "Missed planned connections",
+      "unit": "riders",
+      "values": [
+        11.2,
+        10.0,
+        10.5
+      ]
+    },
+    {
+      "caption": "Each value averages the within-world 95th percentile and includes censored waits through closing.",
+      "labels": [
+        "Timetable",
+        "Headway",
+        "Transfer-aware"
+      ],
+      "title": "95th-percentile passenger delay",
+      "unit": "seconds",
+      "values": [
+        837.2,
+        833.8,
+        832.3
+      ]
+    },
+    {
+      "caption": "This mean counts riders left at the interchange when all service has ended.",
+      "labels": [
+        "Timetable",
+        "Headway",
+        "Transfer-aware"
+      ],
+      "title": "Unresolved journeys at closing",
+      "unit": "riders",
+      "values": [
+        15.7,
+        13.6,
+        14.5
+      ]
+    }
+  ],
+  "question": "When should a bus wait for a connection if the connecting bus estimate arrives late?",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "separate_replay": {
+    "first_bus_comparison": {
+      "affected_riders": {
+        "local": [
+          {
+            "ready_at": 1495,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 37,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 97
+          },
+          {
+            "ready_at": 1348,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 184,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 244
+          },
+          {
+            "ready_at": 1367,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 165,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 225
+          },
+          {
+            "ready_at": 1411,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 121,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 181
+          },
+          {
+            "ready_at": 1419,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 113,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 173
+          },
+          {
+            "ready_at": 1418,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 114,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 174
+          },
+          {
+            "ready_at": 1322,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 210,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 270
+          }
+        ],
+        "through": [
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          },
+          {
+            "ready_at": 1532,
+            "timetable_vehicle": "A-1",
+            "timetable_wait": 0,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 60
+          }
+        ],
+        "transfer": [
+          {
+            "ready_at": 1574,
+            "timetable_vehicle": "A-2",
+            "timetable_wait": 543,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 18
+          },
+          {
+            "ready_at": 1574,
+            "timetable_vehicle": "A-2",
+            "timetable_wait": 543,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 18
+          },
+          {
+            "ready_at": 1574,
+            "timetable_vehicle": "A-2",
+            "timetable_wait": 543,
+            "transfer_aware_vehicle": "A-1",
+            "transfer_aware_wait": 18
+          }
+        ]
+      },
+      "decisions": {
+        "timetable": {
+          "estimated_net_savings_seconds": 0.0,
+          "hold_seconds": 0,
+          "kind": "decide",
+          "pre_action": {
+            "has_successor": true,
+            "message": {
+              "estimate_count": 5,
+              "eta_ready": 1583,
+              "feeder": "B-1",
+              "generated": 1440,
+              "released": 1485,
+              "route": "B"
+            },
+            "previous_departure": null,
+            "queue": 7,
+            "route": "A",
+            "scheduled": 1500,
+            "through_load": 8,
+            "time": 1532,
+            "vehicle": "A-1"
+          },
+          "time": 1532
+        },
+        "transfer-aware": {
+          "estimated_net_savings_seconds": 1370.2702702702704,
+          "hold_seconds": 60,
+          "kind": "decide",
+          "pre_action": {
+            "has_successor": true,
+            "message": {
+              "estimate_count": 5,
+              "eta_ready": 1583,
+              "feeder": "B-1",
+              "generated": 1440,
+              "released": 1485,
+              "route": "B"
+            },
+            "previous_departure": null,
+            "queue": 7,
+            "route": "A",
+            "scheduled": 1500,
+            "through_load": 8,
+            "time": 1532,
+            "vehicle": "A-1"
+          },
+          "time": 1532
+        }
+      },
+      "departures": {
+        "timetable": {
+          "A-1": 1532,
+          "A-2": 2117,
+          "A-3": 2726,
+          "B-1": 1562,
+          "B-2": 2156,
+          "B-3": 2785
+        },
+        "transfer-aware": {
+          "A-1": 1592,
+          "A-2": 2117,
+          "A-3": 2726,
+          "B-1": 1562,
+          "B-2": 2156,
+          "B-3": 2785
+        }
+      },
+      "riders_by_kind": {
+        "local": 7,
+        "through": 8,
+        "transfer": 3
+      },
+      "savings_passenger_seconds": 675,
+      "vehicle": "A-1"
+    },
+    "passenger_seed": 68,
+    "policies": {
+      "headway": {
+        "completed_count": 120,
+        "holds": 4,
+        "missed_transfers": 8,
+        "onboard_hold_passenger_seconds": 1500,
+        "passenger_count": 136,
+        "penalized_passenger_seconds": 41704,
+        "total_passenger_seconds": 32104,
+        "unresolved_count": 16,
+        "unresolved_penalty_seconds": 9600,
+        "wait95_seconds": 922
+      },
+      "timetable": {
+        "completed_count": 120,
+        "holds": 3,
+        "missed_transfers": 8,
+        "onboard_hold_passenger_seconds": 960,
+        "passenger_count": 136,
+        "penalized_passenger_seconds": 40504,
+        "total_passenger_seconds": 30904,
+        "unresolved_count": 16,
+        "unresolved_penalty_seconds": 9600,
+        "wait95_seconds": 922
+      },
+      "transfer-aware": {
+        "completed_count": 120,
+        "holds": 4,
+        "missed_transfers": 8,
+        "onboard_hold_passenger_seconds": 1440,
+        "passenger_count": 136,
+        "penalized_passenger_seconds": 39829,
+        "total_passenger_seconds": 30229,
+        "unresolved_count": 16,
+        "unresolved_penalty_seconds": 9600,
+        "wait95_seconds": 922
+      }
+    },
+    "seed": 17,
+    "travel_seed": 69
+  },
+  "short": "Bus Holding and Transfers",
+  "source_sha256": "e6c6a8b3b8e53481fae5977632f501ed80b7ae4406b4d8bcb5ba3866f2e2e5c0",
+  "title": "Bus Holding with Delayed Transfer Estimates",
+  "worlds": [
+    {
+      "passenger_seed": 0,
+      "policies": {
+        "headway": {
+          "completed_count": 134,
+          "holds": 4,
+          "missed_transfers": 11,
+          "onboard_hold_passenger_seconds": 900,
+          "passenger_count": 146,
+          "penalized_passenger_seconds": 37108,
+          "total_passenger_seconds": 29908,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 846
+        },
+        "timetable": {
+          "completed_count": 128,
+          "holds": 2,
+          "missed_transfers": 11,
+          "onboard_hold_passenger_seconds": 570,
+          "passenger_count": 146,
+          "penalized_passenger_seconds": 44656,
+          "total_passenger_seconds": 33856,
+          "unresolved_count": 18,
+          "unresolved_penalty_seconds": 10800,
+          "wait95_seconds": 846
+        },
+        "transfer-aware": {
+          "completed_count": 128,
+          "holds": 3,
+          "missed_transfers": 10,
+          "onboard_hold_passenger_seconds": 810,
+          "passenger_count": 146,
+          "penalized_passenger_seconds": 43474,
+          "total_passenger_seconds": 32674,
+          "unresolved_count": 18,
+          "unresolved_penalty_seconds": 10800,
+          "wait95_seconds": 846
+        }
+      },
+      "seed": 0,
+      "travel_seed": 1
+    },
+    {
+      "passenger_seed": 4,
+      "policies": {
+        "headway": {
+          "completed_count": 127,
+          "holds": 2,
+          "missed_transfers": 5,
+          "onboard_hold_passenger_seconds": 720,
+          "passenger_count": 136,
+          "penalized_passenger_seconds": 22781,
+          "total_passenger_seconds": 17381,
+          "unresolved_count": 9,
+          "unresolved_penalty_seconds": 5400,
+          "wait95_seconds": 827
+        },
+        "timetable": {
+          "completed_count": 122,
+          "holds": 0,
+          "missed_transfers": 10,
+          "onboard_hold_passenger_seconds": 0,
+          "passenger_count": 136,
+          "penalized_passenger_seconds": 28865,
+          "total_passenger_seconds": 20465,
+          "unresolved_count": 14,
+          "unresolved_penalty_seconds": 8400,
+          "wait95_seconds": 842
+        },
+        "transfer-aware": {
+          "completed_count": 123,
+          "holds": 2,
+          "missed_transfers": 10,
+          "onboard_hold_passenger_seconds": 420,
+          "passenger_count": 136,
+          "penalized_passenger_seconds": 27457,
+          "total_passenger_seconds": 19657,
+          "unresolved_count": 13,
+          "unresolved_penalty_seconds": 7800,
+          "wait95_seconds": 842
+        }
+      },
+      "seed": 1,
+      "travel_seed": 5
+    },
+    {
+      "passenger_seed": 8,
+      "policies": {
+        "headway": {
+          "completed_count": 121,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 840,
+          "passenger_count": 140,
+          "penalized_passenger_seconds": 45199,
+          "total_passenger_seconds": 33799,
+          "unresolved_count": 19,
+          "unresolved_penalty_seconds": 11400,
+          "wait95_seconds": 856
+        },
+        "timetable": {
+          "completed_count": 121,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 840,
+          "passenger_count": 140,
+          "penalized_passenger_seconds": 45199,
+          "total_passenger_seconds": 33799,
+          "unresolved_count": 19,
+          "unresolved_penalty_seconds": 11400,
+          "wait95_seconds": 856
+        },
+        "transfer-aware": {
+          "completed_count": 121,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 840,
+          "passenger_count": 140,
+          "penalized_passenger_seconds": 45199,
+          "total_passenger_seconds": 33799,
+          "unresolved_count": 19,
+          "unresolved_penalty_seconds": 11400,
+          "wait95_seconds": 856
+        }
+      },
+      "seed": 2,
+      "travel_seed": 9
+    },
+    {
+      "passenger_seed": 12,
+      "policies": {
+        "headway": {
+          "completed_count": 123,
+          "holds": 3,
+          "missed_transfers": 19,
+          "onboard_hold_passenger_seconds": 1140,
+          "passenger_count": 142,
+          "penalized_passenger_seconds": 45417,
+          "total_passenger_seconds": 34017,
+          "unresolved_count": 19,
+          "unresolved_penalty_seconds": 11400,
+          "wait95_seconds": 856
+        },
+        "timetable": {
+          "completed_count": 123,
+          "holds": 3,
+          "missed_transfers": 19,
+          "onboard_hold_passenger_seconds": 870,
+          "passenger_count": 142,
+          "penalized_passenger_seconds": 44817,
+          "total_passenger_seconds": 33417,
+          "unresolved_count": 19,
+          "unresolved_penalty_seconds": 11400,
+          "wait95_seconds": 856
+        },
+        "transfer-aware": {
+          "completed_count": 123,
+          "holds": 3,
+          "missed_transfers": 19,
+          "onboard_hold_passenger_seconds": 870,
+          "passenger_count": 142,
+          "penalized_passenger_seconds": 44817,
+          "total_passenger_seconds": 33417,
+          "unresolved_count": 19,
+          "unresolved_penalty_seconds": 11400,
+          "wait95_seconds": 856
+        }
+      },
+      "seed": 3,
+      "travel_seed": 13
+    },
+    {
+      "passenger_seed": 16,
+      "policies": {
+        "headway": {
+          "completed_count": 121,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 1080,
+          "passenger_count": 129,
+          "penalized_passenger_seconds": 30986,
+          "total_passenger_seconds": 26186,
+          "unresolved_count": 8,
+          "unresolved_penalty_seconds": 4800,
+          "wait95_seconds": 785
+        },
+        "timetable": {
+          "completed_count": 119,
+          "holds": 2,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 720,
+          "passenger_count": 129,
+          "penalized_passenger_seconds": 32774,
+          "total_passenger_seconds": 26774,
+          "unresolved_count": 10,
+          "unresolved_penalty_seconds": 6000,
+          "wait95_seconds": 804
+        },
+        "transfer-aware": {
+          "completed_count": 119,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 780,
+          "passenger_count": 129,
+          "penalized_passenger_seconds": 29843,
+          "total_passenger_seconds": 23843,
+          "unresolved_count": 10,
+          "unresolved_penalty_seconds": 6000,
+          "wait95_seconds": 804
+        }
+      },
+      "seed": 4,
+      "travel_seed": 17
+    },
+    {
+      "passenger_seed": 20,
+      "policies": {
+        "headway": {
+          "completed_count": 121,
+          "holds": 4,
+          "missed_transfers": 15,
+          "onboard_hold_passenger_seconds": 1020,
+          "passenger_count": 141,
+          "penalized_passenger_seconds": 52043,
+          "total_passenger_seconds": 40043,
+          "unresolved_count": 20,
+          "unresolved_penalty_seconds": 12000,
+          "wait95_seconds": 862
+        },
+        "timetable": {
+          "completed_count": 114,
+          "holds": 2,
+          "missed_transfers": 21,
+          "onboard_hold_passenger_seconds": 480,
+          "passenger_count": 141,
+          "penalized_passenger_seconds": 64125,
+          "total_passenger_seconds": 47925,
+          "unresolved_count": 27,
+          "unresolved_penalty_seconds": 16200,
+          "wait95_seconds": 862
+        },
+        "transfer-aware": {
+          "completed_count": 121,
+          "holds": 3,
+          "missed_transfers": 15,
+          "onboard_hold_passenger_seconds": 720,
+          "passenger_count": 141,
+          "penalized_passenger_seconds": 51443,
+          "total_passenger_seconds": 39443,
+          "unresolved_count": 20,
+          "unresolved_penalty_seconds": 12000,
+          "wait95_seconds": 862
+        }
+      },
+      "seed": 5,
+      "travel_seed": 21
+    },
+    {
+      "passenger_seed": 24,
+      "policies": {
+        "headway": {
+          "completed_count": 125,
+          "holds": 4,
+          "missed_transfers": 7,
+          "onboard_hold_passenger_seconds": 1230,
+          "passenger_count": 136,
+          "penalized_passenger_seconds": 34226,
+          "total_passenger_seconds": 27626,
+          "unresolved_count": 11,
+          "unresolved_penalty_seconds": 6600,
+          "wait95_seconds": 794
+        },
+        "timetable": {
+          "completed_count": 124,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 930,
+          "passenger_count": 136,
+          "penalized_passenger_seconds": 35681,
+          "total_passenger_seconds": 28481,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 794
+        },
+        "transfer-aware": {
+          "completed_count": 124,
+          "holds": 3,
+          "missed_transfers": 8,
+          "onboard_hold_passenger_seconds": 1200,
+          "passenger_count": 136,
+          "penalized_passenger_seconds": 33675,
+          "total_passenger_seconds": 26475,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 794
+        }
+      },
+      "seed": 6,
+      "travel_seed": 25
+    },
+    {
+      "passenger_seed": 28,
+      "policies": {
+        "headway": {
+          "completed_count": 115,
+          "holds": 4,
+          "missed_transfers": 7,
+          "onboard_hold_passenger_seconds": 1350,
+          "passenger_count": 127,
+          "penalized_passenger_seconds": 34095,
+          "total_passenger_seconds": 26895,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 835
+        },
+        "timetable": {
+          "completed_count": 115,
+          "holds": 3,
+          "missed_transfers": 7,
+          "onboard_hold_passenger_seconds": 750,
+          "passenger_count": 127,
+          "penalized_passenger_seconds": 32895,
+          "total_passenger_seconds": 25695,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 835
+        },
+        "transfer-aware": {
+          "completed_count": 115,
+          "holds": 4,
+          "missed_transfers": 7,
+          "onboard_hold_passenger_seconds": 870,
+          "passenger_count": 127,
+          "penalized_passenger_seconds": 32017,
+          "total_passenger_seconds": 24817,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 835
+        }
+      },
+      "seed": 7,
+      "travel_seed": 29
+    },
+    {
+      "passenger_seed": 32,
+      "policies": {
+        "headway": {
+          "completed_count": 111,
+          "holds": 2,
+          "missed_transfers": 11,
+          "onboard_hold_passenger_seconds": 480,
+          "passenger_count": 125,
+          "penalized_passenger_seconds": 38163,
+          "total_passenger_seconds": 29763,
+          "unresolved_count": 14,
+          "unresolved_penalty_seconds": 8400,
+          "wait95_seconds": 839
+        },
+        "timetable": {
+          "completed_count": 111,
+          "holds": 1,
+          "missed_transfers": 11,
+          "onboard_hold_passenger_seconds": 210,
+          "passenger_count": 125,
+          "penalized_passenger_seconds": 37563,
+          "total_passenger_seconds": 29163,
+          "unresolved_count": 14,
+          "unresolved_penalty_seconds": 8400,
+          "wait95_seconds": 839
+        },
+        "transfer-aware": {
+          "completed_count": 111,
+          "holds": 2,
+          "missed_transfers": 11,
+          "onboard_hold_passenger_seconds": 330,
+          "passenger_count": 125,
+          "penalized_passenger_seconds": 36649,
+          "total_passenger_seconds": 28249,
+          "unresolved_count": 14,
+          "unresolved_penalty_seconds": 8400,
+          "wait95_seconds": 839
+        }
+      },
+      "seed": 8,
+      "travel_seed": 33
+    },
+    {
+      "passenger_seed": 36,
+      "policies": {
+        "headway": {
+          "completed_count": 118,
+          "holds": 3,
+          "missed_transfers": 9,
+          "onboard_hold_passenger_seconds": 1170,
+          "passenger_count": 130,
+          "penalized_passenger_seconds": 36044,
+          "total_passenger_seconds": 28844,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 838
+        },
+        "timetable": {
+          "completed_count": 118,
+          "holds": 1,
+          "missed_transfers": 9,
+          "onboard_hold_passenger_seconds": 540,
+          "passenger_count": 130,
+          "penalized_passenger_seconds": 34244,
+          "total_passenger_seconds": 27044,
+          "unresolved_count": 12,
+          "unresolved_penalty_seconds": 7200,
+          "wait95_seconds": 838
+        },
+        "transfer-aware": {
+          "completed_count": 122,
+          "holds": 2,
+          "missed_transfers": 9,
+          "onboard_hold_passenger_seconds": 780,
+          "passenger_count": 130,
+          "penalized_passenger_seconds": 29480,
+          "total_passenger_seconds": 24680,
+          "unresolved_count": 8,
+          "unresolved_penalty_seconds": 4800,
+          "wait95_seconds": 789
+        }
+      },
+      "seed": 9,
+      "travel_seed": 37
+    }
+  ]
+}

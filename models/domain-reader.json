@@ -1,0 +1,54 @@
+[
+  {
+    "axes": {
+      "arrival": [
+        2,
+        3
+      ],
+      "clock": [
+        1
+      ],
+      "departure": [
+        2,
+        3
+      ],
+      "destination": [
+        1
+      ],
+      "estimate": [
+        1
+      ],
+      "hold": [
+        1
+      ],
+      "load": [
+        2,
+        3
+      ],
+      "queue": [
+        2
+      ],
+      "score": [
+        1
+      ],
+      "wait": [
+        1
+      ]
+    },
+    "edge_count": 12,
+    "file": "models/transfer-holds.gnn.md",
+    "model": "Bus holding with delayed transfer estimates",
+    "parameter_names": [
+      "routes",
+      "stops",
+      "vehicles_per_route",
+      "capacity",
+      "headway",
+      "hold_zero",
+      "hold_short",
+      "hold_long"
+    ],
+    "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "source_sha256": "e6c6a8b3b8e53481fae5977632f501ed80b7ae4406b4d8bcb5ba3866f2e2e5c0"
+  }
+]

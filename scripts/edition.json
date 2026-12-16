@@ -1,0 +1,14 @@
+{
+  "id": "09",
+  "series": "Transport systems",
+  "motif": "Two routes with a single interchange",
+  "color": "#00617B",
+  "light": "#70D9DF",
+  "interpretation": [
+    "Total delay includes waiting and time spent on board during a hold. It can fall while some individual trips take longer.",
+    "The planned connection comes from the timetable. A rider can gain an earlier bus without changing this count.",
+    "The percentile is calculated within each world before averaging. A high percentile describes the long-wait end of the distribution.",
+    "Every rider still queued at the horizon remains in the ledger. The choice of penalty can change the policy ranking."
+  ],
+  "paper_title": "Transfer protection and headway regulation in stochastic transit networks"
+}

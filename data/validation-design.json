@@ -1,0 +1,15 @@
+{
+  "measurements": {
+    "signed_rounded_gains": {
+      "primary": {
+        "mechanism": 15.99,
+        "stress": 4.131
+      },
+      "second": {
+        "mechanism": -1422.0,
+        "stress": -1603.0
+      }
+    }
+  },
+  "source": "bd19e9568ce83285c6fbe36d0fe40a450be4d0775415bf795c2970137fb647fd"
+}
