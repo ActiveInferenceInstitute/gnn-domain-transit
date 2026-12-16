@@ -1,0 +1,162 @@
+{
+  "primary": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 27,
+          "excess": "565",
+          "removed": "5425",
+          "status": "erasable",
+          "survives": 26,
+          "threshold": "180",
+          "total": "5415",
+          "witness_sha256": "070648a1252399bc316fd90f298c1efab5a990258a95227e056a0ebf3e54c1d9"
+        },
+        "gain": "5415/512",
+        "recovery": "0",
+        "recovery_deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.transit_primary_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 44,
+          "excess": "640",
+          "removed": "5920",
+          "status": "erasable",
+          "survives": 43,
+          "threshold": "120",
+          "total": "5825",
+          "witness_sha256": "0e189c3041557bad8cbf632c8cf2373879500f207e1f43844fdbf5ea60f4cae0"
+        },
+        "gain": "5825/512",
+        "recovery": "0",
+        "recovery_deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.transit_primary_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 17,
+          "excess": "250",
+          "removed": "2290",
+          "status": "erasable",
+          "survives": 16,
+          "threshold": "120",
+          "total": "2220",
+          "witness_sha256": "4d6ca27d89b1d238bcf0ca79f4893748a7747e3ffa34351fca886f5400e58472"
+        },
+        "gain": "555/128",
+        "recovery": "0",
+        "recovery_deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.transit_primary_stress"
+      }
+    },
+    "question": "When does a noisy successor forecast improve holds across a recurring capacity-constrained queue?",
+    "recovery": "Additional passenger-seconds needed to clear the terminal queue.",
+    "study": "09.primary",
+    "unit": "accrued passenger-seconds per interchange episode"
+  },
+  "second": {
+    "phases": {
+      "mechanism": {
+        "break_even": "12223977434247565803520/387297558354856330683",
+        "deletion": {
+          "count": 197,
+          "excess": "73922167846542941/274877906944",
+          "removed": "186974184311913157/274877906944",
+          "status": "erasable",
+          "survives": 196,
+          "threshold": "71733512985641/34359738368",
+          "total": "93261546586971785/137438953472",
+          "witness_sha256": "8a1ff5da054989b4e705eee4fe13d8d1fb237c876bf249e63e68fc878933d7b9"
+        },
+        "gain": "-93261546586971785/70368744177664",
+        "recovery": "-387297558354856330683/9223372036854775808",
+        "recovery_deletion": {
+          "count": 490,
+          "excess": "335376058650860475387/18014398509481984",
+          "removed": "387357606349887937147/18014398509481984",
+          "status": "erasable",
+          "survives": 489,
+          "threshold": "1657574862851641/281474976710656",
+          "total": "387297558354856330683/18014398509481984",
+          "witness_sha256": "585d5ecaa7dc35e31bcf7d684ecb461ad0fc585e19b6d22412ed8bf9b0fa0a8a"
+        },
+        "regime": "crossover",
+        "theorem": "StudyMargins.transit_second_mechanism"
+      },
+      "restored": {
+        "break_even": "1703349289336247304192/77010302628138990065",
+        "deletion": {
+          "count": 135,
+          "excess": "3886732372502129/17179869184",
+          "removed": "26113885631990983/34359738368",
+          "status": "erasable",
+          "survives": 134,
+          "threshold": "135854969533235/34359738368",
+          "total": "103964190022964313/137438953472",
+          "witness_sha256": "45b3189e579e4debbe6ed6565fa2bd271a5050f5a91f4924aadae7bf693b1837"
+        },
+        "gain": "-103964190022964313/70368744177664",
+        "recovery": "-77010302628138990065/1152921504606846976",
+        "recovery_deletion": {
+          "count": 497,
+          "excess": "65886786848502806289/2251799813685248",
+          "removed": "77016057227662852353/2251799813685248",
+          "status": "erasable",
+          "survives": 496,
+          "threshold": "1399556134200207/140737488355328",
+          "total": "77010302628138990065/2251799813685248",
+          "witness_sha256": "7cbacc36013998993e60d351994dffbda1f128c923ae952dc4eea74af8e1fefc"
+        },
+        "regime": "crossover",
+        "theorem": "StudyMargins.transit_second_restored"
+      },
+      "stress": {
+        "break_even": "466441241771978612736/24345552610639944781",
+        "deletion": {
+          "count": 115,
+          "excess": "14118003834953449/68719476736",
+          "removed": "57193072660127419/68719476736",
+          "status": "erasable",
+          "survives": 114,
+          "threshold": "187282907935539/34359738368",
+          "total": "56938628145993483/68719476736",
+          "witness_sha256": "f057e8e44541302ac51bc147d5da3dcaa33393194b655d515a374307c3d96e14"
+        },
+        "gain": "-56938628145993483/35184372088832",
+        "recovery": "-24345552610639944781/288230376151711744",
+        "recovery_deletion": {
+          "count": 507,
+          "excess": "19637602150177512525/562949953421312",
+          "removed": "24346959985523498061/562949953421312",
+          "status": "erasable",
+          "survives": 506,
+          "threshold": "33/2",
+          "total": "24345552610639944781/562949953421312",
+          "witness_sha256": "5e680f84bade4da386fed945007f63e179a52c7db8fb1fcf77e31a5fdc287127"
+        },
+        "regime": "crossover",
+        "theorem": "StudyMargins.transit_second_stress"
+      }
+    },
+    "question": "Does headway regulation offset the arrival-load dwell feedback after a running-time shock?",
+    "recovery": "Mean absolute deviation of internal departure gaps from the nominal headway.",
+    "study": "09.second",
+    "unit": "platform and holding passenger-seconds per corridor"
+  }
+}

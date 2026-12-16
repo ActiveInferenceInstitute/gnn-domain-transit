@@ -2,7 +2,7 @@ paper:
   title: Transfer protection and headway regulation in stochastic transit networks
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Two routes with a single interchange
+    alt: Paired mean gains with standard errors for Transfer time saved and Corridor time saved under two alternative settings.
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md
@@ -14,8 +14,8 @@ authors:
   email: daniel@activeinference.institute
   orcid: 0000-0001-6232-9096
 publication:
-  release_status: unreleased
-  doi_status: 10.5281/zenodo.25247929 (reserved)
+  release_status: published
+  doi: 10.5281/zenodo.25247929
 metadata:
   language: en
 manuscript_dir: docs/manuscript
