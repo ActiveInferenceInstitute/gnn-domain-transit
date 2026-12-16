@@ -173,4 +173,17 @@ record["exploratory_sources"] = {
     for f in sorted((BASE / "exploratory").glob("*.json"))
 }
 record["sensitivity_design"] = [180,92160,512,60,40,50,47,366,12,7,6,1e-19]
+from fractions import Fraction
+
+corridor = record["exploratory_sources"]["exploratory/second.json"]["data"]
+margins = record["exploratory_sources"]["exploratory/margins.json"]["data"]["second"]
+record["corridor_thresholds"] = {
+    phase: round(float(Fraction(values["break_even"])), 2)
+    for phase, values in margins["phases"].items()
+    if values["break_even"] is not None
+}
+record["endpoint_changes"] = [
+    float(format(cell["within_context"]["delta"][0], ".5g"))
+    for cell in corridor["cells"] if cell.get("within_context")
+]
 (out / "measurements.json").write_text(json.dumps(record,sort_keys=True,allow_nan=False,indent=2)+"\n")
