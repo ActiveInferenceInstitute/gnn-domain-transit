@@ -139,3 +139,53 @@ For prospective validation, estimate dwell response from measured boardings and 
 Stress changed the mean gain by -180.4 (paired SE 200.7). The complete policy outputs differed in 512 mechanism worlds and 512 stress worlds. The recovery endpoint was mean absolute deviation of internal departure gaps from the nominal headway. Its proposed-minus-comparator contrast was -42.33 under the mechanism and -82.94 under stress.
 
 Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.3106 to 0.3107.
+
+# Prospective replication and sensitivity
+
+We committed each protocol and the executable scoring rules to the public repository before drawing any labels for this replication. We used 512 fresh labels per study. Each label defines a matched comparison under the mechanism and stress settings. A diagnostic run restores one factor in the stress setting to its mechanism value. It shares that label and contributes no extra independent observation.
+
+The primary estimate is the mean gain under stress. A positive gain favors the proposed policy in the study’s own units. Write $g_i(s)$ for the signed gain on label $i$ in setting $s$. If $r$ restores a single factor of the stress setting $s$, the paired sensitivity estimate and its Monte Carlo standard error are
+
+$$
+d_i = g_i(r)-g_i(s), \qquad
+\bar d=\frac{1}{n}\sum_i d_i, \qquad
+\mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+$$ {#eq:pairedrestore}
+
+The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses below give paired standard errors. A tie means equal utility on one label. The last column counts ties on which the full reference outputs differ, including differences in reported probabilities.
+
+## Transfer holding with successor uncertainty
+
+How much does capacity on the next service determine the value of holding this one? The diagnostic changes `successor_capacity` from 4 to 8. We measure gain in accrued passenger-seconds per interchange episode.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 10.58 (4.379) | 84 | 410 | 18 | 0 |
+| Stress | 4.336 (1.164) | 18 | 493 | 1 | 0 |
+| Restored | 11.38 (2.14) | 54 | 452 | 6 | 0 |
+
+Stress minus mechanism was −6.24 (4.497). Restoration minus stress was 7.041 (2.04). The recovery endpoint was additional passenger-seconds needed to clear the terminal queue. Its stress difference, proposed minus baseline, was 0 (0).
+
+Restoring capacity on the following service raised the estimated gain of the forecast rule. Most stress episodes tied. The mean benefit depends on the small subset of passengers for whom a service change affects a later connection.
+
+**Decision boundary.** With enough seats and no residual queue, a hold that catches a transfer group reduces passenger time exactly when the group’s saved waiting time exceeds the delay imposed on through riders.
+
+## Headway holding against demand-induced bunching
+
+Does restoring demand alone change the ranking once riders already aboard pay for holding? The diagnostic changes `demand` from 0.105 to 0.06. We measure gain in platform and holding passenger-seconds per corridor.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | −1325 (98.5) | 126 | 1 | 385 | 0 |
+| Stress | −1618 (225.1) | 170 | 0 | 342 | 0 |
+| Restored | −1477 (165.8) | 166 | 0 | 346 | 0 |
+
+Stress minus mechanism was −293 (201). Restoration minus stress was 140.9 (168.6). The recovery endpoint was mean absolute deviation of internal departure gaps from the nominal headway. Its stress difference, proposed minus baseline, was −84.47 (1.341).
+
+The headway policy still imposed more passenger time after demand returned to its mechanism value. A closer match to regular gaps does not establish a reduction in total delay when onboard riders wait through a hold.
+
+**Decision boundary.** For two adjacent platform intervals with fixed outer endpoints, shifting the middle departure later reduces total local cost only if the platform saving exceeds the onboard holding cost. Even perfect local spacing can increase total cost.
+
+## Limits of the comparison
+
+The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
