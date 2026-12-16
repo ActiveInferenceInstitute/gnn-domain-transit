@@ -1,0 +1,4 @@
+{
+  "factor": "successor_capacity",
+  "question": "How much does capacity on the next service determine the value of holding this one?"
+}
