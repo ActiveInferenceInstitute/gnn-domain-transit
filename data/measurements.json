@@ -9,6 +9,11 @@
     3.14,
     3.15
   ],
+  "corridor_thresholds": {
+    "mechanism": 31.56,
+    "restored": 22.12,
+    "stress": 19.16
+  },
   "design_counts": [
     512,
     10240,
@@ -62,6 +67,18 @@
       "penalized_saving": 200.79999999999563
     }
   },
+  "endpoint_changes": [
+    0.0,
+    95.157,
+    222.77,
+    261.38,
+    140.87,
+    0.0,
+    -402.83,
+    -816.37,
+    -1339.8,
+    -1993.0
+  ],
   "exact_sweep": {
     "paired_savings": [
       -2766,
