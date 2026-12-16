@@ -189,3 +189,99 @@ The headway policy still imposed more passenger time after demand returned to it
 ## Limits of the comparison
 
 The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
+
+
+# Exploratory sensitivity of the comparisons
+
+We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication.
+
+## Changing two assumptions together
+
+Write $g_i(a,b)$ for the oriented gain on label $i$. The registered parameter moves from the stressed value $a_0$ to the restored value $a_1$. We repeat that comparison after changing a second parameter from $b_0$ to $b_1$. For each label we calculate
+
+$$
+I_i = [g_i(a_1,b_1)-g_i(a_0,b_1)]-[g_i(a_1,b_0)-g_i(a_0,b_0)].
+$$ {#eq:twofactors}
+
+The interaction in [@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
+
+## Transfer time saved
+
+Does greater successor capacity still help when the service forecast is unreliable?
+
+The proposal `forecast_gap` competes with `nominal_gap`. Gain is measured in accrued passenger-seconds per interchange episode. The two gain columns vary `message_accuracy`.
+
+| Successor capacity | Original 0.85, gain (SE) | Alternate 0.55, gain (SE) |
+| --- | --- | --- |
+| 4 | 4.3359 (1.1642) | 2.8809 (1.3147) |
+| 5 | 6.2988 (1.6087) | 1.3477 (1.9531) |
+| 6 | 9.6387 (1.8613) | 6.6992 (1.6482) |
+| 7 | 8.8965 (2.1256) | 3.0566 (2.1934) |
+| 8 | 11.377 (2.1401) | 4.7949 (2.0795) |
+
+The original endpoint change was 7.041 (2.0398). The alternative change was 1.9141 (2.0854). Their paired interaction was **-5.127 (1.6782)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 0 labels, the pair of policy outputs for 333 and the pair of scores for 512. The gain changed for 57 labels. The winning policy switched strictly for 0. A policy output can include a probability even when the terminal action stays the same.
+
+The response to additional successor seats is uneven. At the original forecast accuracy all 512 labels change at least one score, but only 57 change the paired gain. Capacity can reduce both policies’ waiting costs together. A weaker alert makes the endpoint improvement smaller.
+
+## Corridor time saved
+
+Does lower demand favor holding when there are no initial through riders?
+
+The proposal `headway_hold` competes with `timetable_hold`. Gain is measured in platform and holding passenger-seconds per corridor. The two gain columns vary `through`.
+
+| Demand | Original 5, gain (SE) | Alternate 0, gain (SE) |
+| --- | --- | --- |
+| 0.105 | -1618.3 (225.1) | 3717.4 (208.81) |
+| 0.09375 | -1523.1 (220.5) | 3314.6 (203.97) |
+| 0.0825 | -1395.5 (213.51) | 2901.1 (196.15) |
+| 0.07125 | -1356.9 (195.49) | 2377.6 (177.99) |
+| 0.06 | -1477.4 (165.82) | 1724.5 (149.74) |
+
+The original endpoint change was 140.87 (168.6). The alternative change was -1993 (163.62). Their paired interaction was **-2133.8 (45.054)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 0 labels, the pair of policy outputs for 512 and the pair of scores for 512. The gain changed for 512 labels. The winning policy switched strictly for 112. A policy output can include a probability even when the terminal action stays the same.
+
+Removing initial through riders reverses the sign of the mean policy comparison at every tested demand. Waiting on the platform and time aboard enter the same passenger-second total. A field evaluation needs through-rider loads and arrival rates at the same stops to interpret the holding rule.
+
+The two cover panels show these gains in their respective units. Bars represent one paired standard error within a cell. A line joins evaluated settings to guide the eye. It does not specify an interpolation law.
+
+## What is recovery worth?
+
+Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For this hypothetical tradeoff,
+
+$$
+U(t)=g-tr,\qquad
+(\forall t\geq 0,\ U(t)>0)\ \Longleftrightarrow\ (g>0\ \land\ r\leq 0).
+$$ {#eq:recoverysign}
+
+The equivalence in [@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score. The weight measures an additional preference and needs a separate justification before practical use.
+
+## How concentrated is a strict lead?
+
+Orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded by
+
+$$
+\sum_{i\in D} x_i\ \leq\ kz+\sum_i\max(0,x_i-z).
+$$ {#eq:omitpairs}
+
+Each term is at most its capped part plus the positive excess. Sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie. If every pair favors one policy, no such prefix exists. The bound in [@eq:omitpairs] holds regardless of the probability that a particular pair goes missing.
+
+| Setting | Study I omissions | Study II omissions |
+|:---|---:|---:|
+| Mechanism | 27 | 197 |
+| Stress | 17 | 115 |
+| Restored | 44 | 135 |
+
+In the transfer study, mean terminal recovery ties in each setting, so adding a recovery charge leaves the proposal’s lead unchanged. In the headway study, the proposed policy reduces gap error while increasing passenger time. It becomes preferable only above approximately 31.56, 19.16 and 22.12 passenger-seconds per second of gap error in the mechanism, stress and restored settings, respectively. Using these thresholds for a decision requires an explicit valuation of gap regularity.
+
+The accompanying Lean development proves the conditional inequalities and checks recorded comparisons. The proofs do not establish field validity or the appropriateness of any recovery weight.
+
+## Who pays for a protected connection?
+
+Real-time control can use passenger data to arbitrate between transfer synchronization and service regularity [@gavriilidou2019]. The two objectives allocate delay to different people. At the interchange a hold can save a group the wait for a later service. On the corridor it immediately charges every passenger already aboard, including those whose destination precedes the point where improved spacing could help.
+
+In the stressed interchange comparison only a small minority of worlds separated the policies. Averages over those worlds would describe selected opportunities and overstate the gain expected at an arbitrary interchange. For the corridor, the headway endpoint improved while the total time score deteriorated. Both observations argue for an accounting of time by passenger group before deciding which controller to deploy.
+
+A prospective evaluation could link vehicle positions, boardings, estimated loads and rejected boardings on later service days. Freeze forecasts before the dispatch decision. Validate predictions of connection success and available space on the following vehicle separately, then reconstruct waiting, riding and denied-boarding time by passenger group. Treat days on the same corridor as clusters because one hold affects subsequent vehicles. An apparent connection benefit that disappears after accounting for pass-ups would favor a capacity explanation. Compare headway rules at matched holding budgets. If the penalty persists on nearly empty vehicles, onboard delay alone cannot explain it. A replay cannot measure passenger responses to a new service pattern, so any deployment claim would still require a prospective comparison.
