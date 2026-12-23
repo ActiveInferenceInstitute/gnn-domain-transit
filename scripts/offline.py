@@ -192,8 +192,10 @@ def create() -> None:
         raise ValueError((missing, a.figures))
     path = ROOT / "output/offline.html"
     path.write_text(body)
+    page_count = printed.count("\f") + (0 if printed.endswith("\f") else 1)
     data = {
         "source_sha256": digest(source),
+        "pages": page_count,
         "formal_blocks": numbers,
         "extension_sha256": digest(ROOT / "evidence/extension.json"),
         "generative_sha256": digest(ROOT / "evidence/generative.json"),

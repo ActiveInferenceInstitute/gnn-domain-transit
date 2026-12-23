@@ -4,7 +4,7 @@ The manuscript reports two linked paired simulation studies and the controls tha
 
 ## Design at a glance
 
-Table [@tbl:design] summarizes the design. The prospective protocol registers 512 paired labels per study and reuses each label across the mechanism, stress and restored settings; the registered primary estimate is the stress mean paired gain. Earlier development and held-out simulations, the independent validator, the exact grid and the terminal-recovery extension are separate evidence layers and are labeled as such throughout.
+The design summary in [@tbl:design] covers both studies. The prospective protocol registers 512 paired labels per study and reuses each label across the mechanism, stress and restored settings; the registered primary estimate is the stress mean paired gain. Earlier development and held-out simulations, the independent validator, the exact grid and the terminal-recovery extension are separate evidence layers and are labeled as such throughout.
 
 | Element | Transfer protection (Study I) | Headway regulation (Study II) |
 |:--|:--|:--|
@@ -20,7 +20,7 @@ Table [@tbl:design] summarizes the design. The prospective protocol registers 51
 
 : Design summary for the two paired studies. The two studies use separate units and separate labels; they are never pooled. Primary inference is the prospective stress contrast. {#tbl:design}
 
-Figure [@fig:design] maps how the evidence layers relate. Earlier development, held-out and independent-validation samples are retained as separate records, and the prospective protocol is analyzed on its own labels. Exploratory two-factor and margin analyses reuse the registered labels and are not independent replications.
+The evidence map in [@fig:design] shows how the layers relate. Earlier development, held-out and independent-validation samples are retained as separate records, and the prospective protocol is analyzed on its own labels. Exploratory two-factor and margin analyses reuse the registered labels and are not independent replications.
 
 ![Evidence architecture of the two paired studies, showing the shared-draw comparison within each label and the separation among earlier controls, original paired studies, independent validation, the 512-label prospective protocol and exploratory reuses.](figures/design.png){#fig:design width=100% fig-alt="Evidence architecture diagram with Study I transfer protection and Study II headway regulation, showing baseline and proposal arms, settings with sample sizes, and separate layers for earlier controls, original paired studies, independent validation, prospective protocol and exploratory analyses."}
 
@@ -28,7 +28,7 @@ Figure [@fig:design] maps how the evidence layers relate. Earlier development, h
 
 The new replay retains the two-route event engine. Regular development worlds use a 600-second published cadence and arrival jitter bounded by 55 seconds. Held-out worlds shorten the published cadence to 525 seconds and increase the jitter bound to 80 seconds. Candidate parameters remain fixed across seeds. Exogenous passengers and messages are drawn once per world and all arms use the same draws. The nominal policy retains its 600-second heuristic, even under the shorter public timetable. The headway and nominal-transfer policies are references. A fourth arm uses the candidate's readiness, count and accounting model while substituting the nominal successor interval.
 
-The decision view is deliberately bounded. Definition [@def:dispatcher-information] fixes the admissible observation set used by the candidate and tested by replay.
+The decision view is deliberately bounded. The observation boundary in [@def:dispatcher-information] fixes the admissible observation set used by the candidate and tested by replay.
 
 ::: {.definition #def:dispatcher-information title="Admissible dispatcher information"}
 At a decision second $t$ for receiving vehicle $v$ on route $r$, the admissible observation set $\mathcal{I}_t$ contains the vehicle identity and route, current time and published arrival schedule, through occupancy, released queue count, the last completed departure on route $r$, a successor-availability flag, and at most one released message from a counterpart feeder that has not yet arrived. It excludes future realized arrivals, individual passenger destinations and plans, unreleased messages, and evaluator cost records. Two worlds that agree on $\mathcal{I}_t$ must induce the same action under a deterministic dispatcher.
@@ -42,13 +42,13 @@ $$
 \widehat{\Delta}(h) = \mathbb E[G_h](\mathbb E[T]-h)-\mathbb E[C_h](h-h_0).
 $$ {#eq:transit-forecast-hold}
 
-Equation [@eq:transit-forecast-hold] is the one-connection expected-gain approximation used by the candidate. Incumbents include any modeled transfers ready for the timetable departure as well as boarded and waiting riders with seats. The candidate retains its timetable hold if the report is missing, stale, inconsistent with the public readiness window, or provides no positive gain. This approximation excludes future local arrivals and uses the successor's timetable action, leaving full rider accounting to the replay. At the last bus, the horizon substitutes for the successor time. To test that accounting choice, a separate recovery score gives each route five seats starting 300 seconds after the cutoff, then every 600 seconds. It adds wait for riders already in the queue.
+The one-connection expression in [@eq:transit-forecast-hold] is the expected-gain approximation used by the candidate. Incumbents include any modeled transfers ready for the timetable departure as well as boarded and waiting riders with seats. The candidate retains its timetable hold if the report is missing, stale, inconsistent with the public readiness window, or provides no positive gain. This approximation excludes future local arrivals and uses the successor's timetable action, leaving full rider accounting to the replay. At the last bus, the horizon substitutes for the successor time. To test that accounting choice, a separate recovery score gives each route five seats starting 300 seconds after the cutoff, then every 600 seconds. It adds wait for riders already in the queue.
 
 ::: {.proposition #prop:transit-successor-expectation title="The value of a hold increases with the successor time"}
 At fixed caught and incumbent counts, advancing the successor by $s$ seconds reduces the value of a hold by $Gs$, where $G$ riders board earlier because of that hold. Averaging the gain over two possible caught counts with fixed successor time is equivalent to using their weighted mean. The Lean results `shorter_successor_lowers_gain` and `expected_caught_gain` in `formal/Domain.lean` establish these conditional algebraic properties. The event replay separately evaluates the effects of queue changes.
 :::
 
-Proposition [@prop:transit-successor-expectation] is conditional on fixed counts and successor time; it does not claim that the full replay preserves those counts. The event engine allows changed boarding to alter later queues, and the empirical comparison therefore remains the paired replay.
+The statement in [@prop:transit-successor-expectation] is conditional on fixed counts and successor time; it does not claim that the full replay preserves those counts. The event engine allows changed boarding to alter later queues, and the empirical comparison therefore remains the paired replay.
 
 ## Details of the earlier synthetic controls
 
@@ -68,7 +68,7 @@ $$
 W(g)=\int_0^{g}\lambda u\,du=\frac{\lambda g^2}{2}.
 $$ {#eq:m4b22549c2168}
 
-Equation [@eq:m4b22549c2168] gives the area under the arrival curve between two departures. The cost sums these areas over a fixed evaluation window, counts accrued waiting for the remaining platform queue, and charges hold time to riders already aboard. A separate headway recovery diagnostic measures mean absolute deviation of internal gaps from the nominal cadence. A local equalization can reduce the two adjacent waiting triangles, while repeated holds can propagate lateness at the ends of the corridor or impose additional onboard costs. The corridor keeps a fixed through load of 5 unless an exploratory analysis changes it. This fluid demand law, fixed through load and reference boundary departure simplify crowding and service recovery; the Discussion states the resulting limitations and an empirical test protocol.
+The expression in [@eq:m4b22549c2168] gives the area under the arrival curve between two departures. The cost sums these areas over a fixed evaluation window, counts accrued waiting for the remaining platform queue, and charges hold time to riders already aboard. A separate headway recovery diagnostic measures mean absolute deviation of internal gaps from the nominal cadence. A local equalization can reduce the two adjacent waiting triangles, while repeated holds can propagate lateness at the ends of the corridor or impose additional onboard costs. The corridor keeps a fixed through load of 5 unless an exploratory analysis changes it. This fluid demand law, fixed through load and reference boundary departure simplify crowding and service recovery; the Discussion states the resulting limitations and an empirical test protocol.
 
 ### Hold rules
 
@@ -84,7 +84,7 @@ $$
 G(h)=[p(h)-p(h_0)]gB-\ell(h-h_0),\qquad h\ge h_0 .
 $$ {#eq:m5e0e79af3097}
 
-Equation [@eq:m5e0e79af3097] defines the finite hold menu comparison: the first term credits newly caught transfers, and the second charges the proposed additional hold to incumbents. The timetable action remains in force if there is no positive gain or the message is unavailable or stale. This forecasts only the additional gain over timetable dispatch and leaves later queues to the evaluator.
+The expression in [@eq:m5e0e79af3097] defines the finite hold menu comparison: the first term credits newly caught transfers, and the second charges the proposed additional hold to incumbents. The timetable action remains in force if there is no positive gain or the message is unavailable or stale. This forecasts only the additional gain over timetable dispatch and leaves later queues to the evaluator.
 
 ### Passenger ledger
 
@@ -104,7 +104,7 @@ $$
 p_{\delta}(h)=\frac{1}{37}\sum_{j=-18}^{18}\mathbf{1}\{e+\delta+j\le t+h\}.
 $$ {#eq:m13d8750db01f}
 
-Equation [@eq:m13d8750db01f] replaces the centered readiness probability with a shifted window while holding every physical input fixed. Offsets extend half a minute in each direction at fifteen-second spacing, including the unshifted case. A further control removes all messages. The controller must then reproduce timetable dispatch. We rerun the complete boarding process, compare hold durations by vehicle within each world and independently reconstruct each passenger ledger. All treatments use the same ten development worlds.
+The shifted probability in [@eq:m13d8750db01f] replaces the centered readiness probability with a shifted window while holding every physical input fixed. Offsets extend half a minute in each direction at fifteen-second spacing, including the unshifted case. A further control removes all messages. The controller must then reproduce timetable dispatch. We rerun the complete boarding process, compare hold durations by vehicle within each world and independently reconstruct each passenger ledger. All treatments use the same ten development worlds.
 
 ### What is a second measurement worth?
 
@@ -155,7 +155,7 @@ The inclusive departure event and capacity rule determine $G$. A rider who becom
 Let $G$ transfers be brought forward by a hold of $h$ seconds, let $C$ incumbents have their departure delayed by $h$, and let the realized successor gap be $S$ seconds while the nominal headway is $N$. The exact net saving is $G(S-h)-Ch$, whereas the gross heuristic that credits $GN$ to caught riders and charges $Ch$ to incumbents reports $GN-Ch$. The heuristic overstates the exact saving by $G[(N-S)+h]$, combining the timetable mismatch $N-S$ with the withheld hold $h$. With $N=600$, $S=550$, $h=30$ and $G=1$, the overstatement is $80$ passenger-seconds: the rule estimates a $30$ passenger-second saving while the realized change is a $50$ passenger-second loss. The Lean theorem `nominal_gross_bias` in `formal/Domain.lean` establishes the identity, and the grid witness in `evidence/domain-check.json` reproduces the numerical case.
 :::
 
-Proposition [@prop:nominal-gross-bias] isolates the accounting error behind the perfect-forecast witness. It is an algebraic identity conditional on fixed counts; it does not include queue feedback from changed boardings or subsequent buses. The exact grid in Results evaluates those finite cells separately.
+The identity in [@prop:nominal-gross-bias] isolates the accounting error behind the perfect-forecast witness. It is an algebraic identity conditional on fixed counts; it does not include queue feedback from changed boardings or subsequent buses. The exact grid in Results evaluates those finite cells separately.
 
 ## Independent simulation protocol
 
