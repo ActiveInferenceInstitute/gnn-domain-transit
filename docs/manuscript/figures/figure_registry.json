@@ -3,73 +3,100 @@
   "figures": [
     {
       "filename": "panel-1.png",
-      "caption": "This mean counts queueing until boarding or closing and hold time borne by riders already aboard.",
+      "caption": "Passenger-minutes per world across 10 matched synthetic development worlds (1,352 rider records per policy). Points show world totals, large markers mark policy means, and the transfer-aware rule averages 32.6 passenger-minutes less than timetable dispatch and 12.3 less than headway dispatch; lower is better.",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "passenger-minutes. Timetable 511.03, Headway 490.77, Transfer-aware 478.42."
+        "alt_text": "Paired dot plot of passenger delay per world for Timetable mean 511.03, Headway 490.77, and Transfer-aware 478.42 passenger-minutes across 10 matched worlds; transfer-aware minus timetable mean −32.6 passenger-minutes and minus headway mean −12.3 passenger-minutes."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-2.png",
-      "caption": "This is the average number of riders per world who missed a scheduled connection they could have made under the published timetable.",
+      "caption": "Mean riders per world who missed a scheduled connection they could have made under the published timetable, across 10 matched development worlds. Large markers mark policy means; headway dispatch records the fewest missed planned connections (10.0) and timetable dispatch the most (11.2); lower is better.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "riders. Timetable 11.2, Headway 10, Transfer-aware 10.5."
+        "alt_text": "Dot plot of missed planned connections per world in riders for Timetable mean 11.2, Headway 10.0, and Transfer-aware 10.5 across 10 matched worlds."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "Each value averages the within-world 95th percentile and includes censored waits through closing.",
+      "caption": "Within-world 95th-percentile passenger delay in seconds, averaged across 10 matched development worlds. Thin lines join the same world across policies and large markers mark policy means; the three means differ by at most 4.9 seconds while individual worlds vary more widely.",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "seconds. Timetable 837.2, Headway 833.8, Transfer-aware 832.3."
+        "alt_text": "Connected dot plot of within-world 95th-percentile delay across Timetable mean 837.2, Headway 833.8, and Transfer-aware 832.3 seconds for 10 matched worlds."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-4.png",
-      "caption": "This mean counts riders left at the interchange when all service has ended.",
+      "caption": "Riders left at the interchange when all service has ended, across 10 matched development worlds. Large markers mark policy means; headway dispatch leaves the fewest unresolved journeys (13.6) and timetable dispatch the most (15.7). Every unresolved rider remains in the ledger, and the mean policy ranking reverses at an unresolved-rider penalty of 823.1 seconds.",
       "label": "fig:panel4",
       "metadata": {
-        "alt_text": "riders. Timetable 15.7, Headway 13.6, Transfer-aware 14.5."
+        "alt_text": "Dot plot of unresolved journeys at closing in riders for Timetable mean 15.7, Headway 13.6, and Transfer-aware 14.5 across 10 matched worlds."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "design.png",
+      "caption": "Evidence architecture of the two paired studies across four separate evidence layers: earlier controls and diagnostics (10-world pilot, 64-world recovery extension, 64/128-world forecast control, 504-cell exact grid per cadence), original paired studies, independent validation (512 fresh labels per study per setting), and the registered 512-label prospective protocol with exploratory reuses. Units are never pooled.",
+      "label": "fig:design",
+      "metadata": {
+        "alt_text": "Evidence architecture diagram with Study I transfer protection and Study II headway regulation arranged in four layers: earlier controls and diagnostics (10-world development pilot with 3 policies and 1,352 rider records per policy, 64-world terminal recovery extension over 5 and 20 seats at 4 offsets, 64/128-world forecast control with 4 arms, and 504-cell exact grid per realized cadence); original paired studies (Study I interchange passenger-seconds, Study II corridor passenger-seconds, with recovery endpoints); independent validation (512 fresh labels per study per setting, second generator and evaluator, JAX and RxInfer checks); and the registered prospective protocol (512 shared labels per study, stress primary, restoration reusing labels, exploratory two-factor grids and margins reusing the same labels post hoc)."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "evidence.png",
+      "caption": "Prospective paired gains with 95% confidence intervals (mean plus or minus 1.96 paired standard errors) across mechanism, stress and restored settings for Study I (transfer protection, passenger-seconds per interchange) and Study II (headway regulation, passenger-seconds per corridor), 512 shared labels per study. Positive gain favors the proposed policy; stress is the registered primary endpoint.",
+      "label": "fig:evidence",
+      "metadata": {
+        "alt_text": "Two-panel forest plot of prospective paired gains with 95% intervals across 512 labels. Study I: stress 4.34 passenger-seconds per interchange, mechanism 10.58, restored 11.38. Study II: stress −1,618.3 passenger-seconds per corridor, mechanism −1,325.3, restored −1,477.4. Positive favors the proposed policy."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-5.png",
-      "caption": "Negative differences favor transfer-aware dispatch and positive differences favor headway dispatch.",
+      "caption": "Mean transfer-aware minus headway score difference in passenger-seconds per world at four unresolved-journey penalties (0, 600, 900 and 1,200 seconds), across 10 matched development worlds. Whiskers show one paired standard error, the dashed line marks the 823.1-second break-even, and negative values favor transfer-aware dispatch.",
       "label": "fig:panel5",
       "metadata": {
-        "alt_text": "mean delta passenger-seconds. 0 s penalty −740.8, 600 s penalty −200.8, 900 s penalty 69.2, 1200 s penalty 339.2."
+        "alt_text": "Point-and-line chart of mean transfer-aware minus headway score difference in passenger-seconds per world at 0, 600, 900 and 1,200 second unresolved penalties; values −740.8, −200.8, 69.2, 339.2 with paired standard errors and break-even 823.1 seconds; negative favors transfer-aware."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-6.png",
-      "caption": "Transfer-aware minus headway, including terminal recovery. Labels show first departure offset. Each route has five seats every 600 seconds.",
+      "caption": "Mean transfer-aware minus headway difference in recovery-adjusted passenger-seconds per world across 64 matched worlds for five-seat (filled markers) and twenty-seat (open markers) recovery fleets every 600 seconds, at first departure offsets of 0, 300, 600 and 1,200 seconds. Whiskers are 95% paired bootstrap intervals; negative values favor transfer-aware dispatch.",
       "label": "fig:panel6",
       "metadata": {
-        "alt_text": "mean difference in passenger-seconds. +0 s −833.73, +300 s −786.86, +600 s −739.98, +1200 s −646.23."
-      },
-      "generated_by": "scripts/illustrate.py"
-    },
-    {
-      "filename": "panel-7.png",
-      "caption": "Mean accrued passenger-seconds per world across the held-out worlds. Lower values are preferred. The first two rows form the paired comparison.",
-      "label": "fig:panel7",
-      "metadata": {
-        "alt_text": "accrued passenger-seconds per world. nominal hold 30152, forecast hold 30116, headway 31650, nominal successor 30116."
+        "alt_text": "Recovery-adjusted paired difference plot across 64 matched worlds. Five-seat means −833.73 at +0 s, −786.86 at +300 s, −739.98 at +600 s, −646.23 at +1200 s with 95% bootstrap intervals; twenty-seat means −843.1, −796.2, −749.4, −655.6. Negative favors transfer-aware."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "paired.png",
-      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use separate scales.",
+      "caption": "Original and independently generated paired estimates for both studies. Squares show the original 128-pair estimates and circles the 512-pair independent-validation estimates; whiskers extend 1.96 paired standard errors either side of each mean. Positive values favor the proposed policy after orienting each outcome, and panels use separate scales and units.",
       "label": "fig:paired",
       "metadata": {
-        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+        "alt_text": "Two-panel forest plot of original 128-pair and independent-validation 512-pair estimates. Study I transfer protection: original mechanism +22.7, validation +16.0, original stress +2.15, validation +4.13 passenger-seconds per interchange. Study II headway regulation: original mechanism −1,150, validation −1,422, original stress −1,733, validation −1,603 passenger-seconds per corridor. Positive favors the proposed rule."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "sensitivity.png",
+      "caption": "Exploratory two-factor sensitivity grids on the 512 registered labels per study. Points are paired mean gains with one paired standard error; positive gain favors the proposal (forecast-gap in Study I, headway holding in Study II). In Study I the capacity benefit is smaller at weaker message accuracy (interaction −5.127, SE 1.678); in Study II lowering demand and removing initial through riders reverses the ranking (interaction −2,133.8, SE 45.054).",
+      "label": "fig:sensitivity",
+      "metadata": {
+        "alt_text": "Two-panel line plot of exploratory gains by factor level. Study I panels plot gain versus successor capacity 4 to 8 for message accuracy 0.85 and 0.55; Study II plots gain versus demand 0.105 to 0.06 for through load 5 and 0. Both show one-standard-error bars, zero lines, interaction estimates (−5.127, SE 1.678; −2,133.8, SE 45.054) and n=512 labels."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-7.png",
+      "caption": "Mean accrued passenger-seconds per world across 128 held-out worlds for the four forecast-control arms. Lower values are preferred. The first two rows form the paired comparison, and the nominal-successor ablation isolates the forecast input from the corrected accounting and count model.",
+      "label": "fig:panel7",
+      "metadata": {
+        "alt_text": "Held-out arm means in accrued passenger-seconds per world across 128 worlds: nominal hold 30152, forecast hold 30116, headway 31650, nominal successor 30116; paired forecast minus nominal contrast −35.7 with SE 42.9, 112 ties; lower is better."
       },
       "generated_by": "scripts/illustrate.py"
     }
