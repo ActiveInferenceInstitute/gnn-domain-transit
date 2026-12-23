@@ -1,6 +1,6 @@
 {
-  "source_sha256": "ac340ce832b03f28ece3c3bb872a1dc2c575891ad1ce5e2c5492f81e3d9510df",
-  "pages": 39,
+  "source_sha256": "44b213dae662e7eb4c955e47f33e0d9a176208ec426d38bf367e1dff1b541d52",
+  "pages": 38,
   "formal_blocks": {
     "def:dispatcher-information": "Definition 1",
     "prop:transit-successor-expectation": "Proposition 1",
@@ -16,9 +16,9 @@
   "domain_proof_sha256": "462d9bc8da0059deb677dc38d33ccd2d5c5444ad6c5ef39990bacfefe92cf55e",
   "market_sha256": "78f7db7a40120b015be9bc4eaeed0802148c3d75026370d6a5febbbd05c4cfed",
   "integration_sha256": "8702fb6234151f40d59c0fe2caac43aeaa8cf42ad48ff2c9273d0b1a6c5cd1fc",
-  "offline_sha256": "9826471c0a3a9f2af1247ea098fc10e7c30ce3f31edd78543ce426d9c1d62e8c",
+  "offline_sha256": "27304cdb0cc30e078a498393226d95abb7a34bcdecba08cd91142b5f41495bd4",
   "figures": 12,
-  "mathml": 162,
+  "mathml": 163,
   "numbered_equations": {
     "transit-forecast-hold": "1",
     "m4b22549c2168": "2",
@@ -41,8 +41,8 @@
   "model_study_sha256": "f044bc23366bad9cb3c88a2fd5f6f693879ba20396db061222fd021038201913",
   "acquisition_sha256": "d79240c350206ce51ac2b6610f222f20d691f53c0185d119beccca421a38e7ed",
   "internal_links": 124,
-  "commit": "861b9b312ad21c20e79205a3523756ceb50bae58",
-  "pdf_sha256": "dad75a64a3d59206d056e175f55a245151e1e7c71bc03405c7bca34afaf133d8",
+  "commit": "47aa086338f4323dfb8054635246f33da3dee625",
+  "pdf_sha256": "54ad4c5a8464bbf3522060d15a02b1944cec819341a4eefee8e64268b4f87fe0",
   "pilot_sha256": "ee08a6c49a0a112893278b4e84d0cd94fb236c93080500cdc9541fffde621b57",
   "robustness_sha256": "fe69ce913c499e5758a4dd90f97fc0e51ee5ae8ef350c31855fed203b7cd7cda"
 }
