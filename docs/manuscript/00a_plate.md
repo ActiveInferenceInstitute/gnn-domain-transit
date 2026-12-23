@@ -1,3 +1,3 @@
 # Passenger delay
 
-![This mean counts queueing until boarding or closing and hold time borne by riders already aboard.](figures/panel-1.png){#fig:panel1 width=100% fig-alt="passenger-minutes. Timetable 511.03, Headway 490.77, Transfer-aware 478.42."}
+![Passenger-minutes per world across 10 matched synthetic development worlds (1,352 rider records per policy). Points show world totals, large markers mark policy means, and the transfer-aware rule averages 32.6 passenger-minutes less than timetable dispatch and 12.3 less than headway dispatch; lower is better.](figures/panel-1.png){#fig:panel1 width=100% fig-alt="Paired dot plot of passenger delay per world for Timetable mean 511.03, Headway 490.77, and Transfer-aware 478.42 passenger-minutes across 10 matched worlds; transfer-aware minus timetable mean −32.6 passenger-minutes and minus headway mean −12.3 passenger-minutes."}
