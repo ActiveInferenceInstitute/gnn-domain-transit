@@ -174,7 +174,7 @@ def create() -> None:
             numbers[key] = f"{kind} {counts[kind]}"
             if f'id="{key}"' not in body or numbers[key] not in " ".join(body.split()) or numbers[key] not in " ".join(printed.split()):
                 raise ValueError(("Unresolved formal block",key,numbers[key]))
-    if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig):",printed):
+    if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig|tbl):",printed):
         raise ValueError("Unresolved reference or absent formalisms")
     from PIL import Image
     for path in (PAPER / "figures").glob("*.png"):
@@ -186,7 +186,7 @@ def create() -> None:
     missing = a.links - a.labels - {""}
     if (
         missing
-        or a.figures != (9 if (ROOT / "domain.json").is_file() else 8)
+        or a.figures != (12 if (ROOT / "domain.json").is_file() else 8)
         or re.search(r'@import|url\(\s*["\x27]?https?://', body)
     ):
         raise ValueError((missing, a.figures))

@@ -1,15 +1,15 @@
 {
-  "alt": "Paired mean gains with standard errors for Transfer time saved and Corridor time saved under two alternative settings.",
+  "alt": "Graphical abstract: when should a bus wait for a connection? Two paired synthetic studies contrast transfer protection at an interchange and headway regulation on a corridor. Under stress, transfer protection saved 4.34 passenger-seconds per interchange (paired SE 1.16, n=512; 18 wins, 493 ties, 1 loss); headway regulation changed passenger time by -1,618 passenger-seconds per corridor (SE 225.1, n=512; 170 wins, 342 losses) while reducing gap deviation by 84.5 seconds. Restoring successor capacity raised the transfer gain by 7.04 passenger-seconds (SE 2.04), and the development-world unresolved-penalty break-even was 823.1 seconds per rider (leave-one-out range 249.5 to 3,391.3 seconds).",
   "category": "Transport systems",
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
-    "scripts/illustrate.py": "5e0870992f2683ffad1f44aaf855f01c13ca0c44560d1516e8a57778a6259509",
-    "scripts/offline.py": "278d516dc6b46190856a93620522cc5e9111ce4a88f76f62224bb475ebad80ba",
+    "scripts/illustrate.py": "e888c0639288d1767ee52cc21e72a4b66dd98b141002cb0fc046e93945ad947b",
+    "scripts/offline.py": "faeb7d51c6b7969b10b38f735c9dcdca235c2046fa634ac39b606bc5614a820d",
     "tests/test_publication.py": "dabb28a90cedaa53caf037f2c54b4944ecc5c9f6cde9bf586f43cfc4f5126a32"
   },
   "doi": "10.5281/zenodo.25247929",
-  "heading": "Waiting at an interchange and on a corridor",
+  "heading": "When should a bus wait for a connection?",
   "previous": "9832567895ea841287c64e6b9beb00646ea10152",
   "studies": [
     "Transfer time saved",
