@@ -1,4 +1,9 @@
 {
+  "alphaxiv": {
+    "slug": "2612.stochastic-transit-transfer-headway-regulation",
+    "track": "ai",
+    "url": "https://www.alphaxiv.org/abs/2612.stochastic-transit-transfer-headway-regulation"
+  },
   "alt": "Graphical abstract: when should a bus wait for a connection? Two paired synthetic studies contrast transfer protection at an interchange and headway regulation on a corridor. Under stress, transfer protection saved 4.34 passenger-seconds per interchange (paired SE 1.16, n=512; 18 wins, 493 ties, 1 loss); headway regulation changed passenger time by -1,618 passenger-seconds per corridor (SE 225.1, n=512; 170 wins, 342 losses) while reducing gap deviation by 84.5 seconds. Restoring successor capacity raised the transfer gain by 7.04 passenger-seconds (SE 2.04), and the development-world unresolved-penalty break-even was 823.1 seconds per rider (leave-one-out range 249.5 to 3,391.3 seconds).",
   "category": "Transport systems",
   "components": {
