@@ -8,13 +8,21 @@
     "scripts/offline.py": "31b2f681e9fc8b7cf198c168cb6df1b467826f4f1de8b0d6e6cd4487a67a47c9",
     "tests/test_publication.py": "dabb28a90cedaa53caf037f2c54b4944ecc5c9f6cde9bf586f43cfc4f5126a32"
   },
-  "doi": "10.5281/zenodo.25247929",
+  "concept_doi": "10.5281/zenodo.25247928",
+  "conceptrecid": "25247928",
+  "doi": "10.5281/zenodo.25581855",
+  "github_release": "https://github.com/ActiveInferenceInstitute/gnn-domain-transit/releases/tag/v2026.12.23",
   "heading": "When should a bus wait for a connection?",
   "previous": "9832567895ea841287c64e6b9beb00646ea10152",
+  "publication_date": "2026-12-23",
+  "release_status": "published",
+  "release_tag": "v2026.12.23",
   "studies": [
     "Transfer time saved",
     "Corridor time saved"
   ],
   "title": "Transfer protection and headway regulation in stochastic transit networks",
-  "version": "2026.12.16"
+  "version": "2026.12.23",
+  "zenodo_record_id": "25581855",
+  "zenodo_record_url": "https://zenodo.org/records/25581855"
 }
