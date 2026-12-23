@@ -4,6 +4,7 @@ import json
 import math
 import re
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +78,41 @@ class ManuscriptTests(unittest.TestCase):
         self.assertGreater((PAPER / "figures/cover.png").stat().st_size, 3000)
         cfg = (PAPER / "config.yaml").read_text()
         self.assertIn(publication["alt"], cfg)
+
+    def test_cover_alt_matches_evidence(self) -> None:
+        public = json.loads((ROOT / "evidence/public-summary.json").read_text())
+        robust = json.loads((ROOT / "evidence/robustness.json").read_text())
+        alt = json.loads((ROOT / "publication.json").read_text())["alt"]
+        p = public["studies"]["primary"]
+        s = public["studies"]["second"]
+        p_stress = p["phases"]["stress"]
+        s_stress = s["phases"]["stress"]
+        tie = float(Fraction(robust["overall"]["finite_nonnegative_tie_seconds"]))
+        lo = min(
+            float(Fraction(row["finite_nonnegative_tie_seconds"]))
+            for row in robust["leave_one_world_out"]
+        )
+        hi = max(
+            float(Fraction(row["finite_nonnegative_tie_seconds"]))
+            for row in robust["leave_one_world_out"]
+        )
+        for fragment in [
+            f"{p_stress['gain'][0]:.2f}",
+            f"{p_stress['gain'][1]:.2f}",
+            f"n={p_stress['n']}",
+            f"{p_stress['wins']} wins",
+            f"{p_stress['ties']} ties",
+            f"{p_stress['losses']} loss",
+            f"{s_stress['gain'][0]:,.0f}",
+            f"{s_stress['gain'][1]:.1f}",
+            f"{s_stress['wins']} wins",
+            f"{s_stress['losses']} losses",
+            f"{p['restoration'][0]:.2f}",
+            f"{p['restoration'][1]:.2f}",
+            f"{tie:.1f}",
+            f"{lo:,.1f} to {hi:,.1f}",
+        ]:
+            self.assertIn(fragment, alt)
 
     def test_formal_blocks_and_equation_refs(self) -> None:
         from scripts.number_equations import prepare

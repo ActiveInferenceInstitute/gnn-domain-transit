@@ -181,9 +181,20 @@ def cover(record, edition, public, robust, pilot, extension) -> None:
                 facecolor=face,
                 edgecolor=TEAL if face == "white" else face,
                 lw=1.2,
+                zorder=4,
             )
         )
-        ax.text(x, y_route, name, color="white" if face != "white" else INK, size=6.6, ha="center", va="center", weight="bold")
+        ax.text(
+            x,
+            y_route,
+            name,
+            color="white" if face != "white" else INK,
+            size=6.6,
+            ha="center",
+            va="center",
+            weight="bold",
+            zorder=5,
+        )
     ax.add_patch(
         FancyBboxPatch(
             (9.5, 59.5),
@@ -193,9 +204,10 @@ def cover(record, edition, public, robust, pilot, extension) -> None:
             facecolor=SLATE,
             edgecolor=SLATE,
             lw=1.2,
+            zorder=4,
         )
     )
-    ax.text(15, 61.9, "B-1", color="white", size=6.6, ha="center", va="center", weight="bold")
+    ax.text(15, 61.9, "B-1", color="white", size=6.6, ha="center", va="center", weight="bold", zorder=5)
     # hold marker under A-1
     ax.annotate("", xy=(25.5, 74.7), xytext=(19, 74.7), arrowprops=dict(arrowstyle="<->", color=RUST, lw=1.2, shrinkA=0, shrinkB=0))
     ax.text(22.2, 72.0, "hold 60 s", color=RUST, size=6.4, ha="center", weight="bold")
@@ -414,7 +426,7 @@ def plates(pilot, edition, robust) -> list[tuple[str, str, str, str]]:
         1,
         p["title"],
         p["unit"] + " per world  (lower is better)",
-        "Each small marker is one matched world; diamonds mark policy means.",
+        "Each small marker is one matched world; large markers mark policy means.",
     )
     vals = {name: [w["policies"][key[name]]["total_passenger_seconds"] / 60.0 for w in worlds] for name in policy_order}
     means = p["values"]
@@ -460,7 +472,7 @@ def plates(pilot, edition, robust) -> list[tuple[str, str, str, str]]:
         2,
         p["title"],
         p["unit"] + " per world  (lower is better)",
-        "Each small circle is one matched world; diamonds mark policy means.",
+        "Each small circle is one matched world; large markers mark policy means.",
     )
     vals = {name: [w["policies"][key[name]]["missed_transfers"] for w in worlds] for name in policy_order}
     means = p["values"]
@@ -502,7 +514,7 @@ def plates(pilot, edition, robust) -> list[tuple[str, str, str, str]]:
         3,
         p["title"],
         p["unit"] + "  (averaged over worlds; lower is better)",
-        "Thin lines join each world across policies; diamonds mark policy means.",
+        "Thin lines join each world across policies; large markers mark policy means.",
     )
     vals = {name: [w["policies"][key[name]]["wait95_seconds"] for w in worlds] for name in policy_order}
     for j in range(n_worlds):
@@ -547,7 +559,7 @@ def plates(pilot, edition, robust) -> list[tuple[str, str, str, str]]:
         4,
         p["title"],
         p["unit"] + " per world  (lower is better)",
-        "Lollipops mark policy means; small circles show matched-world counts.",
+        "Lollipops and large markers show policy means; small circles show matched-world counts.",
     )
     vals = {name: [w["policies"][key[name]]["unresolved_count"] for w in worlds] for name in policy_order}
     means = p["values"]
@@ -671,15 +683,18 @@ def panel5(robust) -> tuple[str, str]:
     )
     fig.text(0.048, 0.105, "Negative favors transfer-aware; positive favors headway. Whiskers: 1 paired SE across 10 worlds; W/T/L tick labels = winners/ties/losers.", color=MUTED, size=7.1)
     save_rgb(fig, "panel-5.png")
+    n_worlds = len(robust["worlds"])
+    penalty_text = ", ".join(f"{p:,.0f}" for p in penalties[:-1]) + f" and {penalties[-1]:,.0f}"
+    value_text = ", ".join(fmt(m, 1) for m in means)
     caption = (
         "Mean transfer-aware minus headway score difference in passenger-seconds per world at four unresolved-journey "
-        "penalties (0, 600, 900 and 1,200 seconds), across ten matched development worlds. Whiskers show one paired standard "
-        "error, the dashed line marks the 823.1-second break-even, and negative values favor transfer-aware dispatch."
+        f"penalties ({penalty_text} seconds), across {n_worlds} matched development worlds. Whiskers show one paired standard "
+        f"error, the dashed line marks the {tie:,.1f}-second break-even, and negative values favor transfer-aware dispatch."
     )
     alt = (
-        "Point-and-line chart of mean transfer-aware minus headway score difference in passenger-seconds per world at 0, "
-        "600, 900 and 1200 second unresolved penalties; values -740.8, -200.8, 69.2, 339.2 with paired standard errors and "
-        "break-even 823.1 seconds; negative favors transfer-aware."
+        "Point-and-line chart of mean transfer-aware minus headway score difference in passenger-seconds per world at "
+        f"{', '.join(f'{p:,.0f}' for p in penalties[:-1])} and {penalties[-1]:,.0f} second unresolved penalties; values "
+        f"{value_text} with paired standard errors and break-even {tie:,.1f} seconds; negative favors transfer-aware."
     )
     return caption, alt
 
@@ -694,10 +709,11 @@ def panel6(extension) -> tuple[str, str]:
     fig.text(0.048, 0.915, "TERMINAL RECOVERY EXTENSION", color=TEAL, size=9.0, weight="bold")
     fig.text(0.952, 0.915, "CONTRAST", color=MUTED, size=8.0, ha="right", family="DejaVu Sans Mono")
     fig.text(0.048, 0.855, "Passenger delay with recovery departures", color=INK, size=15.5, weight="bold")
+    n_worlds = len(extension["rows"])
     fig.text(
         0.048,
         0.815,
-        "transfer-aware minus headway in recovery-adjusted passenger-seconds per world  ·  n = 64 matched worlds",
+        f"transfer-aware minus headway in recovery-adjusted passenger-seconds per world  ·  n = {n_worlds} matched worlds",
         color=MUTED,
         size=8.2,
     )
@@ -757,7 +773,7 @@ def panel6(extension) -> tuple[str, str]:
     ax.text(
         0.01,
         0.03,
-        "five-seat wins: " + ", ".join(f"{w}/64" for w in wins) + "  ·  error bars: 95% paired bootstrap intervals",
+        "five-seat wins: " + ", ".join(f"{w}/{n_worlds}" for w in wins) + "  ·  error bars: 95% paired bootstrap intervals",
         transform=ax.transAxes,
         color=MUTED,
         size=7.3,
@@ -770,15 +786,19 @@ def panel6(extension) -> tuple[str, str]:
         size=7.4,
     )
     save_rgb(fig, "panel-6.png")
+    offset_text = ", ".join(f"{o:,}" for o in offsets[:-1]) + f" and {offsets[-1]:,}"
+    five = [extension["recovery"][f"5/{off}"]["mean_delta"] for off in offsets]
+    twenty = [extension["recovery"][f"20/{off}"]["mean_delta"] for off in offsets]
     caption = (
-        "Mean transfer-aware minus headway difference in recovery-adjusted passenger-seconds per world across 64 matched "
-        "worlds for five-seat (filled markers) and twenty-seat (open markers) recovery fleets every 600 seconds, at first "
-        "departure offsets of 0, 300, 600 and 1,200 seconds. Whiskers are 95% paired bootstrap intervals; negative values "
+        "Mean transfer-aware minus headway difference in recovery-adjusted passenger-seconds per world across "
+        f"{n_worlds} matched worlds for five-seat (filled markers) and twenty-seat (open markers) recovery fleets every 600 seconds, at first "
+        f"departure offsets of {offset_text} seconds. Whiskers are 95% paired bootstrap intervals; negative values "
         "favor transfer-aware dispatch."
     )
     alt = (
-        "Recovery-adjusted paired difference plot across 64 matched worlds. Five-seat means -833.73 at +0 s, -786.86 at +300 s, "
-        "-739.98 at +600 s, -646.23 at +1200 s with 95% bootstrap intervals; twenty-seat means -843.1, -796.2, -749.4, -655.6. "
+        f"Recovery-adjusted paired difference plot across {n_worlds} matched worlds. Five-seat means {fmt(five[0], 2)} at +0 s, "
+        f"{fmt(five[1], 2)} at +300 s, {fmt(five[2], 2)} at +600 s, {fmt(five[3], 2)} at +1200 s with 95% bootstrap intervals; "
+        f"twenty-seat means {fmt(twenty[0], 1)}, {fmt(twenty[1], 1)}, {fmt(twenty[2], 1)}, {fmt(twenty[3], 1)}. "
         "Negative favors transfer-aware."
     )
     return caption, alt
@@ -831,18 +851,23 @@ def panel7(generative) -> tuple[str, str]:
         color=INK,
         size=8.0,
         va="top",
+        bbox=dict(facecolor="white", edgecolor="none", pad=1.5),
+        zorder=6,
     )
     fig.text(0.048, 0.085, "First two rows form the preassigned paired contrast; the nominal-successor ablation keeps corrected accounting with a 600-second successor.", color=MUTED, size=7.4)
     save_rgb(fig, "panel-7.png")
+    n_worlds = held["n"]
     caption = (
-        "Mean accrued passenger-seconds per world across 128 held-out worlds for the four forecast-control arms. Lower "
+        f"Mean accrued passenger-seconds per world across {n_worlds} held-out worlds for the four forecast-control arms. Lower "
         "values are preferred. The first two rows form the paired comparison, and the nominal-successor ablation isolates "
         "the forecast input from the corrected accounting and count model."
     )
     alt = (
-        "Held-out arm means in accrued passenger-seconds per world across 128 worlds: nominal hold 30152, forecast hold "
-        "30116, headway 31650, nominal successor 30116; paired forecast minus nominal contrast -35.7 with SE 42.9, 112 ties; "
-        "lower is better."
+        f"Held-out arm means in accrued passenger-seconds per world across {n_worlds} worlds: nominal hold "
+        f"{held['scores']['nominal_hold']['mean']:.0f}, forecast hold {held['scores']['forecast_hold']['mean']:.0f}, "
+        f"headway {held['scores']['headway']['mean']:.0f}, nominal successor {held['scores']['nominal_successor']['mean']:.0f}; "
+        f"paired forecast minus nominal contrast {signed(contrast['mean'], 1)} with SE {fmt(contrast['se'], 1)}, "
+        f"{contrast['ties']} ties; lower is better."
     )
     return caption, alt
 
@@ -873,9 +898,9 @@ def paired_figure(primary_orig, second_orig, validation_orig, validation_second)
             range(4),
             [
                 "Mechanism · original (n=128)",
-                "Mechanism · replication (n=512)",
+                "Mechanism · validation (n=512)",
                 "Stress · original (n=128)",
-                "Stress · replication (n=512)",
+                "Stress · validation (n=512)",
             ],
         )
         ax.tick_params(axis="both", length=0, labelsize=8.6, labelcolor=INK, pad=6)
@@ -905,7 +930,13 @@ def paired_figure(primary_orig, second_orig, validation_orig, validation_second)
             ax.text(
                 1.14 * bound,
                 j,
-                "+0" if v == 0 else format(v, "+.3g"),
+                "+0"
+                if v == 0
+                else signed(
+                    v,
+                    0 if abs(v) >= 100 else (1 if abs(v) >= 10 else 2),
+                    abs(v) >= 100,
+                ),
                 color=color,
                 va="center",
                 ha="left",
@@ -920,23 +951,56 @@ def paired_figure(primary_orig, second_orig, validation_orig, validation_second)
     fig.text(
         0.5,
         0.022,
-        "Positive values favor the proposed rule after orienting each outcome. Whiskers: 95% CI (1.96 paired SE); squares original n=128, circles replication n=512.",
+        "Positive values favor the proposed rule after orienting each outcome. Whiskers: 95% CI (1.96 paired SE); squares original n=128, circles validation n=512.",
         ha="center",
         color=MUTED,
         size=7.4,
     )
     save_rgb(fig, "paired.png")
+
+    def study_values(orig, validation, key):
+        direction = (
+            1
+            if json.loads(
+                (ROOT / "studies" / key / "design.json").read_bytes()
+            )["direction"]
+            == "max"
+            else -1
+        )
+        original = [
+            direction * orig["phases"][name]["summary"]["delta"]
+            for name in ("mechanism", "stress")
+        ]
+        replicated = [
+            validation["phases"][name]["gain"][0]
+            for name in ("mechanism", "stress")
+        ]
+        return original, replicated
+
+    p_orig, p_val = study_values(primary_orig, validation_orig, "primary")
+    s_orig, s_val = study_values(second_orig, validation_second, "second")
+
+    def effect_text(value):
+        return signed(
+            value,
+            0 if abs(value) >= 100 else (1 if abs(value) >= 10 else 2),
+            abs(value) >= 100,
+        )
+
     caption = (
         "Original and independently generated paired estimates for both studies. Squares show the original 128-pair "
-        "estimates and circles the 512-pair independent replications; whiskers extend 1.96 paired standard errors either "
+        "estimates and circles the 512-pair independent-validation estimates; whiskers extend 1.96 paired standard errors either "
         "side of each mean. Positive values favor the proposed policy after orienting each outcome, and panels use separate "
         "scales and units."
     )
     alt = (
-        "Two-panel forest plot of original 128-pair and replication 512-pair estimates. Study I transfer protection: "
-        "original mechanism +22.7, replication +16.0, original stress +2.15, replication +4.13 passenger-seconds per "
-        "interchange. Study II headway regulation: original mechanism -1150, replication -1422, original stress -1733, "
-        "replication -1603 passenger-seconds per corridor. Positive favors the proposed rule."
+        "Two-panel forest plot of original 128-pair and independent-validation 512-pair estimates. Study I transfer protection: "
+        f"original mechanism {effect_text(p_orig[0])}, validation {effect_text(p_val[0])}, "
+        f"original stress {effect_text(p_orig[1])}, validation {effect_text(p_val[1])} passenger-seconds per interchange. "
+        "Study II headway regulation: "
+        f"original mechanism {effect_text(s_orig[0])}, validation {effect_text(s_val[0])}, "
+        f"original stress {effect_text(s_orig[1])}, validation {effect_text(s_val[1])} passenger-seconds per corridor. "
+        "Positive favors the proposed rule."
     )
     return caption, alt
 
@@ -962,16 +1026,33 @@ def design_figure(pilot, robustness, extension, generative, public, validation, 
         color=MUTED,
         size=7.8,
     )
+    primary = load("evidence/primary.json")
+    second = load("evidence/second.json")
+    pilot_worlds = len(pilot["worlds"])
+    riders = sum(w["policies"]["timetable"]["passenger_count"] for w in pilot["worlds"])
+    extension_worlds = len(extension["rows"])
+    generative_dev = generative["phases"]["development"]["n"]
+    generative_held = generative["phases"]["heldout"]["n"]
+    cells = domain_check["measures"]["summaries"]["550"]["cells"]
+    cadences = len(domain_check["measures"]["summaries"])
+    validation_n = validation["primary"]["phases"]["mechanism"]["n"]
+    public_n = public["studies"]["primary"]["phases"]["stress"]["n"]
+
+    def pair_counts(study):
+        return " · ".join(
+            f"{len(study['phases'][name]['rows'])} {name}"
+            for name in ("development", "mechanism", "stress")
+        )
 
     layers = [
         (
             68.0,
             "1   Earlier controls and diagnostics",
             [
-                f"{len(pilot['worlds'])}-world development pilot (Study I, 3 policies, {sum(w['policies']['timetable']['passenger_count'] for w in pilot['worlds']):,} rider records/policy)",
-                f"{len(extension['rows'])}-world terminal recovery extension (5/20 seats × 4 offsets, 2,000 bootstraps)",
-                f"{generative['phases']['development']['n']}/{generative['phases']['heldout']['n']}-world forecast control (4 arms; nominal-successor ablation)",
-                f"{domain_check['measures']['summaries']['550']['cells']}-cell exact grid × {len(domain_check['measures']['summaries'])} realized cadences",
+                f"{pilot_worlds}-world development pilot (Study I, 3 policies, {riders:,} rider records/policy)",
+                f"{extension_worlds}-world terminal recovery extension (5/20 seats × 4 offsets, 2,000 bootstraps)",
+                f"{generative_dev}/{generative_held}-world forecast control (4 arms; nominal-successor ablation)",
+                f"{cells}-cell exact grid × {cadences} realized cadences",
             ],
             SLATE,
         ),
@@ -979,8 +1060,8 @@ def design_figure(pilot, robustness, extension, generative, public, validation, 
             50.0,
             "2   Original paired studies",
             [
-                "Study I: 64 development · 128 mechanism · 128 stress matched pairs  (accrued passenger-seconds per interchange)",
-                "Study II: 64 development · 128 mechanism · 128 stress matched pairs  (platform + holding passenger-seconds per corridor)",
+                f"Study I: {pair_counts(primary)} matched pairs  (accrued passenger-seconds per interchange)",
+                f"Study II: {pair_counts(second)} matched pairs  (platform + holding passenger-seconds per corridor)",
                 "Recovery endpoints: terminal clearance cost (I) · mean absolute gap deviation (II)",
             ],
             TEAL,
@@ -989,7 +1070,7 @@ def design_figure(pilot, robustness, extension, generative, public, validation, 
             32.0,
             "3   Independent validation",
             [
-                f"{validation['primary']['phases']['mechanism']['n']} fresh labels per study per setting (mechanism, stress)",
+                f"{validation_n} fresh labels per study per setting (mechanism, stress)",
                 "Second generator, policy implementation and evaluator; rider conservation and waiting-area checks",
                 "JAX / RxInfer paired-moment and posterior-predictive checks on the same records",
             ],
@@ -999,9 +1080,9 @@ def design_figure(pilot, robustness, extension, generative, public, validation, 
             12.0,
             "4   Registered prospective protocol (primary inference)",
             [
-                f"{public['studies']['primary']['phases']['stress']['n']} shared labels per study: mechanism, stress (primary), restored-capacity/restored-demand diagnostic",
+                f"{public_n} shared labels per study: mechanism, stress (primary), restored-capacity/restored-demand diagnostic",
                 "Restoration reuses labels and contributes no extra independent observation; primary estimate = stress mean paired gain",
-                "Exploratory two-factor grids and margins reuse these same 512 labels (post hoc, not replication)",
+                f"Exploratory two-factor grids and margins reuse these same {public_n} labels (post hoc, not replication)",
             ],
             RUST,
         ),
@@ -1027,20 +1108,26 @@ def design_figure(pilot, robustness, extension, generative, public, validation, 
     ax.text(
         3.4,
         3.0,
-        "All layers synthetic. Prospective primary inference uses the 512-label stress contrast; earlier layers and exploratory reuses are reported separately and are not pooled.",
+        f"All layers synthetic. Prospective primary inference uses the {public_n}-label stress contrast; earlier layers and exploratory reuses are reported separately and are not pooled.",
         color=MUTED,
         size=6.9,
     )
     save_rgb(fig, "design.png")
     caption = (
-        "Evidence architecture of the two paired studies, showing the shared-draw comparison within each label and the "
-        "separation among earlier controls, original paired studies, independent validation, the 512-label prospective "
-        "protocol and exploratory reuses."
+        "Evidence architecture of the two paired studies across four separate evidence layers: earlier controls and "
+        f"diagnostics ({pilot_worlds}-world pilot, {extension_worlds}-world recovery extension, {generative_dev}/{generative_held}-world forecast control, "
+        f"{cells}-cell exact grid per cadence), original paired studies, independent validation ({validation_n} fresh labels per "
+        f"study per setting), and the registered {public_n}-label prospective protocol with exploratory reuses. Units are never pooled."
     )
     alt = (
-        "Evidence architecture diagram with Study I transfer protection and Study II headway regulation, showing baseline "
-        "and proposal arms, settings with sample sizes, and separate layers for earlier controls, original paired studies, "
-        "independent validation, prospective protocol and exploratory analyses."
+        "Evidence architecture diagram with Study I transfer protection and Study II headway regulation arranged in four "
+        f"layers: earlier controls and diagnostics ({pilot_worlds}-world development pilot with 3 policies and "
+        f"{riders:,} rider records per policy, {extension_worlds}-world terminal recovery extension over 5 and 20 seats at 4 offsets, "
+        f"{generative_dev}/{generative_held}-world forecast control with 4 arms, and {cells}-cell exact grid per realized cadence); "
+        "original paired studies (Study I interchange passenger-seconds, Study II corridor passenger-seconds, with recovery endpoints); "
+        f"independent validation ({validation_n} fresh labels per study per setting, second generator and evaluator, JAX and RxInfer checks); "
+        f"and the registered prospective protocol ({public_n} shared labels per study, stress primary, restoration reusing labels, "
+        "exploratory two-factor grids and margins reusing the same labels post hoc)."
     )
     return caption, alt
 
@@ -1060,6 +1147,7 @@ def evidence_figure(public) -> tuple[str, str]:
         phases = study["phases"]
         values = [phases[s]["gain"][0] for s, _ in settings]
         ses = [phases[s]["gain"][1] for s, _ in settings]
+        value_digits = 2 if key == "primary" else 1
         bound = max(abs(v) + 2.1 * s for v, s in zip(values, ses)) or 1
         ax.axvline(0, color=INK, lw=1.0)
         ax.set_xlim(-1.12 * bound, 1.12 * bound)
@@ -1090,7 +1178,7 @@ def evidence_figure(public) -> tuple[str, str]:
             ax.text(
                 1.06 * bound,
                 i,
-                f"{signed(v, 1, True)}  [{signed(v - 1.96 * s, 1, True)}, {signed(v + 1.96 * s, 1, True)}]",
+                f"{signed(v, value_digits, True)}  [{signed(v - 1.96 * s, 1, True)}, {signed(v + 1.96 * s, 1, True)}]",
                 color=color if primary else MUTED,
                 va="center",
                 ha="left",
@@ -1102,10 +1190,27 @@ def evidence_figure(public) -> tuple[str, str]:
             spine.set_visible(False)
         ax.set_axisbelow(True)
         ax.grid(axis="y", lw=0.5, color=RULE)
+        rec = phases["stress"]["recovery"]
         if key == "second":
-            ax.text(0.01, 0.04, "Recovery endpoint stress difference: −84.47 s (SE 1.34), favoring headway on spacing.", transform=ax.transAxes, color=MUTED, size=7.2)
+            note = (
+                f"Recovery endpoint stress difference: {signed(rec[0], 2)} s "
+                f"(SE {fmt(rec[1], 2)}), favoring headway on spacing."
+            )
         else:
-            ax.text(0.01, 0.04, "Recovery endpoint stress difference: 0 (SE 0); both arms shared frozen terminal queues.", transform=ax.transAxes, color=MUTED, size=7.2)
+            note = (
+                f"Recovery endpoint stress difference: {signed(rec[0], 0)} "
+                f"(SE {fmt(rec[1], 0)}); both arms shared frozen terminal queues."
+            )
+        ax.text(
+            0.01,
+            0.04,
+            note,
+            transform=ax.transAxes,
+            color=MUTED,
+            size=7.2,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5),
+            zorder=6,
+        )
     fig.text(
         0.5,
         0.022,
@@ -1115,16 +1220,22 @@ def evidence_figure(public) -> tuple[str, str]:
         size=7.4,
     )
     save_rgb(fig, "evidence.png")
+    p_phases = public["studies"]["primary"]["phases"]
+    s_phases = public["studies"]["second"]["phases"]
+    n_labels = p_phases["stress"]["n"]
     caption = (
         "Prospective paired gains with 95% confidence intervals (mean plus or minus 1.96 paired standard errors) across "
         "mechanism, stress and restored settings for Study I (transfer protection, passenger-seconds per interchange) and "
-        "Study II (headway regulation, passenger-seconds per corridor), 512 shared labels per study. Positive gain favors "
+        f"Study II (headway regulation, passenger-seconds per corridor), {n_labels} shared labels per study. Positive gain favors "
         "the proposed policy; stress is the registered primary endpoint."
     )
     alt = (
-        "Two-panel forest plot of prospective paired gains with 95% intervals across 512 labels. Study I: stress 4.34 "
-        "passenger-seconds per interchange, mechanism 10.58, restored 11.38. Study II: stress -1618 passenger-seconds per "
-        "corridor, mechanism -1325, restored -1477. Positive favors the proposed policy."
+        f"Two-panel forest plot of prospective paired gains with 95% intervals across {n_labels} labels. "
+        f"Study I: stress {fmt(p_phases['stress']['gain'][0], 2)} passenger-seconds per interchange, "
+        f"mechanism {fmt(p_phases['mechanism']['gain'][0], 2)}, restored {fmt(p_phases['restored']['gain'][0], 2)}. "
+        f"Study II: stress {fmt(s_phases['stress']['gain'][0], 1, True)} passenger-seconds per corridor, "
+        f"mechanism {fmt(s_phases['mechanism']['gain'][0], 1, True)}, restored {fmt(s_phases['restored']['gain'][0], 1, True)}. "
+        "Positive favors the proposed policy."
     )
     return caption, alt
 
@@ -1153,11 +1264,21 @@ def sensitivity_figure(ex_primary, ex_second) -> tuple[str, str]:
         contexts = data["contexts"]
         colors = [TEAL, RUST]
         markers = ["o", "s"]
+        series = []
         for i, context in enumerate(contexts):
             cells = [c for c in data["cells"] if c["context"] == context]
             assert [c["value"] for c in cells] == levels
-            means = [c["gain"][0] for c in cells]
-            ses = [c["gain"][1] for c in cells]
+            series.append(
+                (
+                    i,
+                    [c["gain"][0] for c in cells],
+                    [c["gain"][1] for c in cells],
+                )
+            )
+        lows = [m - s for _, means, ses in series for m, s in zip(means, ses)]
+        highs = [m + s for _, means, ses in series for m, s in zip(means, ses)]
+        span = (max(highs) - min(lows)) or 1.0
+        for i, means, ses in series:
             xs = list(range(len(levels)))
             ax.errorbar(
                 [x + (-0.04 if i == 0 else 0.04) for x in xs],
@@ -1171,7 +1292,7 @@ def sensitivity_figure(ex_primary, ex_second) -> tuple[str, str]:
                 markersize=6,
                 markerfacecolor=colors[i] if i == 0 else "white",
                 markeredgewidth=1.2,
-                label=f"{context:g}",
+                label=f"{contexts[i]:g}",
                 zorder=4,
             )
             ax.annotate(
@@ -1189,7 +1310,8 @@ def sensitivity_figure(ex_primary, ex_second) -> tuple[str, str]:
             )
         ax.axhline(0, color=INK, lw=1.0)
         ax.set_xticks(range(len(levels)), [f"{v:g}" for v in levels])
-        ax.set_xlim(-0.35, len(levels) - 0.55)
+        ax.set_xlim(-0.4, len(levels) - 0.3)
+        ax.set_ylim(min(lows) - 0.10 * span, max(highs) + 0.20 * span)
         ax.set_title(title, loc="left", fontsize=10.2, color=INK, fontweight="bold", pad=10)
         ax.set_xlabel(xlabel, fontsize=9.0, labelpad=6)
         ax.set_ylabel(ylabel, fontsize=8.0, labelpad=6)
@@ -1198,14 +1320,17 @@ def sensitivity_figure(ex_primary, ex_second) -> tuple[str, str]:
         ax.tick_params(axis="both", length=0, labelsize=8.5, pad=5)
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=2, frameon=False, fontsize=7.8, title=legend_title, title_fontsize=7.8)
         inter = data["interaction"]
+        inter_digits = 3 if abs(inter[0]) < 100 else 1
         ax.text(
             0.01,
             0.98,
-            f"interaction {signed(inter[0], 3, True)} (SE {fmt(inter[1], 3)})  ·  n = {data['n']} labels",
+            f"interaction {signed(inter[0], inter_digits, True)} (SE {fmt(inter[1], 3)})  ·  n = {data['n']} labels",
             transform=ax.transAxes,
             color=INK,
             fontsize=7.4,
             va="top",
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5),
+            zorder=8,
         )
     fig.text(
         0.5,
@@ -1216,16 +1341,26 @@ def sensitivity_figure(ex_primary, ex_second) -> tuple[str, str]:
         size=7.0,
     )
     save_rgb(fig, "sensitivity.png")
+    p_inter = ex_primary["interaction"]
+    s_inter = ex_second["interaction"]
+    p_text = f"{signed(p_inter[0], 3, True)}, SE {fmt(p_inter[1], 3)}"
+    s_text = f"{signed(s_inter[0], 1, True)}, SE {fmt(s_inter[1], 3)}"
+    n_labels = ex_primary["n"]
+    p_contexts = " and ".join(f"{c:g}" for c in ex_primary["contexts"])
+    s_contexts = " and ".join(f"{c:g}" for c in ex_second["contexts"])
+    p_levels = f"{ex_primary['levels'][0]:g} to {ex_primary['levels'][-1]:g}"
+    s_levels = f"{ex_second['levels'][0]:g} to {ex_second['levels'][-1]:g}"
     caption = (
         "Exploratory two-factor sensitivity grids on the 512 registered labels per study. Points are paired mean gains with "
         "one paired standard error; positive gain favors the proposal (forecast-gap in Study I, headway holding in Study II). "
-        "In Study I the capacity benefit is smaller at weaker message accuracy (interaction −5.127, SE 1.678); in Study II "
-        "lowering demand and removing initial through riders reverses the ranking (interaction −2,133.8, SE 45.054)."
+        f"In Study I the capacity benefit is smaller at weaker message accuracy (interaction {p_text}); in Study II "
+        f"lowering demand and removing initial through riders reverses the ranking (interaction {s_text})."
     )
     alt = (
-        "Two-panel line plot of exploratory gains by factor level. Study I panels plot gain versus successor capacity 4 to 8 "
-        "for message accuracy 0.85 and 0.55; Study II plots gain versus demand 0.105 to 0.06 for through load 5 and 0. Both "
-        "show one-standard-error bars, zero lines, interaction estimates and n=512 labels."
+        "Two-panel line plot of exploratory gains by factor level. Study I panels plot gain versus successor capacity "
+        f"{p_levels} for message accuracy {p_contexts}; Study II plots gain versus demand {s_levels} for through load "
+        f"{s_contexts}. Both show one-standard-error bars, zero lines, interaction estimates ({p_text}; "
+        f"{s_text}) and n={n_labels} labels."
     )
     return caption, alt
 
@@ -1250,56 +1385,66 @@ def plate_metadata(pilot: dict, robust: dict, extension: dict, generative: dict)
     n_worlds = len(worlds)
     riders = sum(w["policies"]["timetable"]["passenger_count"] for w in worlds)
     deltas = pilot["paired_transfer_aware_minus_baseline"]
-    ta_tt = -sum(r["delta_passenger_seconds"] / 60 for r in deltas["timetable"]) / n_worlds
-    ta_hw = -sum(r["delta_passenger_seconds"] / 60 for r in deltas["headway"]) / n_worlds
+    ta_tt = sum(r["delta_passenger_seconds"] / 60 for r in deltas["timetable"]) / n_worlds
+    ta_hw = sum(r["delta_passenger_seconds"] / 60 for r in deltas["headway"]) / n_worlds
     panels = pilot["panels"]
-    spread = max(panels[2]["values"]) - min(panels[2]["values"])
+    values = [panel["values"] for panel in panels]
+    spread = max(values[2]) - min(values[2])
     tie = float(Fraction(robust["overall"]["finite_nonnegative_tie_seconds"]))
     return {
         "panel-1.png": (
             (
-                "Passenger-minutes per world across ten matched synthetic development worlds (1,352 rider records per policy). "
-                "Points show world totals, diamonds mark policy means, and the transfer-aware rule averages 32.6 passenger-minutes "
-                "less than timetable dispatch and 12.3 less than headway dispatch; lower is better."
+                f"Passenger-minutes per world across {n_worlds} matched synthetic development worlds ({riders:,} rider records per policy). "
+                "Points show world totals, large markers mark policy means, and the transfer-aware rule averages "
+                f"{abs(ta_tt):.1f} passenger-minutes "
+                f"less than timetable dispatch and {abs(ta_hw):.1f} less than headway dispatch; lower is better."
             ),
             (
-                "Paired dot plot of passenger delay per world for Timetable mean 511.03, Headway 490.77, and Transfer-aware "
-                "478.42 passenger-minutes across ten matched worlds; transfer-aware minus timetable mean -32.6 passenger-minutes "
-                "and minus headway mean -12.3 passenger-minutes."
+                "Paired dot plot of passenger delay per world for Timetable mean "
+                f"{fmt(values[0][0], 2)}, Headway {fmt(values[0][1], 2)}, and Transfer-aware "
+                f"{fmt(values[0][2], 2)} passenger-minutes across {n_worlds} matched worlds; "
+                f"transfer-aware minus timetable mean {signed(ta_tt, 1)} passenger-minutes "
+                f"and minus headway mean {signed(ta_hw, 1)} passenger-minutes."
             ),
         ),
         "panel-2.png": (
             (
                 "Mean riders per world who missed a scheduled connection they could have made under the published timetable, "
-                "across ten matched development worlds. Diamonds mark policy means; headway dispatch records the fewest missed "
-                "planned connections (10.0) and timetable dispatch the most (11.2); lower is better."
+                f"across {n_worlds} matched development worlds. Large markers mark policy means; headway dispatch records the fewest missed "
+                f"planned connections ({fmt(values[1][1], 1)}) and timetable dispatch the most ({fmt(values[1][0], 1)}); lower is better."
             ),
             (
-                "Dot plot of missed planned connections per world in riders for Timetable mean 11.2, Headway 10.0, and "
-                "Transfer-aware 10.5 across ten matched worlds."
+                "Dot plot of missed planned connections per world in riders for Timetable mean "
+                f"{fmt(values[1][0], 1)}, Headway {fmt(values[1][1], 1)}, and "
+                f"Transfer-aware {fmt(values[1][2], 1)} across {n_worlds} matched worlds."
             ),
         ),
         "panel-3.png": (
             (
-                "Within-world 95th-percentile passenger delay in seconds, averaged across ten matched development worlds. Thin "
-                "lines join the same world across policies and diamonds mark policy means; the three means differ by at most "
-                "4.9 seconds while individual worlds vary more widely."
+                "Within-world 95th-percentile passenger delay in seconds, averaged across "
+                f"{n_worlds} matched development worlds. Thin "
+                "lines join the same world across policies and large markers mark policy means; the three means differ by at most "
+                f"{spread:.1f} seconds while individual worlds vary more widely."
             ),
             (
-                "Connected dot plot of within-world 95th-percentile delay across Timetable mean 837.2, Headway 833.8, and "
-                "Transfer-aware 832.3 seconds for ten matched worlds."
+                "Connected dot plot of within-world 95th-percentile delay across Timetable mean "
+                f"{fmt(values[2][0], 1)}, Headway {fmt(values[2][1], 1)}, and "
+                f"Transfer-aware {fmt(values[2][2], 1)} seconds for {n_worlds} matched worlds."
             ),
         ),
         "panel-4.png": (
             (
-                "Riders left at the interchange when all service has ended, across ten matched development worlds. Diamonds mark "
-                "policy means; headway dispatch leaves the fewest unresolved journeys (13.6) and timetable dispatch the most "
-                "(15.7). Every unresolved rider remains in the ledger, and the mean policy ranking reverses at an unresolved-rider "
-                "penalty of 823.1 seconds."
+                "Riders left at the interchange when all service has ended, across "
+                f"{n_worlds} matched development worlds. Large markers mark "
+                "policy means; headway dispatch leaves the fewest unresolved journeys "
+                f"({fmt(values[3][1], 1)}) and timetable dispatch the most "
+                f"({fmt(values[3][0], 1)}). Every unresolved rider remains in the ledger, and the mean policy ranking reverses at an unresolved-rider "
+                f"penalty of {fmt(tie, 1)} seconds."
             ),
             (
-                "Dot plot of unresolved journeys at closing in riders for Timetable mean 15.7, Headway 13.6, and Transfer-aware "
-                "14.5 across ten matched worlds."
+                "Dot plot of unresolved journeys at closing in riders for Timetable mean "
+                f"{fmt(values[3][0], 1)}, Headway {fmt(values[3][1], 1)}, and Transfer-aware "
+                f"{fmt(values[3][2], 1)} across {n_worlds} matched worlds."
             ),
         ),
     }
