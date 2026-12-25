@@ -53,6 +53,15 @@ class PublicationIntegration(unittest.TestCase):
         self.assertTrue((ROOT / "docs/claims.md").exists())
         self.assertGreater(len((ROOT / "docs/claims.md").read_text()), 300)
 
+    def test_claims_document_links_resolve(self):
+        claims = ROOT / "docs/claims.md"
+        targets = re.findall(r"\]\(([^)#]+)\)", claims.read_text())
+        relative = [t for t in targets if not t.startswith(("http://", "https://", "mailto:"))]
+        self.assertTrue(relative)
+        for target in relative:
+            with self.subTest(target=target):
+                self.assertTrue((claims.parent / target).exists(), target)
+
     def test_all_registered_images(self):
         from struct import unpack
 
