@@ -55,12 +55,16 @@ class PublicationIntegration(unittest.TestCase):
 
     def test_claims_document_links_resolve(self):
         claims = ROOT / "docs/claims.md"
-        targets = re.findall(r"\]\(([^)#]+)\)", claims.read_text())
-        relative = [t for t in targets if not t.startswith(("http://", "https://", "mailto:"))]
-        self.assertTrue(relative)
-        for target in relative:
+        has_local_link = False
+        for match in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", claims.read_text()):
+            target = match[1]
+            if re.match(r"[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
+                continue
+            has_local_link = True
+            path = target.split("#", 1)[0]
             with self.subTest(target=target):
-                self.assertTrue((claims.parent / target).exists(), target)
+                self.assertTrue((claims.parent / path).resolve().is_file(), target)
+        self.assertTrue(has_local_link, "Expected at least one local file link in docs/claims.md")
 
     def test_all_registered_images(self):
         from struct import unpack
