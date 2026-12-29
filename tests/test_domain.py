@@ -15,7 +15,7 @@ from independent_scorer import replay_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from experiment import encode, verify_binding
+from experiment import encode, run as run_experiment, verify_binding
 from gnn_transit.dispatch import POLICIES, View, decide
 from gnn_transit.events import Message, Passenger, Vehicle, World, generate, load_config
 from gnn_transit.transfers import board, run
@@ -58,8 +58,79 @@ class DomainTests(unittest.TestCase):
                                           "onboard_hold_passenger_seconds": 0,
                                           "total_passenger_seconds": 3504})
         self.assertEqual(score["passengers"]["same-time"]["vehicle"], b1.id)
+        self.assertEqual(score["passengers"]["same-time"]["wait_seconds"], 0)
         self.assertEqual(score["passengers"]["late"]["wait_seconds"], 3499)
         self.assertIsNone(score["passengers"]["late"]["vehicle"])
+        self.assertEqual([event["kind"] for event in public["events"] if event["time"] == 100],
+                         ["arrive", "arrive", "alight", "alight", "join",
+                          "decide", "decide", "board", "board", "depart", "depart"])
+
+        world = private["world"]
+        # Swapping the feeders leaves the reported inbound passenger counts unchanged.
+        for feeders, error in (
+            ({"same-time": a2.id, "late": a1.id}, "before feeder arrival"),
+            ({"same-time": None}, "no arriving feeder"),
+            ({"same-time": "A-3"}, "no arriving feeder"),
+        ):
+            with self.subTest(feeders=feeders):
+                passengers = [
+                    row | {"from_vehicle": feeders[row["id"]]} if row["id"] in feeders else row
+                    for row in world["passengers"]
+                ]
+                invalid = private | {"world": world | {"passengers": passengers}}
+                with self.assertRaisesRegex(ValueError, error):
+                    replay_score(self.record, public, invalid)
+
+        passengers = [
+            row | {"from_vehicle": None} if row["id"] == "same-time" else row
+            for row in world["passengers"]
+        ]
+        vehicles = [row | {"id": None} if row["id"] == a1.id else row for row in world["vehicles"]]
+        invalid = private | {"world": world | {"passengers": passengers, "vehicles": vehicles}}
+        with self.assertRaisesRegex(ValueError, "Vehicle IDs must be unique nonempty strings"):
+            replay_score(self.record, public, invalid)
+
+    def test_transfer_requires_arrived_feeder(self) -> None:
+        feeder = Vehicle("A-1", "A", 0, 101, 101, 90)
+        recipient = Vehicle("B-1", "B", 0, 100, 100, 90)
+        transfer = Passenger("connection", "transfer", 100, feeder.id, "B", recipient.id)
+        world = World((feeder, recipient), (transfer,), (), 1, 2)
+        with self.assertRaisesRegex(ValueError, "before feeder arrival"):
+            run_experiment(self.config, world, "timetable")
+
+        for missing in (None, "A-2"):
+            with self.subTest(feeder=missing):
+                passenger = replace(transfer, ready=feeder.arrival, from_vehicle=missing)
+                with self.assertRaisesRegex(ValueError, "no arriving feeder"):
+                    run_experiment(self.config, replace(world, passengers=(passenger,)), "timetable")
+
+    def test_transfer_validation_precedes_dispatch_and_survives_replay(self) -> None:
+        feeder = Vehicle("A-1", "A", 0, 0, 0, 90)
+        shuttle = Vehicle("B-1", "B", 0, 0, 0, 90)
+        rider = Passenger("connection", "transfer", 0, feeder.id, "B", shuttle.id)
+        world = World((feeder, shuttle), (rider,), (), 1, 2)
+        public, private = run_experiment(self.config, world, "timetable")
+        self.assertEqual((public, private), run(self.config, world, "timetable"))
+        actual = replay_score(self.record, public, private)
+        self.assertEqual(actual["passengers"][rider.id]["vehicle"], shuttle.id)
+
+        def unexpected_dispatch(*args):
+            self.fail("Invalid transfers must be rejected before dispatch")
+
+        # A later duplicate at the front used to disappear in the vehicle lookup.
+        duplicate = replace(feeder, arrival=1)
+        for invalid, error in (
+            (replace(world, vehicles=(duplicate, feeder, shuttle)), "unique nonempty"),
+            (replace(world, vehicles=(duplicate, shuttle)), "before feeder arrival"),
+            (replace(world, vehicles=(replace(feeder, arrival=False), shuttle)), "arrival second"),
+            (replace(world, passengers=(replace(rider, ready=0.0),)), "ready second"),
+            (replace(world, passengers=(replace(rider, from_vehicle=[]),)), "no arriving feeder"),
+        ):
+            with self.subTest(error=error):
+                with self.assertRaisesRegex(ValueError, error):
+                    run_experiment(self.config, invalid, "timetable", decision_rule=unexpected_dispatch)
+                with self.assertRaisesRegex(ValueError, error):
+                    replay_score(self.record, public, private | {"world": asdict(invalid)})
 
     def test_fifo_and_capacity(self) -> None:
         queue = [Passenger(f"r{i:02}", "local", 30 if i < 22 else 31, None, "B", None) for i in range(23)]
