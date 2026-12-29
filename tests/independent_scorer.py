@@ -15,8 +15,28 @@ def replay_score(config: dict, public: dict, evaluator: dict) -> dict:
     timing = [(event["time"], EVENT_ORDER[event["kind"]]) for event in events]
     if timing != sorted(timing) or any(not 0 <= time <= config["horizon_seconds"] for time, _ in timing):
         raise ValueError("Events are outside the horizon or out of order")
-    cars = {row["id"]: row for row in evaluator["world"]["vehicles"]}
+    cars = {}
+    for row in evaluator["world"]["vehicles"]:
+        vehicle_id = row.get("id")
+        if not isinstance(vehicle_id, str) or not vehicle_id or vehicle_id in cars:
+            raise ValueError("Vehicle IDs must be unique nonempty strings")
+        arrival = row.get("arrival")
+        if type(arrival) is not int or not 0 <= arrival <= config["horizon_seconds"]:
+            raise ValueError("Invalid vehicle arrival second")
+        cars[vehicle_id] = row
     passengers = evaluator["world"]["passengers"]
+    for passenger in passengers:
+        if passenger["kind"] != "transfer":
+            continue
+        feeder_id = passenger.get("from_vehicle")
+        feeder = cars.get(feeder_id) if isinstance(feeder_id, str) else None
+        if feeder is None:
+            raise ValueError(f"Transfer {passenger['id']} has no arriving feeder")
+        ready = passenger.get("ready")
+        if type(ready) is not int or not 0 <= ready <= config["horizon_seconds"]:
+            raise ValueError(f"Transfer {passenger['id']} has an invalid ready second")
+        if feeder["arrival"] > ready:
+            raise ValueError(f"Transfer {passenger['id']} is ready before feeder arrival")
     rows = {kind: {} for kind in EVENT_ORDER if kind != "join"}
     joins = Counter()
     for event in events:

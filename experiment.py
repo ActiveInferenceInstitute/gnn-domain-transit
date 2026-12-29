@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from gnn_transit import dispatch, events, transfers
 from gnn_transit.dispatch import POLICIES  # noqa: E402
 from gnn_transit.events import Config, generate, load_config  # noqa: E402
-from gnn_transit.transfers import run  # noqa: E402
 
 
 def encode(value: dict) -> bytes:
@@ -85,6 +84,30 @@ def revision() -> dict:
     except (OSError, subprocess.CalledProcessError):
         return {"git_revision": None, "git_dirty": None}
     return {"git_revision": head.decode().strip(), "git_dirty": bool(dirty)}
+
+
+def run(
+    config: Config, world: events.World, policy: str, *, decision_rule=dispatch.decide
+) -> tuple[dict, dict]:
+    """Check transfer feasibility before invoking the registered interchange engine."""
+    arrivals = {}
+    for vehicle in world.vehicles:
+        if not isinstance(vehicle.id, str) or not vehicle.id or vehicle.id in arrivals:
+            raise ValueError("Vehicle IDs must be unique nonempty strings")
+        if type(vehicle.arrival) is not int or not 0 <= vehicle.arrival <= config.horizon_seconds:
+            raise ValueError("Invalid vehicle arrival second")
+        arrivals[vehicle.id] = vehicle.arrival
+    for person in world.passengers:
+        if person.kind != "transfer":
+            continue
+        feeder = person.from_vehicle
+        if not isinstance(feeder, str) or feeder not in arrivals:
+            raise ValueError(f"Transfer {person.id} has no arriving feeder")
+        if type(person.ready) is not int or not 0 <= person.ready <= config.horizon_seconds:
+            raise ValueError(f"Transfer {person.id} has an invalid ready second")
+        if person.ready < arrivals[feeder]:
+            raise ValueError(f"Transfer {person.id} is ready before feeder arrival")
+    return transfers.run(config, world, policy, decision_rule=decision_rule)
 
 
 def main() -> None:
