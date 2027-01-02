@@ -1,4 +1,8 @@
 {
+  "baseline": {
+    "commit": "6098ae2e75c4e00ac7fab6b7a60fc5787a863ebc",
+    "measured_at": "2027-01-01"
+  },
   "default_branch": "main",
   "repo": "ActiveInferenceInstitute/gnn-domain-transit",
   "schema": "aii-readiness/v1",
